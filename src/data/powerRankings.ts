@@ -48,7 +48,7 @@ export const powerRankings = {
     previousRank: 6,
     team: "Bills Mafia",
 
-    precision: 0,
+    precision: 0.1,
 
     summary: `Two weeks ago they scored the most points of the week, this week they had the least. Been a real roller coaster of emotions and now they are 88.9pts out of wildcard. Dead last in WR points scored which is a big red flag in PPR. Hopefully Mendoza knows to throw Bowers way, cause they are gonna need him bad down this stretch. Atlanta is past their bye, so maybe they can start throwing some points up the next few weeks.`,
   },
