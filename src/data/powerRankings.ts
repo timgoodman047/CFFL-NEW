@@ -28,7 +28,7 @@ export const powerRankings = {
     previousRank: 3,
     team: "Dirty Mike",
 
-    precision: 0,
+    precision: -1.35,
 
     summary: `They’re hot then they’re cold, they’re in then they’re out, they’re up then they’re down. Allen has been pretty mediocre the last couple weeks, but they’ve had some others breakout finally, namely Jeanty and Evans. If they keep it up they should easily hang on to their playoff spot, especially as their remaining schedule isn’t too terrible.`,
   },
