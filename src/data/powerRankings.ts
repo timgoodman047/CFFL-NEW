@@ -1,6 +1,6 @@
 export const powerRankings = {
-  week: 9,
-  published: "November 12th, 2026",
+  week: 10,
+  published: "November 25th, 2026",
 
   rankings: [
   {
@@ -10,7 +10,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Short Board Champ has officially reached the stage where everyone is rooting for his downfall because they're tired of looking at him. First in points. First in all-play. Sitting at 7-2. Every week another manager talks himself into believing he's vulnerable, and every week he reminds the league there's a difference between hope and reality. Right now the biggest threat to this team is becoming so arrogant that he accidentally starts his kicker at flex.`,
+    summary: `The mighty has fallen a rung or two. They are the worst team over the last three weeks, averaging just 107pts during it. Maye died, and Lawrence decided to play like himself from 5 years ago against the Giants. To make matters worse the bread and butter of their team, Puka, when he wasn’t chanting nazi propaganda tore up his knee and is out for the season. They traded for some help there and hopefully it will stop the bleeding.',
   },
 
   {
@@ -20,7 +20,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `Nobody has accomplished less with more. Second in points. Fourth in all-play. Five spots outside where he'd be if fantasy football rewarded competence. Every week this roster scores enough to win a championship, then finds a creative new way to walk into a rake. At this point we're basically watching a Ferrari get driven into a lake every Sunday. The talent is undeniable. The execution belongs in a police report.`,
+    summary: `Since Week 7 its just been an utter disaster for them. Went from first in RB points to 6th, so K9 need to get his shit together and start playing again. Luckily they still have the best WR core in the league, and maybe that will be enough for them to hold onto the wildcard. Special teams has been a real help over this stretch keeping them at least somewhat in the mix, Houston D has 44pts scored over the last 3 weeks.`,
   },
 
   {
@@ -30,7 +30,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Dirty Mike spent weeks acting like the league belonged to him. Then reality showed up with a folding chair. The roster is still stacked and the quarterbacks are still ridiculous, but the recent dip has taken some shine off the title-favorite talk. This is still a contender. It's just harder to call yourself the villain when you've lost the room and half the audience is laughing at you.`,
+    summary: `They’re hot then they’re cold, they’re in then they’re out, they’re up then they’re down. Allen has been pretty mediocre the last couple weeks, but they’ve had some others breakout finally, namely Jeanty and Evans. If they keep it up they should easily hang on to their playoff spot, especially as their remaining schedule isn’t too terrible.`,
   },
 
   {
@@ -40,7 +40,7 @@ export const powerRankings = {
 
     precision: 0.0,
 
-    summary: `The Locked Room is what happens when a team cashes every lucky check and then the bank finally calls. Five and four looks nice until you realize the recent performance has been a dumpster rolling downhill. Earlier this year people treated this team like a contender. Now they're checking the standings twice to make sure the record is real. A playoff spot remains likely. So does an immediate playoff exit.`,
+    summary: `Weeks 7-9 pretty much killed their playoff run. They have had decent production the last two weeks but probably too little too late. 121.76pts out of wildcard, though with their record they could sneak in with a couple wins. Traded away some of their key pieces though, so don’t see it happening.`,
   },
 
   {
@@ -50,7 +50,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Fantasy football has never seen a team get kicked in the groin this many times. Fourth in scoring. Second in all-play. Somehow 4-5. If Bills Mafia had received even average scheduling luck he'd probably be competing for the one-seed. Instead, he's spent three months getting everybody's Super Bowl performance while other teams collect free wins against opponents scoring 87 points. Nobody with a pulse wants to see this team sneak into the playoffs.`,
+    summary: `Two weeks ago they scored the most points of the week, this week they had the least. Been a real roller coaster of emotions and now they are 88.9pts out of wildcard. Dead last in WR points scored which is a big red flag in PPR. Hopefully Mendoza knows to throw Bowers way, cause they are gonna need him bad down this stretch. Atlanta is past their bye, so maybe they can start throwing some points up the next few weeks.`,
   },
 
   {
@@ -60,7 +60,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `For half the season Red Kingdom looked like a team sleepwalking toward another disappointing finish. Then he remembered he's actually good at fantasy football. The recent numbers are elite, the running backs are carrying bodies off the field, and suddenly he's climbing the rankings like he found the difficulty settings. The bad news for the league is that confidence is returning. The bad news for Red Kingdom is we all remember what happened the last time expectations got high.`,
+    summary: `Has been on an absolute tear lately and now has a 5 game winning streak. Crushing it at RB more than Jacobs had bashed his girlfriend’s face in, they’re now first in RB points scored. Patty has started to step up again, averaging over 33pts the last four weeks. Kicker is their only real weakness at this point, might be time to start streaming at that spot.`,
   },
 
   {
@@ -70,7 +70,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `Tom changed his team name because changing the standings wasn't an option. Sixth in all-play. Seventh in power rankings. Three and six in actual games. That's genuinely impressive. Most bad teams are bad because they stink. This team is bad because the fantasy gods apparently have a personal grudge. Every week the metrics say contender, and every Tuesday the standings say "lol nope." If he misses the playoffs, he'll have a legitimate claim that the league owes him emotional damages.`,
+    summary: `Hottest team over the last three weeks but doesn’t have much to show for it. Schedule has been brutal, teams have scored over 125pts against them in 8 of the 11 weeks played which leads the league. Their WRs have been on a tear since week 6, and have them almost 30pts above the median. Only 36pts out of wildcard now with three weeks left to play, so very much still in the playoff mix.`,
   },
 
   {
@@ -80,7 +80,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `WHO DEY has quietly become the guy nobody notices until he's standing behind them with a knife. Best three-week stretch in the league. Five wins. A roster that's suddenly clicking everywhere. While everyone else was arguing about contenders, WHO DEY simply started collecting victories. The only question is whether this is the beginning of a late-season surge or a heater that ends the second somebody points it out. Congratulations, we just pointed it out.`,
+    summary: `Dey cooking right now. On a four game winning streak and are averaging 156pts during it. Burrow is on his way to an MVP and taking this team with them, #1 at QB points scored. Mitt Johnson might have one more week in him before K9 returns but they did just an RB to their mix that will hopefully solidify that position a bit more for them.`,
   },
 
   {
@@ -90,7 +90,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Let's stop pretending. This team is the biggest fraud in CFFL history. Six and three with the ninth-best scoring output and ninth-best all-play record is the fantasy equivalent of winning a marathon on a Segway. Every advanced metric has looked at this roster and immediately called security. Scheduled Dress Year keeps winning games despite mountains of evidence suggesting he shouldn't. If luck were a roster position, he'd have the overall RB1.`,
+    summary: `Aside from last weeks slaughtering of their opponent they have been one of the worst teams over the last four weeks. Totaling just 5 all play wins if excluding week 10. They are 9th in QB and WR scoring which are generally kind of the big two in terms of points. They are 3rd in RB, but its just not enough to overcome it. They are miraculously 7-4 an in 4th place, they will probably make playoffs, but baring some insane hot streak they will probably be a first round knockout.`,
   },
 
   {
@@ -100,7 +100,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `One win. Eight losses. Nine hundred points scored. There are abandoned Blockbuster locations showing more signs of life. At some point you stop talking about playoffs and start focusing on achievable goals, like breaking 100 points consistently or ruining somebody else's season. The championship dream is over. The best-case scenario now is becoming a cautionary tale for future generations of CFFL managers.`,
+    summary: `They’ve averaged 112pts over the last 3 week which is a lot better than 85, but its still the 2nd worst of any team in the league during that stretch. At least they have a 5th round keeper in Parker Washington for next year. 342pts out of wildcard and 220pts away from 9th place so unfortunately it looks like the dress is all but a sure thing at this point.`,
   },
 ]
 };
