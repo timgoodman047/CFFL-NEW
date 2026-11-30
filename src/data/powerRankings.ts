@@ -10,7 +10,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `The mighty has fallen a rung or two. They are the worst team over the last three weeks, averaging just 107pts during it. Maye died, and Lawrence decided to play like himself from 5 years ago against the Giants. To make matters worse the bread and butter of their team, Puka, when he wasn’t chanting nazi propaganda tore up his knee and is out for the season. They traded for some help there and hopefully it will stop the bleeding.',
+    summary: `The mighty has fallen a rung or two. They are the worst team over the last three weeks, averaging just 107pts during it. Maye died, and Lawrence decided to play like himself from 5 years ago against the Giants. To make matters worse the bread and butter of their team, Puka, when he wasn’t chanting nazi propaganda tore up his knee and is out for the season. They traded for some help there and hopefully it will stop the bleeding.`,
   },
 
   {
@@ -20,7 +20,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `The mighty has fallen a rung or two. They are the worst team over the last three weeks, averaging just 107pts during it. Maye died, and Lawrence decided to play like himself from 5 years ago against the Giants. To make matters worse the bread and butter of their team, Puka, when he wasn’t chanting nazi propaganda tore up his knee and is out for the season. They traded for some help there and hopefully it will stop the bleeding.',
+    summary: `Since Week 7 its just been an utter disaster for them. Went from first in RB points to 6th, so K9 need to get his shit together and start playing again. Luckily they still have the best WR core in the league, and maybe that will be enough for them to hold onto the wildcard. Special teams has been a real help over this stretch keeping them at least somewhat in the mix, Houston D has 44pts scored over the last 3 weeks.`,
   },
 
   {
