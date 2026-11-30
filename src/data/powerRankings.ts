@@ -8,7 +8,7 @@ export const powerRankings = {
     previousRank: 2,
     team: "Short Board Champ",
 
-    precision: 0,
+    precision: 3.5,
 
     summary: `The mighty has fallen a rung or two. They are the worst team over the last three weeks, averaging just 107pts during it. Maye died, and Lawrence decided to play like himself from 5 years ago against the Giants. To make matters worse the bread and butter of their team, Puka, when he wasn’t chanting nazi propaganda tore up his knee and is out for the season. They traded for some help there and hopefully it will stop the bleeding.`,
   },
@@ -78,7 +78,7 @@ export const powerRankings = {
     previousRank: 8,
     team: "WHO DEY",
 
-    precision: 0,
+    precision: 3.1,
 
     summary: `Dey cooking right now. On a four game winning streak and are averaging 156pts during it. Burrow is on his way to an MVP and taking this team with them, #1 at QB points scored. Mitt Johnson might have one more week in him before K9 returns but they did just an RB to their mix that will hopefully solidify that position a bit more for them.`,
   },
