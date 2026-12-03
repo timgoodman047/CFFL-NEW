@@ -78,7 +78,7 @@ export const powerRankings = {
     previousRank: 8,
     team: "WHO DEY",
 
-    precision: 0,
+    precision: 1.1,
 
     summary: `Dey cooking right now. On a four game winning streak and are averaging 156pts during it. Burrow is on his way to an MVP and taking this team with them, #1 at QB points scored. Mitt Johnson might have one more week in him before K9 returns but they did just an RB to their mix that will hopefully solidify that position a bit more for them.`,
   },
@@ -88,7 +88,7 @@ export const powerRankings = {
     previousRank: 9,
     team: "Scheduled Dress Year",
 
-    precision: 0,
+    precision: 0.4,
 
     summary: `Aside from last weeks slaughtering of their opponent they have been one of the worst teams over the last four weeks. Totaling just 5 all play wins if excluding week 10. They are 9th in QB and WR scoring which are generally kind of the big two in terms of points. They are 3rd in RB, but its just not enough to overcome it. They are miraculously 7-4 an in 4th place, they will probably make playoffs, but baring some insane hot streak they will probably be a first round knockout.`,
   },
