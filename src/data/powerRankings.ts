@@ -1,6 +1,6 @@
 export const powerRankings = {
-  week: 10,
-  published: "November 25th, 2026",
+  week: 11,
+  published: "December 3rd, 2026",
 
   rankings: [
   {
