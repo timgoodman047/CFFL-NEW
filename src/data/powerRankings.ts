@@ -10,7 +10,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `The mighty has fallen a rung or two. They are the worst team over the last three weeks, averaging just 107pts during it. Maye died, and Lawrence decided to play like himself from 5 years ago against the Giants. To make matters worse the bread and butter of their team, Puka, when he wasn’t chanting nazi propaganda tore up his knee and is out for the season. They traded for some help there and hopefully it will stop the bleeding.`,
+    summary: `Got a much needed win to keep first place, but a fairly lucky one as they could’ve only beaten three teams this week. Four weeks in a row now they’ve failed to score more than half the league. Still struggling at WR without Puka and Lawrence lost all his TDs to a back RB this week. If one of those things get fixed then they should see a resurgence they had from weeks 3-8.`,
   },
 
   {
@@ -20,7 +20,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `Since Week 7 its just been an utter disaster for them. Went from first in RB points to 6th, so K9 need to get his shit together and start playing again. Luckily they still have the best WR core in the league, and maybe that will be enough for them to hold onto the wildcard. Special teams has been a real help over this stretch keeping them at least somewhat in the mix, Houston D has 44pts scored over the last 3 weeks.`,
+    summary: `One of the worst defeats anyone has had in recent memory, a 44pt Chuba clinic on a Monday night handed them their 6th defeat in a row. Could’ve only lost to two teams and of course was matched up with one of them. This was their 2nd unlucky loss in three weeks, and should have playoffs all locked up but are in a battle to hang on to wild card. JSN and Amon continue their domination but they’ve also got an LA RB duo producing with Corum and Hampton now as well.`,
   },
 
   {
@@ -30,7 +30,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `They’re hot then they’re cold, they’re in then they’re out, they’re up then they’re down. Allen has been pretty mediocre the last couple weeks, but they’ve had some others breakout finally, namely Jeanty and Evans. If they keep it up they should easily hang on to their playoff spot, especially as their remaining schedule isn’t too terrible.`,
+    summary: `Went from most points scored last week to second to last this week. Four losses in their last five weeks and two of those were against the lowest scoring teams in the league. They are on the outside looking in on playoffs, 73pts out of wildcard. Allen has been abysmal the last four weeks, averaging just 14pts, and the future of this team is going to live or die on what he does the remaining few weeks. WR room is still great even though AJ looks like he’s done for the year. `,
   },
 
   {
@@ -40,7 +40,7 @@ export const powerRankings = {
 
     precision: 0.0,
 
-    summary: `Weeks 7-9 pretty much killed their playoff run. They have had decent production the last two weeks but probably too little too late. 121.76pts out of wildcard, though with their record they could sneak in with a couple wins. Traded away some of their key pieces though, so don’t see it happening.`,
+    summary: `Sold off a couple of their big players and put together one of their more impressive weeks lately. In a playoff spot now but because of the remaining league matchups keeping that spot doesn’t look favorable especially as they have to play the 1st and 2nd highest scoring teams of the league.`,
   },
 
   {
@@ -50,7 +50,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Two weeks ago they scored the most points of the week, this week they had the least. Been a real roller coaster of emotions and now they are 88.9pts out of wildcard. Dead last in WR points scored which is a big red flag in PPR. Hopefully Mendoza knows to throw Bowers way, cause they are gonna need him bad down this stretch. Atlanta is past their bye, so maybe they can start throwing some points up the next few weeks.`,
+    summary: `Got rid of their ATL superstars and looks like they’ve officially thrown in the towel. Bowers couldn’t stay healthy long enough to make a difference and Waddle might be the biggest bust of the year. Got themselves another 1st rounder and Achane as a keeper next year.`,
   },
 
   {
@@ -60,7 +60,7 @@ export const powerRankings = {
 
     precision: 3.35,
 
-    summary: `Has been on an absolute tear lately and now has a 5 game winning streak. Crushing it at RB more than Jacobs had bashed his girlfriend’s face in, they’re now first in RB points scored. Patty has started to step up again, averaging over 33pts the last four weeks. Kicker is their only real weakness at this point, might be time to start streaming at that spot.`,
+    summary: `Had a pretty bad week and has us worried about their WRs right now. McMillan has been a tad inconsistent and apparently Golden needs Watson taking away defenders to be productive. Pretty stacked at RB with four on their team that could be anyone’s #1. If the refs stop fucking over Pat maybe he can get back to what he was doing the last four weeks. Their record and points for basically has playoffs locked up for them now and first round bye is within their grasp.`,
   },
 
   {
@@ -70,7 +70,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `Hottest team over the last three weeks but doesn’t have much to show for it. Schedule has been brutal, teams have scored over 125pts against them in 8 of the 11 weeks played which leads the league. Their WRs have been on a tear since week 6, and have them almost 30pts above the median. Only 36pts out of wildcard now with three weeks left to play, so very much still in the playoff mix.`,
+    summary: `Best team over the last three weeks, and hasn’t scored under 125pts since week 6. They still somehow find themselves with just 5 wins and 25pts out of wildcard. Made a trade that sent Bijan to them and now own the #1 & 2 overall draft picks from 2026. Davante is supposed to come back in a week and will be a dangerous WR core going forward. Just need to make the playoffs and they have a great shot at winning it all.`,
   },
 
   {
@@ -80,7 +80,7 @@ export const powerRankings = {
 
     precision: 1.1,
 
-    summary: `Dey cooking right now. On a four game winning streak and are averaging 156pts during it. Burrow is on his way to an MVP and taking this team with them, #1 at QB points scored. Mitt Johnson might have one more week in him before K9 returns but they did just an RB to their mix that will hopefully solidify that position a bit more for them.`,
+    summary: `Two pretty mediocre weeks in a row. Mitt probably taking a backseat with Walker back for now. They Ja’Marr needs to get out of this fuck and quickly, only 7.6pts scored over the last two weeks. The good news is their RB production looks a lot better lately. Big matchup this week as the winner is pretty much guaranteed playoffs, though if they lose its not a huge deal as they get to play the worst team in week 14.`,
   },
 
   {
@@ -90,7 +90,7 @@ export const powerRankings = {
 
     precision: 0.4,
 
-    summary: `Aside from last weeks slaughtering of their opponent they have been one of the worst teams over the last four weeks. Totaling just 5 all play wins if excluding week 10. They are 9th in QB and WR scoring which are generally kind of the big two in terms of points. They are 3rd in RB, but its just not enough to overcome it. They are miraculously 7-4 an in 4th place, they will probably make playoffs, but baring some insane hot streak they will probably be a first round knockout.`,
+    summary: `Cancel the dress shopping. Haven’t seen a team this lucky since 2021 when the team 9th in points won it all. To be fair in two of the last three weeks they have been pretty impressive, scoring over 160pts. They are 3-0 in games decided by less than 5pts this year, nobody has had more than 2 wins since 2021. Apparently QB points don’t matter when your RBs put up a combined 77pts.`,
   },
 
   {
@@ -100,7 +100,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `They’ve averaged 112pts over the last 3 week which is a lot better than 85, but its still the 2nd worst of any team in the league during that stretch. At least they have a 5th round keeper in Parker Washington for next year. 342pts out of wildcard and 220pts away from 9th place so unfortunately it looks like the dress is all but a sure thing at this point.`,
+    summary: `406pts out of wildcard and 298pts out of ninth…`,
   },
 ]
 };
