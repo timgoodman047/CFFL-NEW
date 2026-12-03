@@ -58,7 +58,7 @@ export const powerRankings = {
     previousRank: 5,
     team: "Red Kingdom",
 
-    precision: 0,
+    precision: 3.35,
 
     summary: `Has been on an absolute tear lately and now has a 5 game winning streak. Crushing it at RB more than Jacobs had bashed his girlfriend’s face in, they’re now first in RB points scored. Patty has started to step up again, averaging over 33pts the last four weeks. Kicker is their only real weakness at this point, might be time to start streaming at that spot.`,
   },
