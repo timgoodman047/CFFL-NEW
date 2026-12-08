@@ -9,6 +9,16 @@ export const allTimeStandings = {
     seasons: 20,
   },
 
+  danny: {
+  wins: 150,
+  losses: 109,
+  ties: 4,
+  winPct: 0.5779,
+  championships: 4,
+  runnerUps: 1,
+  seasons: 20,
+},
+
   brian: {
     wins: 137,
     losses: 125,
