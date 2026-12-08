@@ -42,7 +42,7 @@ Record: {franchise.overallRecord}
  
 <br />
  
-Championships: {franchise.championships}
+Championships: {franchise.championships.length}
  
 <br />
  
