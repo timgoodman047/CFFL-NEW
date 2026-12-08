@@ -14,6 +14,7 @@ tim: [
 { year: 2023, finish: "5th Place" },
 { year: 2022, finish: "Runner-Up" },
 { year: 2019, finish: "Champion" },
+{ year: 2017, finish: "Champion" },  
 { year: 2012, finish: "Champion" }
 ],
  
@@ -21,7 +22,6 @@ brian: [
 { year: 2025, finish: "4th Place" },
 { year: 2024, finish: "7th Place" },
 { year: 2023, finish: "8th Place" },
-{ year: 2017, finish: "Champion" },
 { year: 2016, finish: "Champion" },
 { year: 2010, finish: "Champion" }
 ],
