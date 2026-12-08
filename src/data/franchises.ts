@@ -1,4 +1,27 @@
 import { history } from "./history";
+import { allTimeStandings } from "./allTimeStandings";
+
+function buildRecord(ownerKey: keyof typeof allTimeStandings) {
+  const stats = allTimeStandings[ownerKey];
+
+  if (!stats) {
+    return {
+      overallRecord: "0-0",
+      winningPct: 0,
+      yearsActive: 0,
+      runnerUps: [],
+    };
+  }
+
+  return {
+    overallRecord:
+      `${stats.wins}-${stats.losses}` +
+      (stats.ties ? `-${stats.ties}` : ""),
+    winningPct: stats.winPct,
+    yearsActive: stats.seasons,
+    runnerUps: Array(stats.runnerUps).fill(0),
+  };
+}
 
 const franchiseData = [
   {
