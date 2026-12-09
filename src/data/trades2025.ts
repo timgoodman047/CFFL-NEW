@@ -1,78 +1,127 @@
 export const trades2025 = [
   {
     week: 13,
-    teams: ["Danny", "Jeff"],
-    details: [
-      "Nico Collins → Jeff",
-      "Cade Otton → Danny",
-      "2026 Round 1 Pick → Danny",
-      "2026 Round 3 Pick → Jeff",
-    ],
+    sideA: {
+      owner: "Danny",
+      received: [
+        "Nico Collins",
+        "2026 Round 15 Pick",
+      ],
+    },
+    sideB: {
+      owner: "Jeff",
+      received: [
+        "Cade Otton",
+        "2026 Round 3 Pick",
+      ],
+    },
   },
 
   {
     week: 13,
-    teams: ["Spencer", "Jeff"],
-    details: [
-      "Davante Adams → Jeff",
-      "Jauan Jennings → Spencer",
-      "2026 Round 1 Pick → Spencer",
-      "2026 Round 2 Pick → Jeff",
-    ],
+    sideA: {
+      owner: "Spencer",
+      received: [
+        "Davante Adams",
+        "2026 Round 16 Pick",
+      ],
+    },
+    sideB: {
+      owner: "Jeff",
+      received: [
+        "Jauan Jennings",
+        "2026 Round 2 Pick",
+      ],
+    },
   },
 
   {
-  week: 8,
-  teams: ["Tim", "Jason"],
-  details: [
-    "Justin Jefferson → Jason",
-    "Jaylen Warren → Tim",
-    "Brian Thomas Jr. → Tim",
-  ],
-},
+    week: 8,
+    sideA: {
+      owner: "Tim",
+      received: [
+        "Justin Jefferson",
+      ],
+    },
+    sideB: {
+      owner: "Jason",
+      received: [
+        "Jaylen Warren",
+        "Brian Thomas Jr.",
+      ],
+    },
+  },
 
   {
     week: 6,
-    teams: ["Tim", "Chris"],
-    details: [
-      "Derrick Henry → Chris",
-      "J.K. Dobbins → Chris",
-      "Bo Nix → Chris",
-      "Khalil Shakir → Tim",
-      "Jameson Williams → Tim",
-    ],
+    sideA: {
+      owner: "Tim",
+      received: [
+        "Derrick Henry",
+        "Khalil Shakir",
+      ],
+    },
+    sideB: {
+      owner: "Chris",
+      received: [
+        "J.K. Dobbins",
+        "Jameson Williams",
+        "Bo Nix",
+      ],
+    },
   },
 
   {
     week: 5,
-    teams: ["Danny", "Nick"],
-    details: [
-      "Nick Chubb → Nick",
-      "Terry McLaurin → Nick",
-      "Marvin Harrison Jr. → Danny",
-      "Woody Marks → Danny",
-    ],
+    sideA: {
+      owner: "Danny",
+      received: [
+        "Nick Chubb",
+        "Marvin Harrison Jr.",
+      ],
+    },
+    sideB: {
+      owner: "Nick",
+      received: [
+        "Terry McLaurin",
+        "Woody Marks",
+      ],
+    },
   },
 
   {
     week: 3,
-    teams: ["Spencer", "Jason"],
-    details: [
-      "DJ Moore → Jason",
-      "Justin Jefferson → Jason",
-      "Ashton Jeanty → Spencer",
-      "Isiah Pacheco → Spencer",
-    ],
+    sideA: {
+      owner: "Spencer",
+      received: [
+        "DJ Moore",
+        "Ashton Jeanty",
+      ],
+    },
+    sideB: {
+      owner: "Jason",
+      received: [
+        "Justin Jefferson",
+        "Isiah Pacheco",
+      ],
+    },
   },
 
   {
     week: 2,
-    teams: ["Tim", "Jeff"],
-    details: [
-      "Mike Evans → Jeff",
-      "Davante Adams → Jeff",
-      "Dak Prescott → Tim",
-      "David Montgomery → Tim",
-    ],
+    sideA: {
+      owner: "Tim",
+      received: [
+        "Mike Evans",
+        "Dak Prescott",
+      ],
+    },
+    sideB: {
+      owner: "Jeff",
+      received: [
+        "Davante Adams",
+        "David Montgomery",
+      ],
+    },
   },
 ];
