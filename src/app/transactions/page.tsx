@@ -5,6 +5,8 @@ getUsers,
 getRosters,
 getPlayers,
 } from "../../lib/sleeper";
+
+import { trades2025 } from "../../data/trades2025";
  
 export default async function TransactionsPage() {
 const currentWeek =
@@ -62,7 +64,48 @@ marginBottom: "24px",
 >
 📋 League Transactions
 </h1>
- 
+
+<div
+style={{
+background: "#111c2d",
+padding: "20px",
+borderRadius: "12px",
+marginBottom: "24px",
+}}
+>
+<h2 style={{ color: "#facc15", marginTop: 0 }}>
+📚 2025 Trade Archive
+</h2>
+
+{trades2025.map((trade, idx) => (
+<div
+key={idx}
+style={{
+borderTop: idx === 0 ? "none" : "1px solid #334155",
+paddingTop: idx === 0 ? 0 : "12px",
+marginTop: idx === 0 ? 0 : "12px",
+}}
+>
+<div style={{ color: "#22c55e", fontWeight: "bold" }}>
+Week {trade.week}
+</div>
+
+<div style={{ marginBottom: "8px" }}>
+{trade.teams.join(" ↔ ")}
+</div>
+
+{trade.details.map((detail, detailIdx) => (
+<div
+key={detailIdx}
+style={{ color: "#cbd5e1" }}
+>
+• {detail}
+</div>
+))}
+</div>
+))}
+</div>
+  
 {allTransactions.length === 0 ? (
 <div
 style={{
