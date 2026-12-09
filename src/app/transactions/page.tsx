@@ -227,9 +227,7 @@ No transactions found.
 </div>
 ) : (
 allTransactions.map(
-(
-transaction: any
-) => {
+(transaction: any) => {
 const creator =
 users.find(
 (user: any) =>
@@ -391,7 +389,8 @@ playerId}
 );
 }
 )
-)}
+))
+}
 </main>
 );
 }
