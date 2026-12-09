@@ -8,9 +8,18 @@ getPlayers,
 
 import { trades2025 } from "../../data/trades2025";
  
-export default async function TransactionsPage() {
+export default async function TransactionsPage({
+ searchParams,
+}: {
+ searchParams?: {
+  season?: string;
+ };
+}) {
+const season =
+ searchParams?.season ?? "2026";
+
 const currentWeek =
-await getCurrentWeek();
+ await getCurrentWeek();
  
 const allTransactions = [];
  
@@ -65,6 +74,55 @@ marginBottom: "24px",
 📋 League Transactions
 </h1>
 
+<div
+style={{
+display: "flex",
+gap: "12px",
+marginBottom: "24px",
+}}
+>
+<a
+href="/transactions?season=2026"
+style={{
+padding: "10px 16px",
+borderRadius: "8px",
+textDecoration: "none",
+background:
+ season === "2026"
+  ? "#22c55e"
+  : "#111c2d",
+color:
+ season === "2026"
+  ? "#000"
+  : "#fff",
+fontWeight: "bold",
+}}
+>
+2026 Live
+</a>
+
+<a
+href="/transactions?season=2025"
+style={{
+padding: "10px 16px",
+borderRadius: "8px",
+textDecoration: "none",
+background:
+ season === "2025"
+  ? "#22c55e"
+  : "#111c2d",
+color:
+ season === "2025"
+  ? "#000"
+  : "#fff",
+fontWeight: "bold",
+}}
+>
+2025 Trades
+</a>
+</div>
+
+{season === "2025" && (
 <div
 style={{
 background: "#111c2d",
@@ -154,8 +212,10 @@ style={{ color: "#cbd5e1" }}
 </div>
 ))}
 </div>
-  
-{allTransactions.length === 0 ? (
+)}
+
+{season === "2026" &&
+ (allTransactions.length === 0 ? (
 <div
 style={{
 background: "#111c2d",
@@ -260,7 +320,7 @@ color: "#94a3b8",
 )
 )}
 </div>
-)}
+))}
 
 <div
 style={{
