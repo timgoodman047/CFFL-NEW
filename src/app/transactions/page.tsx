@@ -309,7 +309,7 @@ color: "#94a3b8",
 }}
 >
 <strong>Draft Picks:</strong>
- 
+
 {transaction.draft_picks.map(
 (pick: any, idx: number) => (
 <div key={idx}>
@@ -320,7 +320,7 @@ color: "#94a3b8",
 )
 )}
 </div>
-))}
+)}
 
 <div
 style={{
