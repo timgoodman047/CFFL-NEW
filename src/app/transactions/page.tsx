@@ -82,26 +82,75 @@ marginBottom: "24px",
 key={idx}
 style={{
 borderTop: idx === 0 ? "none" : "1px solid #334155",
-paddingTop: idx === 0 ? 0 : "12px",
-marginTop: idx === 0 ? 0 : "12px",
+paddingTop: idx === 0 ? 0 : "16px",
+marginTop: idx === 0 ? 0 : "16px",
 }}
 >
-<div style={{ color: "#22c55e", fontWeight: "bold" }}>
+<div
+style={{
+color: "#22c55e",
+fontWeight: "bold",
+marginBottom: "8px",
+}}
+>
 Week {trade.week}
 </div>
 
-<div style={{ marginBottom: "8px" }}>
-{trade.teams.join(" ↔ ")}
+<div
+style={{
+color: "#facc15",
+fontWeight: "bold",
+marginBottom: "12px",
+}}
+>
+{trade.sideA.owner} ↔ {trade.sideB.owner}
 </div>
 
-{trade.details.map((detail, detailIdx) => (
+<div style={{ marginBottom: "10px" }}>
 <div
-key={detailIdx}
+style={{
+color: "#22c55e",
+fontWeight: "bold",
+marginBottom: "4px",
+}}
+>
+{trade.sideA.owner} received
+</div>
+
+{trade.sideA.received.map(
+(asset: string, assetIdx: number) => (
+<div
+key={assetIdx}
 style={{ color: "#cbd5e1" }}
 >
-• {detail}
+• {asset}
 </div>
-))}
+)
+)}
+</div>
+
+<div>
+<div
+style={{
+color: "#22c55e",
+fontWeight: "bold",
+marginBottom: "4px",
+}}
+>
+{trade.sideB.owner} received
+</div>
+
+{trade.sideB.received.map(
+(asset: string, assetIdx: number) => (
+<div
+key={assetIdx}
+style={{ color: "#cbd5e1" }}
+>
+• {asset}
+</div>
+)
+)}
+</div>
 </div>
 ))}
 </div>
