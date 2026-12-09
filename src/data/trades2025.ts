@@ -22,14 +22,16 @@ export const trades2025 = [
   },
 
   {
-    week: 8,
-    teams: ["Tim", "Jason"],
-    details: [
-      "Justin Jefferson → Jason",
-      "Jaylen Warren → Tim",
-      "Brian Thomas Jr. → Tim",
-    ],
+  week: 8,
+  sideA: {
+    owner: "Tim",
+    assets: ["Justin Jefferson"],
   },
+  sideB: {
+    owner: "Jason",
+    assets: ["Jaylen Warren", "Brian Thomas Jr."],
+  },
+},
 
   {
     week: 6,
