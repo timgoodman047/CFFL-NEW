@@ -11,12 +11,14 @@ import { trades2025 } from "../../data/trades2025";
 export default async function TransactionsPage({
  searchParams,
 }: {
- searchParams?: {
+ searchParams?: Promise<{
   season?: string;
- };
+ }>;
 }) {
+const params = await searchParams;
+
 const season =
- searchParams?.season ?? "2026";
+ params?.season ?? "2026";
 
 const currentWeek =
  await getCurrentWeek();
