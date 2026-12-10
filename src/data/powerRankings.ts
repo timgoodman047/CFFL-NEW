@@ -10,7 +10,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Got a much needed win to keep first place, but a fairly lucky one as they could’ve only beaten three teams this week. Four weeks in a row now they’ve failed to score more than half the league. Still struggling at WR without Puka and Lawrence lost all his TDs to a back RB this week. If one of those things get fixed then they should see a resurgence they had from weeks 3-8.`,
+    summary: `The last five weeks are pretty close to as bad as someone could be. Out of 45 possible matchups they would have won just nine. They went for it though and made trades for Allen and Evans, two positions they have been struggling at for weeks. As long as Allen doesn’t have to play the Patriots anymore maybe they can turn this thing around. They can still get a first round bye though its no longer in their control.`,
   },
 
   {
@@ -20,7 +20,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `One of the worst defeats anyone has had in recent memory, a 44pt Chuba clinic on a Monday night handed them their 6th defeat in a row. Could’ve only lost to two teams and of course was matched up with one of them. This was their 2nd unlucky loss in three weeks, and should have playoffs all locked up but are in a battle to hang on to wild card. JSN and Amon continue their domination but they’ve also got an LA RB duo producing with Corum and Hampton now as well.`,
+    summary: `Just the worst time to have a bad week. After hanging onto wildcard for the majority of the season they now find themselves 0.92pts out of it. They are now effectively playing against a different team than their matchup for the week as a win means nothing for them. Their opponent has now scored over 125pts against them nine times which is tied for most. 3rd in points scored and 1st in points against, just brutal matchups this year.`,
   },
 
   {
@@ -28,9 +28,9 @@ export const powerRankings = {
     previousRank: 3,
     team: "Dirty Mike",
 
-    precision: 0,
+    precision: -5,
 
-    summary: `Went from most points scored last week to second to last this week. Four losses in their last five weeks and two of those were against the lowest scoring teams in the league. They are on the outside looking in on playoffs, 73pts out of wildcard. Allen has been abysmal the last four weeks, averaging just 14pts, and the future of this team is going to live or die on what he does the remaining few weeks. WR room is still great even though AJ looks like he’s done for the year. `,
+    summary: `Sold off their players in what seemed like the right move at the time, but who could’ve known Dak and Pickens would only combine for 13pts for their opponent and with CD they would’ve won the matchup, keeping their playoff hopes alive. Got almost half the 3rd round picks for next year though, so they should be back.`,
   },
 
   {
@@ -40,7 +40,7 @@ export const powerRankings = {
 
     precision: 0.0,
 
-    summary: `Sold off a couple of their big players and put together one of their more impressive weeks lately. In a playoff spot now but because of the remaining league matchups keeping that spot doesn’t look favorable especially as they have to play the 1st and 2nd highest scoring teams of the league.`,
+    summary: `Could be getting hot at just the right time. Can possibly secure 2nd place this week with a win, though they do need a couple other teams to lose. Brought CMC home, and we’ll see if they can get some redemption after their early exit in the playoffs last year.`,
   },
 
   {
@@ -50,7 +50,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `Got rid of their ATL superstars and looks like they’ve officially thrown in the towel. Bowers couldn’t stay healthy long enough to make a difference and Waddle might be the biggest bust of the year. Got themselves another 1st rounder and Achane as a keeper next year.`,
+    summary: `Just couldn’t get any consistency going this year. Won most points twice and had the biggest blowout, but also finished in the bottom half of scoring five times. They are also looking ahead to next year with a couple extra top picks and a keeper.`,
   },
 
   {
@@ -60,7 +60,7 @@ export const powerRankings = {
 
     precision: 3.35,
 
-    summary: `Had a pretty bad week and has us worried about their WRs right now. McMillan has been a tad inconsistent and apparently Golden needs Watson taking away defenders to be productive. Pretty stacked at RB with four on their team that could be anyone’s #1. If the refs stop fucking over Pat maybe he can get back to what he was doing the last four weeks. Their record and points for basically has playoffs locked up for them now and first round bye is within their grasp.`,
+    summary: `Most points scored this week and are now in the drivers seat for a first round bye, win this next week and its theirs. W/T spot has been a massive improvement for them, and having an RB1 in their FLEX spot is doing wonders as well. Did trade away CMC but got plenty of depth at RB to replace him.`,
   },
 
   {
@@ -70,7 +70,7 @@ export const powerRankings = {
     
     precision: 0,
 
-    summary: `Best team over the last three weeks, and hasn’t scored under 125pts since week 6. They still somehow find themselves with just 5 wins and 25pts out of wildcard. Made a trade that sent Bijan to them and now own the #1 & 2 overall draft picks from 2026. Davante is supposed to come back in a week and will be a dangerous WR core going forward. Just need to make the playoffs and they have a great shot at winning it all.`,
+    summary: `Their opponent sold out before the fat lady sang and they got themselves a possible two way street into playoffs now. A few key players on bye and Gibbs could possibly sit this week or see reduced shares. They do have his backup, Bijan, and Hall in the waiting though. If Higgins or Adams come back this week they should be just fine.`,
   },
 
   {
@@ -78,9 +78,9 @@ export const powerRankings = {
     previousRank: 8,
     team: "WHO DEY",
 
-    precision: 1.1,
+    precision: 4,
 
-    summary: `Two pretty mediocre weeks in a row. Mitt probably taking a backseat with Walker back for now. They Ja’Marr needs to get out of this fuck and quickly, only 7.6pts scored over the last two weeks. The good news is their RB production looks a lot better lately. Big matchup this week as the winner is pretty much guaranteed playoffs, though if they lose its not a huge deal as they get to play the worst team in week 14.`,
+    summary: `They scored the second least in points this week for the second time this year and are picking an awful time to fall apart. They are now in a must win game to stay in playoffs, luckily they are playing the worst team. They need Olave, Chase and Burrow to step it up, none of them have been consistent lately. One thing they don’t need to worry about is kicker, have been first in that position all year.`,
   },
 
   {
@@ -88,9 +88,9 @@ export const powerRankings = {
     previousRank: 9,
     team: "Scheduled Dress Year",
 
-    precision: 0.4,
+    precision: 4.5,
 
-    summary: `Cancel the dress shopping. Haven’t seen a team this lucky since 2021 when the team 9th in points won it all. To be fair in two of the last three weeks they have been pretty impressive, scoring over 160pts. They are 3-0 in games decided by less than 5pts this year, nobody has had more than 2 wins since 2021. Apparently QB points don’t matter when your RBs put up a combined 77pts.`,
+    summary: `Second in points two weeks in a row now, they may have turned the corner from pretender to contender. A win this week would guarantee them a shot at playing for money, and it should be a cake walk as they are playing a team that sold off all their players. With Jefferson and CD now their WRs are looking lethal to go with their #1 ranked RB core.`,
   },
 
   {
@@ -100,7 +100,7 @@ export const powerRankings = {
 
     precision: 0,
 
-    summary: `406pts out of wildcard and 298pts out of ninth…`,
+    summary: `They are averaging 104pts a game, that is the lowest average of any team since 2020 when the last place team averaged 95pts but that was three years before PPR was introduced into the league. Unfortunately they didn’t have much to sell off either as they only got one extra 4th round pick. They will have the first overall though, and Gibbs basically propelled the last place team to first this year (in power rankings anyway).`,
   },
 ]
 };
