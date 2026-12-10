@@ -131,7 +131,53 @@ storyline:
 {
 year: 2006,
 champion: "Danny",
-team: "Danny",
+championSlug: "danny",
+team: "Best Brother 06",
+runnerUp: "Brian",
+highestScore: 0,
+championshipScore: "TBD",
+mvp: "Brian",
+storyline:
+"Brian controlled the 2006 regular season with an 11-3 record and the league's highest point total, but Danny's Best Brother 06 captured the inaugural CFFL championship.",
+pointsLeader: "Brian",
+sacko: "Matt",
+
+semifinals: [
+"Danny advanced to the championship",
+"Brian advanced to the championship",
+],
+
+thirdPlaceGame:
+"Ryan Ederle finished 3rd",
+
+championship:
+"Best Brother 06 def. not this year rams",
+
+awards: [
+"Champion: Danny",
+"Runner-Up: Brian",
+"Third Place: Ryan Ederle",
+],
+
+standings: [
+"1. Danny (Best Brother 06) 7-7",
+"2. Brian (not this year rams) 11-3",
+"3. Ryan Ederle (ItsGoinDown) 7-7",
+"4. Tim (The Main Event) 9-5",
+"5. Drew (drewd) 6-8",
+"6. Tom (jack meoff) 6-8",
+"7. Team 2 (sspbaseball47) 5-9",
+"8. Matt (Ramslers) 5-9",
+],
+
+records: [
+"Most Points For: Brian (12,190)",
+"Best Record: Brian (11-3)",
+"Most High-Score Weeks: Brian (6)",
+],
+
+notes:
+"Inaugural CFFL season. Danny won the league's first championship.",
 },
 ].map((season) => ({
 runnerUp: "TBD",
