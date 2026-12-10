@@ -78,7 +78,7 @@ export const powerRankings = {
     previousRank: 8,
     team: "WHO DEY",
 
-    precision: 4,
+    precision: 4.26,
 
     summary: `They scored the second least in points this week for the second time this year and are picking an awful time to fall apart. They are now in a must win game to stay in playoffs, luckily they are playing the worst team. They need Olave, Chase and Burrow to step it up, none of them have been consistent lately. One thing they don’t need to worry about is kicker, have been first in that position all year.`,
   },
