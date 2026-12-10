@@ -74,27 +74,286 @@ team: "Moose Knuckles",
 {
 year: 2017,
 champion: "Tim",
-team: "Tim",
+championSlug: "tim",
+team: "The Champ",
+runnerUp: "Drew E",
+highestScore: 157,
+championshipScore: "91 - 81",
+mvp: "Tim",
+storyline:
+"Tim lived up to The Champ name by completing a 10-3 season with the 2017 CFFL championship. Tim defeated Matt in the semifinal and Drew E's Moose Knuckles in the title game.",
+pointsLeader: "Tim",
+sacko: "Chris",
+
+semifinals: [
+"Drew E def. Uncle Lyle 107 - 85",
+"Tim def. Matt 102 - 98",
+],
+
+thirdPlaceGame:
+"Uncle Lyle finished 3rd",
+
+championship:
+"The Champ def. Moose Knuckles 91 - 81",
+
+awards: [
+"Champion: Tim",
+"Runner-Up: Drew E",
+"Third Place: Uncle Lyle",
+"Best Record: Tim (10-3)",
+"Points Leader: Tim (1,215)",
+"Highest Weekly Score: Brian (157)",
+],
+
+standings: [
+"1. Tim (The Champ) 10-3",
+"2. Drew E (Moose Knuckles) 6-6-1",
+"3. Uncle Lyle (Orangeman) 9-3-1",
+"4. Matt (Fucking Clown Shoes) 7-6",
+"5. Danny (I'm Done) 7-4-2",
+"6. Brian (Las Vegas Raiders) 8-5",
+"7. Jason (No Name) 5-8",
+"8. Tom (VanDownByTheRivers) 2-10-1",
+"9. Chris (Hyde Ya Kids) 2-9-2",
+"10. Spencer (Breaston plants) 5-7-1",
+],
+
+records: [
+"Highest Weekly Score: Brian (157)",
+"Most Points For: Tim (1,215)",
+"Best Record: Tim (10-3)",
+],
+
+notes:
+"Tim won the 2017 championship after defeating Drew E's Moose Knuckles in the title game.",
 },
+
 {
 year: 2016,
 champion: "Brian",
-team: "Brian",
+championSlug: "brian",
+team: "Las Vegas Raiders",
+runnerUp: "Jason",
+highestScore: 145,
+championshipScore: "138 - 99",
+mvp: "Brian",
+storyline:
+"Brian's Las Vegas Raiders paired the league's best regular-season record with the 2016 championship. Brian defeated Tim in the semifinal before beating Jason's No Name in the title game.",
+pointsLeader: "Tim",
+sacko: "E-Man",
+
+semifinals: [
+"Jason def. Matt 116 - 51",
+"Brian def. Tim 78 - 70",
+],
+
+thirdPlaceGame:
+"Tim finished 3rd",
+
+championship:
+"Las Vegas Raiders def. No Name 138 - 99",
+
+awards: [
+"Champion: Brian",
+"Runner-Up: Jason",
+"Third Place: Tim",
+"Best Record: Brian (10-3)",
+"Points Leader: Tim (1,293)",
+"Highest Weekly Score: Tim (145)",
+],
+
+standings: [
+"1. Brian (Las Vegas Raiders) 10-3",
+"2. Jason (No Name) 7-5-1",
+"3. Tim (Papa's John) 7-6",
+"4. Matt (Big Dog HatestheNFL) 8-5",
+"5. Danny (Mr. Manager) 7-6",
+"6. Uncle Lyle (Orangeman) 6-7",
+"7. Tom (DreadsOutForHarambe) 5-8",
+"8. Chris (Newton's 4th Law) 4-9",
+"9. Spencer (Breaston plants) 5-8",
+"10. E-Man (Henry Rowengartner) 5-7-1",
+],
+
+records: [
+"Highest Weekly Score: Tim (145)",
+"Most Points For: Tim (1,293)",
+"Best Record: Brian (10-3)",
+],
+
+notes:
+"Brian completed a 10-3 season by defeating Jason in the 2016 championship game.",
 },
+
 {
 year: 2015,
 champion: "Jason",
-team: "Jason",
+championSlug: "jason",
+team: "No Name",
+runnerUp: "Danny",
+highestScore: 155,
+championshipScore: "127 - 106",
+mvp: "Jason",
+storyline:
+"Jason's No Name completed a championship run after a 6-7 regular season. Jason defeated regular-season points leader Brian in the semifinal and Danny in the championship.",
+pointsLeader: "Brian",
+sacko: "Tom",
+
+semifinals: [
+"Danny def. Matt 87 - 84",
+"Jason def. Brian 129 - 95",
+],
+
+thirdPlaceGame:
+"Brian finished 3rd",
+
+championship:
+"No Name def. The Fourth Awakens 127 - 106",
+
+awards: [
+"Champion: Jason",
+"Runner-Up: Danny",
+"Third Place: Brian",
+"Best Record: Brian (9-4)",
+"Points Leader: Brian (1,278)",
+"Highest Weekly Score: Brian (155)",
+],
+
+standings: [
+"1. Jason (No Name) 6-7",
+"2. Danny (The Fourth Awakens) 9-3-1",
+"3. Brian (LA Rams) 9-4",
+"4. Matt (No Good Charles) 7-6",
+"5. Chris (A.A. Ron) 6-7",
+"6. Tim (Dominic's T-Ravs) 8-4-1",
+"7. Spencer (Breaston plants) 4-9",
+"8. Uncle Jason (Mike Honcho Spread) 5-8",
+"9. Uncle Lyle (Orangeman) 5-8",
+"10. Tom (Dougie Spoons) 5-8",
+],
+
+records: [
+"Highest Weekly Score: Brian (155)",
+"Most Points For: Brian (1,278)",
+"Best Record: Brian (9-4)",
+],
+
+notes:
+"Jason won the 2015 championship after defeating Brian and Danny during the postseason.",
 },
+
 {
 year: 2014,
 champion: "Uncle Lyle",
+championSlug: "uncle-lyle",
 team: "Orangeman",
+runnerUp: "Chris",
+highestScore: 158,
+championshipScore: "119 - 108",
+mvp: "Uncle Lyle",
+storyline:
+"Uncle Lyle's Orangeman defeated the two strongest regular-season teams on the way to the 2014 championship. Orangeman beat 10-3 Danny in the semifinal before defeating Chris in the title game.",
+pointsLeader: "Danny",
+sacko: "Matt",
+
+semifinals: [
+"Chris def. Brian 68 - 63",
+"Uncle Lyle def. Danny 121 - 107",
+],
+
+thirdPlaceGame:
+"Brian finished 3rd",
+
+championship:
+"Orangeman def. (╯°□°）╯︵ ┻━┻ 119 - 108",
+
+awards: [
+"Champion: Uncle Lyle",
+"Runner-Up: Chris",
+"Third Place: Brian",
+"Best Record: Danny (10-3)",
+"Points Leader: Danny (1,416)",
+"Highest Weekly Score: Brian (158)",
+],
+
+standings: [
+"1. Uncle Lyle (Orangeman) 8-5",
+"2. Chris ((╯°□°）╯︵ ┻━┻) 9-4",
+"3. Brian (Beats by Ray) 7-6",
+"4. Danny (Leauge Champ) 10-3",
+"5. Tom (Rampage @ Chief Zee) 8-5",
+"6. Spencer (Breaston plants) 8-5",
+"7. Jason (Greenman) 5-8",
+"8. Tim (Going 4 Consolation) 4-9",
+"9. Uncle Jason (JoffreyJockItch) 4-9",
+"10. Matt (Fucking Ridiculous) 2-11",
+],
+
+records: [
+"Highest Weekly Score: Brian (158)",
+"Most Points For: Danny (1,416)",
+"Best Record: Danny (10-3)",
+],
+
+notes:
+"Uncle Lyle won the 2014 championship after defeating Danny and Chris.",
 },
+
 {
 year: 2013,
 champion: "Danny",
-team: "Danny",
+championSlug: "danny",
+team: "Heisenberg",
+runnerUp: "Matt",
+highestScore: 172,
+championshipScore: "75 - 56",
+mvp: "Danny",
+storyline:
+"Danny's Heisenberg defeated Matt's This is bullshit! to capture the 2013 CFFL championship. Getsy led the regular season in both record and points, but Danny eliminated Getsy in the semifinal.",
+pointsLeader: "Getsy",
+sacko: "Chris",
+
+semifinals: [
+"Matt def. Brian 122 - 83",
+"Danny def. Getsy 113 - 73",
+],
+
+thirdPlaceGame:
+"Brian finished 3rd",
+
+championship:
+"Heisenberg def. This is bullshit! 75 - 56",
+
+awards: [
+"Champion: Danny",
+"Runner-Up: Matt",
+"Third Place: Brian",
+"Best Record: Getsy (10-3)",
+"Points Leader: Getsy (1,378)",
+"Highest Weekly Score: Getsy (172)",
+],
+
+standings: [
+"1. Danny (Heisenberg) 7-6",
+"2. Matt (This is bullshit!) 6-7",
+"3. Brian (Manning of Steel) 9-4",
+"4. Getsy (ShartShorts) 10-3",
+"5. Spencer (Mr McGibblets) 7-6",
+"6. Jason (Kegel the Elf) 8-5",
+"7. Tim (Best 9th Place Team!) 4-9",
+"8. Uncle Lyle (realman) 4-9",
+"9. Tom (my 1st time here) 5-8",
+"10. Chris ((╯°□°）╯︵ ┻━┻) 5-8",
+],
+
+records: [
+"Highest Weekly Score: Getsy (172)",
+"Most Points For: Getsy (1,378)",
+"Best Record: Getsy (10-3)",
+],
+
+notes:
+"Danny won the 2013 championship after eliminating 10-3 Getsy and defeating Matt in the title game.",
 },
 {
 year: 2012,
