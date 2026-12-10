@@ -79,6 +79,16 @@ export const allTimeStandings = {
     playoffTrips: 4,
     seasons: 6,
   },
+  drewE: {
+ wins: 34,
+ losses: 30,
+ ties: 2,
+ winPct: 0.5469,
+ championships: 2,
+ runnerUps: 1,
+ playoffTrips: 5,
+ seasons: 5,
+},
   spencer: {
     wins: 108,
     losses: 140,
