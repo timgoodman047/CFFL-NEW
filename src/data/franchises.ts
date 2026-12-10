@@ -131,6 +131,21 @@ sleeperTeam: "Jeff",
 },
 
 {
+ slug: "drew-e",
+ owner: "Drew E",
+ name: "Drew E",
+ championships: [2018, 2021],
+ ...buildRecord("drewE"),
+ highestScore: 0,
+ highestPlayoffScore: 0,
+ moneyWon: "$0",
+ sleeperTeam: "The Mahomies",
+ bestFinish: 1,
+ notes: "",
+ bio: "Won championships in 2018 and 2021 while managing Moose Knuckles and The Mahomies.",
+},  
+  
+{
  slug: "uncle-lyle",
  owner: "Uncle Lyle",
  name: "Uncle Lyle",
