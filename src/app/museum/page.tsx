@@ -4,6 +4,7 @@ import FranchiseProfiles from "../../components/FranchiseProfiles";
 import RecordBook from "../../components/RecordBook";
 import SeasonBrowser from "../../components/SeasonBrowser";
 import RivalryTracker from "../../components/RivalryTracker";
+import { franchiseLineages } from "../../data/franchiseLineages";
 
 export default function MuseumPage() {
   return (
@@ -153,28 +154,83 @@ export default function MuseumPage() {
 </div>
 
 <div
-  style={{
-    background: "#111c2d",
-    padding: "20px",
-    borderRadius: "12px",
-  }}
+ style={{
+ background: "#111c2d",
+ padding: "20px",
+ borderRadius: "12px",
+ }}
 >
-  <h2
-    style={{
-      color: "#22c55e",
-    }}
-  >
-    🏆 Franchise Directory
-  </h2>
+ <h2
+ style={{
+ color: "#22c55e",
+ }}
+>
+ 🏆 Franchise Directory
+ </h2>
+ <a
+ href="/franchises"
+ style={{
+ color: "#22c55e",
+ }}
+>
+ Browse All Franchises →
+ </a>
+</div>
 
-  <a
-    href="/franchises"
-    style={{
-      color: "#22c55e",
-    }}
-  >
-    Browse All Franchises →
-  </a>
+<div
+ style={{
+ background: "#111c2d",
+ padding: "20px",
+ borderRadius: "12px",
+ }}
+>
+ <h2
+ style={{
+ color: "#22c55e",
+ marginTop: 0,
+ }}
+>
+ 🔄 Franchise Lineages
+ </h2>
+
+ <div
+ style={{
+ color: "#94a3b8",
+ marginBottom: "16px",
+ }}
+ >
+ Ownership succession throughout CFFL history
+ </div>
+
+ {franchiseLineages.map((lineage) => (
+ <div
+ key={lineage.id}
+ style={{
+ marginBottom: "16px",
+ }}
+ >
+ <div
+ style={{
+ color: "#facc15",
+ fontWeight: "bold",
+ marginBottom: "8px",
+ }}
+ >
+ {lineage.name}
+ </div>
+
+ {lineage.owners.map((owner, idx) => (
+ <div key={idx}>
+ <span style={{ color: "#e2e8f0" }}>
+ {owner.owner}
+ </span>
+ <span style={{ color: "#94a3b8" }}>
+ {" "}({owner.years})
+ </span>
+ </div>
+ ))}
+ </div>
+ ))}
 </div>
 
 <RivalryTracker />
