@@ -6,8 +6,8 @@ team: "Orangeman",
 },
 {
 year: 2021,
-champion: "Drew + Drew",
-team: "The Other",
+champion: "Drew E",
+team: "The Mahomies",
 },
 {
 year: 2020,
@@ -68,8 +68,8 @@ notes:
 },
 {
 year: 2018,
-champion: "Drew + Drew",
-team: "The Other",
+champion: "Drew E",
+team: "Moose Knuckles",
 },
 {
 year: 2017,
@@ -88,8 +88,8 @@ team: "Jason",
 },
 {
 year: 2014,
-champion: "D3",
-team: "D3",
+champion: "Uncle Lyle",
+team: "Orangeman",
 },
 {
 year: 2013,
@@ -103,8 +103,8 @@ team: "Tim",
 },
 {
 year: 2011,
-champion: "D3",
-team: "D3",
+champion: "Drew",
+team: "#4",
 },
 {
 year: 2010,
