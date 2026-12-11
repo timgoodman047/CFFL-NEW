@@ -19,9 +19,22 @@ export default async function FranchisePage({
  notFound();
 }
 
+const careerKeyMap = {
+ "drew-e": "drewE",
+ "uncle-lyle": "uncleLyle",
+ "ryan-ederle": "ryanEderle",
+ "uncle-jason": "uncleJason",
+ "e-man": "eMan",
+};
+
+const careerKey =
+ careerKeyMap[
+  franchise.slug as keyof typeof careerKeyMap
+ ] ?? franchise.slug;
+
 const careerData =
  ownerCareerData[
-  franchise.slug as keyof typeof ownerCareerData
+  careerKey as keyof typeof ownerCareerData
  ];
 
 const headToHead =
