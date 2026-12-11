@@ -1,4 +1,5 @@
 import { franchises } from "../../../data/franchises";
+import { ownerCareerData } from "../../../data/ownerCareerData";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -14,8 +15,13 @@ export default async function FranchisePage({
   );
 
   if (!franchise) {
-    notFound();
-  }
+ notFound();
+}
+
+const careerData =
+ ownerCareerData[
+  franchise.slug as keyof typeof ownerCareerData
+ ];
 
   return (
     <main
@@ -133,7 +139,76 @@ export default async function FranchisePage({
 </Link>
     ))}
 </div>
-      </div>
-    </main>
-  );
+ </div>
+
+{careerData && (
+<div
+ style={{
+ background: "#111c2d",
+ padding: "20px",
+ borderRadius: "12px",
+ marginTop: "20px",
+ }}
+>
+ <h2
+  style={{
+   color: "#22c55e",
+  }}
+ >
+  📜 Team History
+ </h2>
+
+ <div
+  style={{
+   display: "grid",
+   gap: "8px",
+   marginBottom: "20px",
+  }}
+ >
+  {careerData.teamNames.map(
+   (teamName, index) => (
+    <div
+     key={index}
+     style={{
+      background: "#1b2a40",
+      padding: "10px",
+      borderRadius: "8px",
+     }}
+    >
+     {teamName}
+    </div>
+   )
+  )}
+ </div>
+
+ {careerData.lineage.length > 0 && (
+  <>
+   <h2
+    style={{
+     color: "#22c55e",
+    }}
+   >
+    🔄 Franchise Lineage
+   </h2>
+
+   {careerData.lineage.map(
+    (entry, index) => (
+     <div
+      key={index}
+      style={{
+       marginBottom: "8px",
+       color: "#cbd5e1",
+      }}
+     >
+      {entry}
+     </div>
+    )
+   )}
+  </>
+ )}
+</div>
+)}
+
+ </main>
+);
 }
