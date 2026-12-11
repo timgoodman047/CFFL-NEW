@@ -173,10 +173,14 @@ export const ownerCareerData = {
   },
 
   tom: {
-    lineage: [
-      "Tom (2006-2020)",
-      "Jeff (2021-Present)",
-    ],
+  lineage: [
+    "Michael (2008-2009)",
+    "Getsy (2010-2013)",
+    "Uncle Jason (2014-2015)",
+    "E-Man (2016)",
+    "Drew E (2017-2021)",
+    "Tom (2022-Present)",
+  ],
     teamNames: [
       "2006 - jack meoff",
       "2008 - Rowin down the river",
