@@ -243,4 +243,123 @@ export const ownerCareerData = {
       "2026 - Dirty Mike",
     ],
   },
+
+  drew: {
+    lineage: [],
+    teamNames: [
+      "2006 - drewd",
+      "2008 - #4",
+      "2009 - #4",
+      "2010 - #4",
+      "2011 - #4",
+    ],
+  },
+
+  uncleLyle: {
+    lineage: [
+      "Drew (2006-2011)",
+      "Uncle Lyle (2012-2017)",
+      "Nick (2018-Present)",
+    ],
+    teamNames: [
+      "2012 - realman",
+      "2013 - realman",
+      "2014 - Orangeman",
+      "2015 - Orangeman",
+      "2016 - Orangeman",
+      "2017 - Orangeman",
+    ],
+  },
+
+  drewE: {
+    lineage: [
+      "Michael (2008-2009)",
+      "Getsy (2010-2013)",
+      "Uncle Jason (2014-2015)",
+      "E-Man (2016)",
+      "Drew E (2017-2021)",
+      "Tom (2022-Present)",
+    ],
+    teamNames: [
+      "2017 - Moose Knuckles",
+      "2018 - Moose Knuckles",
+      "2019 - The Mahomies",
+      "2020 - The Mahomies",
+      "2021 - The Mahomies",
+    ],
+  },
+
+  ryanEderle: {
+    lineage: [
+      "Ryan Ederle (2006-2010)",
+      "Jason (2011-Present)",
+    ],
+    teamNames: [
+      '2006 - ItsGoinDown',
+      '2008 - MIZZOU',
+      '2009 - DaBoobs',
+      '2010 - DaBear',
+    ],
+  },
+
+  getsy: {
+    lineage: [
+      "Michael (2008-2009)",
+      "Getsy (2010-2013)",
+      "Uncle Jason (2014-2015)",
+      "E-Man (2016)",
+      "Drew E (2017-2021)",
+      "Tom (2022-Present)",
+    ],
+    teamNames: [
+      "2010 - GetsysGoons",
+      "2011 - CecilShortsOwnsYou",
+      "2012 - Cecil'sNewShorts",
+      "2013 - ShartShorts",
+    ],
+  },
+
+  uncleJason: {
+    lineage: [
+      "Michael (2008-2009)",
+      "Getsy (2010-2013)",
+      "Uncle Jason (2014-2015)",
+      "E-Man (2016)",
+      "Drew E (2017-2021)",
+      "Tom (2022-Present)",
+    ],
+    teamNames: [
+      "2014 - JoffreyJockItch",
+      "2015 - Mike Honcho Spread",
+    ],
+  },
+
+  eMan: {
+    lineage: [
+      "Michael (2008-2009)",
+      "Getsy (2010-2013)",
+      "Uncle Jason (2014-2015)",
+      "E-Man (2016)",
+      "Drew E (2017-2021)",
+      "Tom (2022-Present)",
+    ],
+    teamNames: [
+      "2016 - Henry Rowengartner",
+    ],
+  },
+
+  michael: {
+    lineage: [
+      "Michael (2008-2009)",
+      "Getsy (2010-2013)",
+      "Uncle Jason (2014-2015)",
+      "E-Man (2016)",
+      "Drew E (2017-2021)",
+      "Tom (2022-Present)",
+    ],
+    teamNames: [
+      "2008 - TheSidewaysRaindrops",
+      "2009 - thesteelcurtain",
+    ],
+  },
 };
