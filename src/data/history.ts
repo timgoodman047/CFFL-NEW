@@ -2,17 +2,160 @@ const historicalChampions = [
 {
 year: 2022,
 champion: "Nick",
+championSlug: "nick",
 team: "Orangeman",
+runnerUp: "Jeff",
+highestScore: 191.42,
+championshipScore: "138.8 - 122.86",
+mvp: "Nick",
+storyline:
+"Nick's Orangeman won the 2022 championship despite Jeff posting the league's best record and leading the league in scoring.",
+pointsLeader: "Jeff",
+sacko: "Tim",
+
+semifinals: [
+"Nick def. Danny 138.8 - 122.86",
+"Jeff def. Tom 138.48 - 115.16",
+],
+
+thirdPlaceGame:
+"Tom finished 3rd",
+
+championship:
+"Orangeman def. Drew's Tears",
+
+awards: [
+"Champion: Nick",
+"Runner-Up: Jeff",
+"Third Place: Tom",
+],
+standings: [
+"1. Nick (Orangeman) 8-6",
+"2. Jeff (Drew's Tears) 10-4",
+"3. Tom (Jonesin for Younghoes) 7-7",
+"4. Danny (Vecna's 4th Victim) 9-5",
+"5. Matt (I Fucking Hate FantasyFootball) 8-6",
+"6. Brian (WHO DEY) 7-7",
+"7. Spencer (Fournette Flix n Chill) 3-11",
+"8. Jason (No Name) 5-9",
+"9. Chris (Lockett Up) 6-8",
+"10. Tim (CookVid-19) 7-7",
+],
+
+records: [
+"Highest Weekly Score: Jeff (191.42)",
+"Most Points For: Jeff (1975.72)",
+"Best Record: Jeff (10-4)",
+],
+
+notes:
+"Nick captured his first championship while denying Jeff a title after Jeff led the league in both wins and points scored.",
 },
 {
 year: 2021,
 champion: "Drew E",
+championSlug: "drew-e",
 team: "The Mahomies",
-},
+runnerUp: "Brian",
+highestScore: 209.2,
+championshipScore: "131.66 - 58.78",
+mvp: "Drew E",
+storyline:
+"Drew E's The Mahomies won the 2021 championship after defeating Brian in the title game. Chris led the regular season in scoring while Jeff and Chris both finished 9-5.",
+pointsLeader: "Chris",
+sacko: "Matt",
+
+semifinals: [
+"Brian def. Tim 109.94 - 106.92",
+"Drew E def. Danny 108.3 - 80.32",
+],
+
+thirdPlaceGame:
+"Chris finished 3rd",
+
+championship:
+"The Mahomies def. THE GREATEST SHOW ON TURF 131.66 - 58.78",
+
+awards: [
+"Champion: Drew E",
+"Runner-Up: Brian",
+"Third Place: Chris",
+],
+
+standings: [
+"1. Drew E (The Mahomies) 7-6-1",
+"2. Brian (THE GREATEST SHOW ON TURF) 6-8",
+"3. Chris (Lockett Up) 9-5",
+"4. Jeff (Tom's Tears) 9-5",
+"5. Tim (CookVid-19) 8-6",
+"6. Danny (Fantasy Football Loki) 7-7",
+"7. Nick (Orangeman) 7-7",
+"8. Jason (No Name) 5-8-1",
+"9. Spencer (Word Police) 6-8",
+"10. Matt (Philip Rivers Sucks) 5-9",
+],
+
+records: [
+"Highest Weekly Score: Tim (209.2)",
+"Most Points For: Chris (1847.7)",
+"Best Record: Chris (9-5)",
+],
+
+notes:
+"Drew E won his second championship and completed one of the strongest five-year runs in league history.",
+},  
 {
 year: 2020,
 champion: "Danny",
-team: "Danny",
+championSlug: "danny",
+team: "Office S4E09 13m56s",
+runnerUp: "Jason",
+highestScore: 205.64,
+championshipScore: "160.24 - 129.58",
+mvp: "Danny",
+storyline:
+"Danny led the league in scoring and captured the 2020 championship by defeating Jason in the final.",
+pointsLeader: "Danny",
+sacko: "Nick",
+
+semifinals: [
+"Danny def. Matt 125.82 - 107.44",
+"Jason def. Tom 158.34 - 133.06",
+],
+
+thirdPlaceGame:
+"Tom finished 3rd",
+
+championship:
+"Office S4E09 13m56s def. No Name 160.24 - 129.58",
+
+awards: [
+"Champion: Danny",
+"Runner-Up: Jason",
+"Third Place: Tom",
+],
+
+standings: [
+"1. Danny (Office S4E09 13m56s) 9-4",
+"2. Jason (No Name) 7-6",
+"3. Tom (New baby luck) 10-3",
+"4. Matt (Fuck You KylerMurray) 6-7",
+"5. Tim (CookVid-19) 9-4",
+"6. Drew E (The Mahomies) 6-7",
+"7. Brian (Your 2020 Champs) 5-8",
+"8. Spencer (Tanking for Trevor) 3-10",
+"9. Chris (Lockett Up) 5-8",
+"10. Nick (Orangeman) 5-8",
+],
+
+records: [
+"Highest Weekly Score: Danny (205.64)",
+"Most Points For: Danny (1805.5)",
+"Best Record: Tom (10-3)",
+],
+
+notes:
+"Danny completed a dominant season by leading the league in points and winning the championship.",
 },
 {
 year: 2019,
@@ -69,7 +212,55 @@ notes:
 {
 year: 2018,
 champion: "Drew E",
+championSlug: "drew-e",
 team: "Moose Knuckles",
+runnerUp: "Tom",
+highestScore: 157,
+championshipScore: "146 - 91",
+mvp: "Drew E",
+storyline:
+"Drew E's Moose Knuckles defeated Tom's BarkleyPremierLeague to win the 2018 championship. Drew E also led the league in scoring and posted the best regular-season record.",
+pointsLeader: "Drew E",
+sacko: "Brian",
+
+semifinals: [
+"Tom def. Nick 86 - 69",
+"Drew E def. Spencer 109 - 72",
+],
+
+thirdPlaceGame:
+"Nick finished 3rd",
+
+championship:
+"Moose Knuckles def. BarkleyPremierLeague 146 - 91",
+
+awards: [
+"Champion: Drew E",
+"Runner-Up: Tom",
+"Third Place: Nick",
+],
+
+standings: [
+"1. Drew E (Moose Knuckles) 9-4",
+"2. Tom (BarkleyPremierLeague) 8-5",
+"3. Spencer (Team 4) 7-6",
+"4. Nick (Orangeman) 8-5",
+"5. Jason (No Name) 6-7",
+"6. Matt (Fucking Jesse James) 8-5",
+"7. Danny (Dez's Career) 5-8",
+"8. Chris (Super Green) 5-7-1",
+"9. Tim (The Champ) 4-8-1",
+"10. Brian (Las Vegas Raiders) 4-9",
+],
+
+records: [
+"Highest Weekly Score: Tom (157)",
+"Most Points For: Drew E (1428)",
+"Best Record: Drew E (9-4)",
+],
+
+notes:
+"Drew E's Moose Knuckles completed a championship season after leading the league in points and regular-season record.",
 },
 {
 year: 2017,
