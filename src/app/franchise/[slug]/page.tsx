@@ -239,15 +239,45 @@ const headToHead =
   >
    Head-to-head records coming soon.
   </div>
- ) : (
+) : (
   Object.entries(headToHead).map(
-   ([opponent, record]) => (
-    <div key={opponent}>
-     {opponent}
+   ([opponent, record]: any) => (
+    <div
+     key={opponent}
+     style={{
+      background: "#1b2a40",
+      padding: "12px",
+      borderRadius: "8px",
+      marginBottom: "8px",
+     }}
+    >
+     <div
+      style={{
+       fontWeight: "bold",
+       color: "#22c55e",
+      }}
+     >
+      {opponent}
+     </div>
+
+     <div>
+      Regular Season:
+      {" "}
+      {record.wins}-{record.losses}
+      {record.ties > 0
+       ? `-${record.ties}`
+       : ""}
+     </div>
+
+     <div>
+      Playoffs:
+      {" "}
+      {record.playoffWins}-{record.playoffLosses}
+     </div>
     </div>
    )
   )
- )}
+ )} 
 </div>
 
  </main>
