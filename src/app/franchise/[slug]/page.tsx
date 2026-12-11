@@ -1,5 +1,6 @@
 import { franchises } from "../../../data/franchises";
 import { ownerCareerData } from "../../../data/ownerCareerData";
+import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -21,6 +22,11 @@ export default async function FranchisePage({
 const careerData =
  ownerCareerData[
   franchise.slug as keyof typeof ownerCareerData
+ ];
+
+const headToHead =
+ headToHeadRecords[
+  franchise.slug as keyof typeof headToHeadRecords
  ];
 
   return (
@@ -208,6 +214,41 @@ const careerData =
  )}
 </div>
 )}
+
+<div
+ style={{
+  background: "#111c2d",
+  padding: "20px",
+  borderRadius: "12px",
+  marginTop: "20px",
+ }}
+>
+ <h2
+  style={{
+   color: "#22c55e",
+  }}
+ >
+  ⚔️ Career Head-to-Head
+ </h2>
+
+ {Object.keys(headToHead || {}).length === 0 ? (
+  <div
+   style={{
+    color: "#94a3b8",
+   }}
+  >
+   Head-to-head records coming soon.
+  </div>
+ ) : (
+  Object.entries(headToHead).map(
+   ([opponent, record]) => (
+    <div key={opponent}>
+     {opponent}
+    </div>
+   )
+  )
+ )}
+</div>
 
  </main>
 );
