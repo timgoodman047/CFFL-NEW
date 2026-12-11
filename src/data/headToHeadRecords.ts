@@ -1,5 +1,14 @@
 export const headToHeadRecords = {
-  tim: {},
+  tim: {
+    danny: {
+      wins: 0,
+      losses: 0,
+      ties: 0,
+      playoffWins: 0,
+      playoffLosses: 0,
+    },
+  },
+
   danny: {},
   brian: {},
   chris: {},
