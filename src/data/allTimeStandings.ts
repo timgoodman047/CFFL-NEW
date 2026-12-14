@@ -1,14 +1,14 @@
 export const allTimeStandings = {
   tim: {
-    wins: 151,
-    losses: 110,
-    ties: 2,
-    winPct: 0.5779,
-    championships: 3,
-    runnerUps: 0,
-    playoffTrips: 15,
-    seasons: 20,
-  },
+ wins: 153,
+ losses: 111,
+ ties: 2,
+ winPct: 0.5789,
+ championships: 3,
+ runnerUps: 0,
+ playoffTrips: 15,
+ seasons: 20,
+},
   danny: {
     wins: 150,
     losses: 109,
