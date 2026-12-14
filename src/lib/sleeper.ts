@@ -81,18 +81,35 @@ return data;
 // -------------------------
  
 export async function getRosters() {
-const response = await fetch(
-`https://api.sleeper.app/v1/league/${LEAGUE_ID}/rosters`,
-{
-cache: "no-store",
+  const response = await fetch(
+    `https://api.sleeper.app/v1/league/${LEAGUE_ID}/rosters`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  const data = await response.json();
+
+  console.log("ROSTERS:", data.length);
+
+  return data;
 }
-);
- 
-const data = await response.json();
- 
-console.log("ROSTERS:", data.length);
- 
-return data;
+
+// ---------------------------------
+// CURRENT SEASON OWNER RECORDS
+// ---------------------------------
+
+export async function getCurrentSeasonRecords() {
+  const rosters = await getRosters();
+
+  return rosters.map((roster: any) => ({
+    rosterId: roster.roster_id,
+    ownerId: roster.owner_id,
+
+    wins: Number(roster.settings?.wins ?? 0),
+    losses: Number(roster.settings?.losses ?? 0),
+    ties: Number(roster.settings?.ties ?? 0),
+  }));
 }
 
 // -------------------------
