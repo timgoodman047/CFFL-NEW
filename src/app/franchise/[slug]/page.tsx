@@ -80,6 +80,27 @@ if (careerKey === "tim") {
  }
 }
 
+// ----------------------------------
+// COMBINED CAREER RECORD
+// ----------------------------------
+
+const careerWins =
+ (careerStats?.wins ?? 0) + liveRecord.wins;
+
+const careerLosses =
+ (careerStats?.losses ?? 0) + liveRecord.losses;
+
+const careerTies =
+ (careerStats?.ties ?? 0) + liveRecord.ties;
+
+const careerGames =
+ careerWins + careerLosses + careerTies;
+
+const careerWinPct =
+ careerGames > 0
+  ? (careerWins + careerTies * 0.5) / careerGames
+  : 0;
+
 return (
     <main
       style={{
@@ -135,18 +156,18 @@ return (
       }}
     >
       {[
-        {
-          label: "Career Record",
-          value:
-            `${careerStats.wins}-${careerStats.losses}` +
-            (careerStats.ties
-              ? `-${careerStats.ties}`
-              : ""),
-        },
-        {
-          label: "Win Percentage",
-          value: `${(careerStats.winPct * 100).toFixed(1)}%`,
-        },
+{
+ label: "Career Record",
+ value:
+ `${careerWins}-${careerLosses}` +
+ (careerTies
+  ? `-${careerTies}`
+  : ""),
+},
+{
+ label: "Win Percentage",
+ value: `${(careerWinPct * 100).toFixed(1)}%`,
+},        
         {
           label: "Seasons Played",
           value: careerStats.seasons,
