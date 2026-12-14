@@ -1,6 +1,7 @@
 import { franchises } from "../../../data/franchises";
 import { ownerCareerData } from "../../../data/ownerCareerData";
 import { headToHeadRecords } from "../../../data/headToHeadRecords";
+import { allTimeStandings } from "../../../data/allTimeStandings";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -42,6 +43,11 @@ const headToHead =
   careerKey as keyof typeof headToHeadRecords
  ];
 
+const careerStats =
+ allTimeStandings[
+  careerKey as keyof typeof allTimeStandings
+ ];
+
   return (
     <main
       style={{
@@ -68,6 +74,108 @@ const headToHead =
       >
         {franchise.bio}
       </p>
+
+{careerStats && (
+  <div
+    style={{
+      background: "#111c2d",
+      padding: "24px",
+      borderRadius: "12px",
+      marginBottom: "20px",
+    }}
+  >
+    <h2
+      style={{
+        color: "#22c55e",
+        marginTop: 0,
+        marginBottom: "20px",
+      }}
+    >
+      🏈 Career Summary
+    </h2>
+
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns:
+          "repeat(auto-fit, minmax(150px, 1fr))",
+        gap: "12px",
+      }}
+    >
+      {[
+        {
+          label: "Career Record",
+          value:
+            `${careerStats.wins}-${careerStats.losses}` +
+            (careerStats.ties
+              ? `-${careerStats.ties}`
+              : ""),
+        },
+        {
+          label: "Win Percentage",
+          value: `${(careerStats.winPct * 100).toFixed(1)}%`,
+        },
+        {
+          label: "Seasons Played",
+          value: careerStats.seasons,
+        },
+        {
+          label: "Championships",
+          value: careerStats.championships,
+        },
+        {
+          label: "Runner-Up Finishes",
+          value: careerStats.runnerUps,
+        },
+        {
+          label: "Playoff Appearances",
+          value: careerStats.playoffTrips,
+        },
+        {
+          label: "Playoff Rate",
+          value:
+            careerStats.seasons > 0
+              ? `${(
+                  (careerStats.playoffTrips /
+                    careerStats.seasons) *
+                  100
+                ).toFixed(1)}%`
+              : "0.0%",
+        },
+      ].map((stat) => (
+        <div
+          key={stat.label}
+          style={{
+            background: "#1b2a40",
+            padding: "18px",
+            borderRadius: "10px",
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              color: "#94a3b8",
+              fontSize: "13px",
+              marginBottom: "8px",
+            }}
+          >
+            {stat.label}
+          </div>
+
+          <div
+            style={{
+              color: "#22c55e",
+              fontSize: "24px",
+              fontWeight: "bold",
+            }}
+          >
+            {stat.value}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
 
       <div
         style={{
