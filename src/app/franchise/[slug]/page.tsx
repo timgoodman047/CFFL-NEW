@@ -2,6 +2,7 @@ import { franchises } from "../../../data/franchises";
 import { ownerCareerData } from "../../../data/ownerCareerData";
 import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { allTimeStandings } from "../../../data/allTimeStandings";
+import { sleeperOwnerMap } from "../../../data/sleeperOwnerMap";
 import { getLeague, getLeagueTeams } from "../../../lib/sleeper";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -54,30 +55,34 @@ const careerStats =
 // ----------------------------------
 
 let liveRecord = {
- wins: 0,
- losses: 0,
- ties: 0,
+  wins: 0,
+  losses: 0,
+  ties: 0,
 };
 
-if (careerKey === "tim") {
- const league = await getLeague();
- const teams = await getLeagueTeams();
+const sleeperOwnerId = sleeperOwnerMap[careerKey];
 
- if (String(league.season) === "2026") {
-  const matchingTeams = teams.filter(
-   (team: any) => team.team === "Red Kingdom"
-  );
+if (sleeperOwnerId) {
+  const league = await getLeague();
 
-  if (matchingTeams.length === 1) {
-   const team = matchingTeams[0];
+  if (String(league.season) === "2026") {
+    const teams = await getLeagueTeams();
 
-   liveRecord = {
-    wins: team.wins,
-    losses: team.losses,
-    ties: 0,
-   };
+    const matchingTeams = teams.filter(
+      (team: any) =>
+        String(team.ownerId) === sleeperOwnerId
+    );
+
+    if (matchingTeams.length === 1) {
+      const team = matchingTeams[0];
+
+      liveRecord = {
+        wins: Number(team.wins ?? 0),
+        losses: Number(team.losses ?? 0),
+        ties: 0,
+      };
+    }
   }
- }
 }
 
 // ----------------------------------
