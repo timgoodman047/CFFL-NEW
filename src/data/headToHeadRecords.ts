@@ -194,12 +194,21 @@ export const headToHeadRecords = {
     playoffLosses: 2,
   },
   jeff: {
-    wins: 7,
-    losses: 3,
-    ties: 0,
-    playoffWins: 0,
-    playoffLosses: 0,
-  },
+ wins: 7,
+ losses: 3,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+
+ drew: { wins: 6, losses: 2, ties: 0, playoffWins: 1, playoffLosses: 1 },
+ uncleLyle: { wins: 2, losses: 4, ties: 1, playoffWins: 0, playoffLosses: 1 },
+ drewE: { wins: 4, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ ryanEderle: { wins: 3, losses: 5, ties: 0, playoffWins: 1, playoffLosses: 1 },
+ getsy: { wins: 2, losses: 3, ties: 0, playoffWins: 1, playoffLosses: 0 },
+ uncleJason: { wins: 5, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 0, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ michael: { wins: 1, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
  brian: {
   tim: {
@@ -259,14 +268,23 @@ export const headToHeadRecords = {
     playoffLosses: 2,
   },
   jeff: {
-    wins: 4,
-    losses: 5,
-    ties: 0,
-    playoffWins: 1,
-    playoffLosses: 0,
-  },
+ wins: 4,
+ losses: 5,
+ ties: 0,
+ playoffWins: 1,
+ playoffLosses: 0,
+ },
+
+ drew: { wins: 2, losses: 6, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ uncleLyle: { wins: 8, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ drewE: { wins: 1, losses: 6, ties: 0, playoffWins: 0, playoffLosses: 2 },
+ ryanEderle: { wins: 1, losses: 4, ties: 1, playoffWins: 2, playoffLosses: 1 },
+ getsy: { wins: 2, losses: 2, ties: 0, playoffWins: 1, playoffLosses: 0 },
+ uncleJason: { wins: 1, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 1, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ michael: { wins: 2, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
-  chris: {
+ chris: {
   tim: { wins: 9, losses: 19, ties: 1, playoffWins: 2, playoffLosses: 1 },
   danny: { wins: 9, losses: 19, ties: 1, playoffWins: 1, playoffLosses: 0 },
   brian: { wins: 10, losses: 22, ties: 0, playoffWins: 2, playoffLosses: 0 },
@@ -276,6 +294,15 @@ export const headToHeadRecords = {
   spencer: { wins: 10, losses: 18, ties: 1, playoffWins: 0, playoffLosses: 0 },
   matt: { wins: 21, losses: 9, ties: 0, playoffWins: 0, playoffLosses: 1 },
   jeff: { wins: 3, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 1 },
+
+ drew: { wins: 1, losses: 4, ties: 0, playoffWins: 1, playoffLosses: 0 },
+ uncleLyle: { wins: 4, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ drewE: { wins: 2, losses: 6, ties: 0, playoffWins: 0, playoffLosses: 2 },
+ ryanEderle: { wins: 1, losses: 2, ties: 0, playoffWins: 1, playoffLosses: 0 },
+ getsy: { wins: 1, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ uncleJason: { wins: 3, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 1, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ michael: { wins: 1, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
 matt: {
   tim: { wins: 10, losses: 20, ties: 0, playoffWins: 1, playoffLosses: 1 },
@@ -287,6 +314,15 @@ matt: {
   tom: { wins: 13, losses: 13, ties: 0, playoffWins: 0, playoffLosses: 1 },
   spencer: { wins: 16, losses: 14, ties: 0, playoffWins: 0, playoffLosses: 1 },
   jeff: { wins: 6, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 0 },
+
+ drew: { wins: 4, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ uncleLyle: { wins: 3, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ drewE: { wins: 3, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ ryanEderle: { wins: 3, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ getsy: { wins: 1, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ uncleJason: { wins: 3, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 1, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ michael: { wins: 1, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
  tom: {
   tim: { wins: 11, losses: 17, ties: 0, playoffWins: 2, playoffLosses: 1 },
@@ -298,6 +334,15 @@ matt: {
   spencer: { wins: 14, losses: 12, ties: 0, playoffWins: 0, playoffLosses: 0 },
   matt: { wins: 13, losses: 13, ties: 0, playoffWins: 1, playoffLosses: 0 },
   jeff: { wins: 3, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 1 },
+
+ drew: { wins: 3, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ uncleLyle: { wins: 4, losses: 6, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ drewE: { wins: 4, losses: 2, ties: 1, playoffWins: 0, playoffLosses: 1 },
+ ryanEderle: { wins: 2, losses: 6, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ getsy: { wins: 2, losses: 5, ties: 0, playoffWins: 1, playoffLosses: 1 },
+ uncleJason: { wins: 5, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 1, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ michael: { wins: 1, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
 spencer: {
   tim: { wins: 6, losses: 18, ties: 0, playoffWins: 0, playoffLosses: 0 },
@@ -309,6 +354,15 @@ spencer: {
   tom: { wins: 12, losses: 14, ties: 0, playoffWins: 0, playoffLosses: 0 },
   matt: { wins: 14, losses: 16, ties: 0, playoffWins: 1, playoffLosses: 0 },
   jeff: { wins: 4, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 0 },
+
+ drew: { wins: 3, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ uncleLyle: { wins: 4, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ drewE: { wins: 5, losses: 2, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ ryanEderle: { wins: 1, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ getsy: { wins: 0, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ uncleJason: { wins: 2, losses: 2, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 0, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ michael: { wins: 0, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
 jason: {
   tim: {
@@ -368,12 +422,19 @@ jason: {
     playoffLosses: 1,
   },
   jeff: {
-    wins: 3,
-    losses: 5,
-    ties: 0,
-    playoffWins: 1,
-    playoffLosses: 1,
-  },
+ wins: 3,
+ losses: 5,
+ ties: 0,
+ playoffWins: 1,
+ playoffLosses: 1,
+ },
+
+ drew: { wins: 1, losses: 0, ties: 0, playoffWins: 0, playoffLosses: 1 },
+ uncleLyle: { wins: 5, losses: 3, ties: 0, playoffWins: 1, playoffLosses: 0 },
+ drewE: { wins: 2, losses: 2, ties: 1, playoffWins: 1, playoffLosses: 0 },
+ getsy: { wins: 0, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ uncleJason: { wins: 1, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
+ eMan: { wins: 0, losses: 1, ties: 1, playoffWins: 0, playoffLosses: 0 },
 },
 nick: {
   tim: {
@@ -433,12 +494,14 @@ nick: {
     playoffLosses: 0,
   },
   jeff: {
-    wins: 3,
-    losses: 8,
-    ties: 0,
-    playoffWins: 1,
-    playoffLosses: 0,
-  },
+ wins: 3,
+ losses: 8,
+ ties: 0,
+ playoffWins: 1,
+ playoffLosses: 0,
+ },
+
+ drewE: { wins: 2, losses: 3, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
  jeff: {
   tim: { wins: 4, losses: 5, ties: 0, playoffWins: 0, playoffLosses: 0 },
@@ -450,8 +513,10 @@ nick: {
   tom: { wins: 3, losses: 3, ties: 0, playoffWins: 1, playoffLosses: 0 },
   spencer: { wins: 4, losses: 4, ties: 0, playoffWins: 0, playoffLosses: 0 },
   matt: { wins: 5, losses: 6, ties: 0, playoffWins: 0, playoffLosses: 0 },
+
+ drewE: { wins: 0, losses: 1, ties: 0, playoffWins: 0, playoffLosses: 0 },
 },
-  drew: {
+ drew: {
   tim: {
     wins: 3,
     losses: 6,
