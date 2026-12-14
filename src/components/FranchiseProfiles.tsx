@@ -1,29 +1,50 @@
 import { franchises } from "../data/franchises";
 import { allTimeStandings } from "../data/allTimeStandings";
+import { sleeperOwnerMap } from "../data/sleeperOwnerMap";
 import { getLeague, getLeagueTeams } from "../lib/sleeper";
 
 export default async function FranchiseProfiles() {
-  let timRecord = franchises.find(
-    (franchise) => franchise.slug === "tim"
-  )?.overallRecord ?? "145-106-2";
+  const liveRecords: Record<string, string> = {};
 
   const league = await getLeague();
 
   if (String(league.season) === "2026") {
     const teams = await getLeagueTeams();
 
-    const matchingTeams = teams.filter(
-      (team: any) => team.team === "Red Kingdom"
-    );
+    for (const [ownerKey, sleeperOwnerId] of Object.entries(
+      sleeperOwnerMap
+    )) {
+      const matchingTeams = teams.filter(
+        (team: any) =>
+          String(team.ownerId) === sleeperOwnerId
+      );
 
-    if (matchingTeams.length === 1) {
+      if (matchingTeams.length !== 1) {
+        continue;
+      }
+
+      const historical =
+        allTimeStandings[
+          ownerKey as keyof typeof allTimeStandings
+        ];
+
+      if (!historical) {
+        continue;
+      }
+
       const team = matchingTeams[0];
-      const historical = allTimeStandings.tim;
 
-      timRecord =
-        `${historical.wins + team.wins}-` +
-        `${historical.losses + team.losses}-` +
-        `${historical.ties}`;
+      const wins =
+        historical.wins + Number(team.wins ?? 0);
+
+      const losses =
+        historical.losses + Number(team.losses ?? 0);
+
+      const ties = historical.ties;
+
+      liveRecords[ownerKey] =
+        `${wins}-${losses}` +
+        (ties > 0 ? `-${ties}` : "");
     }
   }
 return (
@@ -61,9 +82,11 @@ color: "inherit",
  
 <br />
  
-Record: {franchise.slug === "tim"
-  ? timRecord
-  : franchise.overallRecord}
+Record: {
+  liveRecords[franchise.slug] ??
+  franchise.overallRecord
+}
+
  
 <br />
  
