@@ -45,7 +45,7 @@ color: "#22c55e",
 {franchises.map((franchise) => (
 <a
 key={franchise.slug}
-href={`/franchises/${franchise.slug}`}
+href={`/franchise/${franchise.slug}`}
 style={{
 background: "#1b2a40",
 padding: "12px",
@@ -75,7 +75,7 @@ Playoff Trips: {franchise.playoffTrips}
  
 <br />
  
-URL: /franchises/{franchise.slug}
+URL: /franchise/{franchise.slug}
 </a>
 ))}
 </div>
