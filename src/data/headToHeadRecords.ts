@@ -65,15 +65,78 @@ export const headToHeadRecords = {
   },
 
   jeff: {
-    wins: 5,
-    losses: 4,
-    ties: 0,
-    playoffWins: 0,
-    playoffLosses: 0,
-  },
-},
+ wins: 5,
+ losses: 4,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
 
-  danny: {
+ drew: {
+ wins: 6,
+ losses: 3,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+
+ uncleLyle: {
+ wins: 4,
+ losses: 7,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+
+ drewE: {
+ wins: 7,
+ losses: 2,
+ ties: 0,
+ playoffWins: 2,
+ playoffLosses: 0,
+ },
+
+ ryanEderle: {
+ wins: 3,
+ losses: 2,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+
+ getsy: {
+ wins: 1,
+ losses: 6,
+ ties: 0,
+ playoffWins: 1,
+ playoffLosses: 0,
+ },
+
+ uncleJason: {
+ wins: 3,
+ losses: 1,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+
+ eMan: {
+ wins: 1,
+ losses: 1,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+
+ michael: {
+ wins: 1,
+ losses: 0,
+ ties: 0,
+ playoffWins: 0,
+ playoffLosses: 0,
+ },
+},
+ danny: {
   tim: {
     wins: 16,
     losses: 13,
