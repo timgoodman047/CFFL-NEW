@@ -1,9 +1,9 @@
 export const allTimeStandings = {
   tim: {
- wins: 153,
- losses: 111,
+ wins: 145,
+ losses: 106,
  ties: 2,
- winPct: 0.5789,
+ winPct: 0.5771,
  championships: 3,
  runnerUps: 0,
  playoffTrips: 15,
