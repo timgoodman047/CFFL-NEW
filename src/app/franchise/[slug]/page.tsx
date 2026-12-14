@@ -253,44 +253,110 @@ const headToHead =
    Head-to-head records coming soon.
   </div>
 ) : (
-  Object.entries(headToHead).map(
-   ([opponent, record]: any) => (
-    <div
-     key={opponent}
-     style={{
-      background: "#1b2a40",
-      padding: "12px",
-      borderRadius: "8px",
-      marginBottom: "8px",
-     }}
-    >
+  Object.entries(headToHead)
+   .sort(([, a]: any, [, b]: any) => {
+    const gamesA = a.wins + a.losses + a.ties;
+    const gamesB = b.wins + b.losses + b.ties;
+
+    return gamesB - gamesA;
+   })
+   .map(([opponent, record]: any) => {
+    const opponentNames: Record<string, string> = {
+     tim: "Tim",
+     danny: "Danny",
+     brian: "Brian",
+     chris: "Chris",
+     matt: "Matt",
+     tom: "Tom",
+     spencer: "Spencer",
+     jason: "Jason",
+     nick: "Nick",
+     jeff: "Jeff",
+     drew: "Drew",
+     drewE: "Drew E",
+     uncleLyle: "Uncle Lyle",
+     ryanEderle: "Ryan Ederle",
+     getsy: "Getsy",
+     uncleJason: "Uncle Jason",
+     eMan: "E-Man",
+     michael: "Michael",
+    };
+
+    const opponentSlugs: Record<string, string> = {
+     drewE: "drew-e",
+     uncleLyle: "uncle-lyle",
+     ryanEderle: "ryan-ederle",
+     uncleJason: "uncle-jason",
+     eMan: "e-man",
+    };
+
+    const opponentName =
+     opponentNames[opponent] ?? opponent;
+
+    const opponentSlug =
+     opponentSlugs[opponent] ?? opponent;
+
+    const totalGames =
+     record.wins + record.losses + record.ties;
+
+    return (
      <div
+      key={opponent}
       style={{
-       fontWeight: "bold",
-       color: "#22c55e",
+       background: "#1b2a40",
+       padding: "14px",
+       borderRadius: "8px",
+       marginBottom: "10px",
       }}
      >
-      {opponent}
-     </div>
+      <Link
+       href={`/franchises/${opponentSlug}`}
+       style={{
+        color: "#22c55e",
+        fontWeight: "bold",
+        fontSize: "18px",
+        textDecoration: "none",
+       }}
+      >
+       {opponentName} ↗
+      </Link>
 
-     <div>
-      Regular Season:
-      {" "}
-      {record.wins}-{record.losses}
-      {record.ties > 0
-       ? `-${record.ties}`
-       : ""}
-     </div>
+      <div
+       style={{
+        color: "#cbd5e1",
+        marginTop: "8px",
+       }}
+      >
+       <strong>Regular Season:</strong>{" "}
+       {record.wins}-{record.losses}
+       {record.ties > 0
+        ? `-${record.ties}`
+        : ""}
+      </div>
 
-     <div>
-      Playoffs:
-      {" "}
-      {record.playoffWins}-{record.playoffLosses}
+      <div
+       style={{
+        color: "#94a3b8",
+        fontSize: "13px",
+        marginTop: "4px",
+       }}
+      >
+       {totalGames} regular-season meetings
+      </div>
+
+      <div
+       style={{
+        color: "#facc15",
+        marginTop: "8px",
+       }}
+      >
+       <strong>Playoffs:</strong>{" "}
+       {record.playoffWins}-{record.playoffLosses}
+      </div>
      </div>
-    </div>
-   )
-  )
- )} 
+    );
+   })
+ )}
 </div>
 
  </main>
