@@ -2,6 +2,7 @@ import { franchises } from "../../../data/franchises";
 import { ownerCareerData } from "../../../data/ownerCareerData";
 import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { allTimeStandings } from "../../../data/allTimeStandings";
+import { getLeague, getLeagueTeams } from "../../../lib/sleeper";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -48,7 +49,38 @@ const careerStats =
   careerKey as keyof typeof allTimeStandings
  ];
 
-  return (
+// ----------------------------------
+// LIVE 2026 SLEEPER RECORD
+// ----------------------------------
+
+let liveRecord = {
+ wins: 0,
+ losses: 0,
+ ties: 0,
+};
+
+if (careerKey === "tim") {
+ const league = await getLeague();
+ const teams = await getLeagueTeams();
+
+ if (String(league.season) === "2026") {
+  const matchingTeams = teams.filter(
+   (team: any) => team.team === "Red Kingdom"
+  );
+
+  if (matchingTeams.length === 1) {
+   const team = matchingTeams[0];
+
+   liveRecord = {
+    wins: team.wins,
+    losses: team.losses,
+    ties: 0,
+   };
+  }
+ }
+}
+
+return (
     <main
       style={{
         maxWidth: "1200px",
