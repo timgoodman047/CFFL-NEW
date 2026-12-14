@@ -39,7 +39,7 @@ const careerData =
 
 const headToHead =
  headToHeadRecords[
-  franchise.slug as keyof typeof headToHeadRecords
+  careerKey as keyof typeof headToHeadRecords
  ];
 
   return (
