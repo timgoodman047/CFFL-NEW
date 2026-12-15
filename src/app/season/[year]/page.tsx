@@ -1,4 +1,5 @@
 import { history } from "../../../data/history";
+import { seasonStandings } from "../../../data/seasonStandings";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -199,20 +200,120 @@ const nextYear =
         ]}
       />
 
-      <ListSection
-        title="Awards"
-        items={season.awards}
-      />
+<ListSection
+ title="Awards"
+ items={season.awards}
+ />
 
-      <ListSection
-        title="Standings"
-        items={season.standings}
-      />
+ {seasonStandings[season.year] ? (
+  <div
+   style={{
+    background: "#111c2d",
+    padding: "20px",
+    borderRadius: "12px",
+    marginBottom: "16px",
+   }}
+  >
+   <h2
+    style={{
+     color: "#22c55e",
+     marginBottom: "16px",
+    }}
+   >
+    📊 Final Standings
+   </h2>
 
-      <ListSection
-        title="Records"
-        items={season.records}
-      />
+   <div
+    style={{
+     display: "grid",
+     gap: "10px",
+    }}
+   >
+    {[...seasonStandings[season.year]]
+     .sort((a, b) => a.rank - b.rank)
+     .map((team) => (
+      <div
+       key={`${season.year}-${team.rank}`}
+       style={{
+        background: "#1b2a40",
+        padding: "14px",
+        borderRadius: "10px",
+        display: "grid",
+        gridTemplateColumns:
+         "minmax(0, 1fr) auto",
+        gap: "12px",
+        alignItems: "center",
+       }}
+      >
+       <div style={{ minWidth: 0 }}>
+        <div
+         style={{
+          color: "#22c55e",
+          fontWeight: "bold",
+          fontSize: "16px",
+         }}
+        >
+         #{team.rank} {team.owner}
+        </div>
+
+        <div
+         style={{
+          color: "#94a3b8",
+          fontSize: "13px",
+          marginTop: "4px",
+          overflowWrap: "anywhere",
+         }}
+        >
+         {team.team}
+        </div>
+       </div>
+
+       <div
+        style={{
+         textAlign: "right",
+        }}
+       >
+        <div
+         style={{
+          color: "#e2e8f0",
+          fontWeight: "bold",
+         }}
+        >
+         {team.wins}-{team.losses}
+         {team.ties > 0 ? `-${team.ties}` : ""}
+        </div>
+
+        <div
+         style={{
+          color: "#94a3b8",
+          fontSize: "13px",
+          marginTop: "4px",
+         }}
+        >
+         PF: {team.pointsFor.toLocaleString(
+          "en-US",
+          {
+           minimumFractionDigits: 2,
+           maximumFractionDigits: 2,
+          }
+         )}
+        </div>
+       </div>
+      </div>
+     ))}
+   </div>
+  </div>
+ ) : (
+  <ListSection
+   title="Standings"
+   items={season.standings}
+  />
+ )}
+
+ <ListSection
+ title="Records"
+ items={season.records}
+ />
 
       <Section title="Notes">
         {season.notes}
