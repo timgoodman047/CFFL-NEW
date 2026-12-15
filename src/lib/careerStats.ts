@@ -42,8 +42,18 @@ export async function getCareerStats() {
 
   const league = await getLeague();
 
-  if (String(league.season) === "2026") {
-    const rosters = await getRosters();
+const activeSeason = Number(league.season);
+
+const isValidActiveSeason =
+  Number.isInteger(activeSeason) &&
+  activeSeason > historicalBaselineSeason;
+
+const isSeasonArchived = seasonRecordArchive.some(
+  (season) => season.season === activeSeason
+);
+
+if (isValidActiveSeason && !isSeasonArchived) {
+  const rosters = await getRosters();
 
     for (const [ownerKey, sleeperOwnerId] of Object.entries(
       sleeperOwnerMap
