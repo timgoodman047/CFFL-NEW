@@ -253,8 +253,20 @@ const nextYear =
           fontSize: "16px",
          }}
         >
-         #{team.rank} {team.owner}
-        </div>
+ #{team.rank} {team.owner}
+ {team.playoffSeed != null && (
+  <span
+   style={{
+    color: "#facc15",
+    fontSize: "13px",
+    fontWeight: "normal",
+    marginLeft: "8px",
+   }}
+  >
+   ({team.playoffSeed}-seed)
+  </span>
+ )}
+</div>
 
         <div
          style={{
