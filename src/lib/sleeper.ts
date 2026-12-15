@@ -1,5 +1,14 @@
+// ----------------------------------
+// ACTIVE CFFL SLEEPER LEAGUE
+// ----------------------------------
+
+// Update this ID when a new CFFL season begins.
+// The rest of the site will automatically use
+// the newly configured league.
+
 export const LEAGUE_ID =
-"1352723400459563008";
+  process.env.SLEEPER_LEAGUE_ID ||
+  "1352723400459563008";
  
 // -------------------------
 // LEAGUE
