@@ -6,6 +6,7 @@ export type SeasonStanding = {
   losses: number;
   ties: number;
   pointsFor: number;
+  playoffSeed?: number | null;
 };
 
 export const seasonStandings: Record<
@@ -13,24 +14,26 @@ export const seasonStandings: Record<
   SeasonStanding[]
 > = {
   2025: [
+   {
+  rank: 1,
+  owner: "Chris",
+  team: "Short Board Champ",
+  wins: 8,
+  losses: 6,
+  ties: 0,
+  pointsFor: 1830.44,
+  playoffSeed: 4,
+},
     {
-      rank: 1,
-      owner: "Chris",
-      team: "Short Board Champ",
-      wins: 8,
-      losses: 6,
-      ties: 0,
-      pointsFor: 1830.44,
-    },
-    {
-      rank: 2,
-      owner: "Nick",
-      team: "Orangeman",
-      wins: 8,
-      losses: 6,
-      ties: 0,
-      pointsFor: 1926.92,
-    },
+  rank: 2,
+  owner: "Nick",
+  team: "Orangeman",
+  wins: 8,
+  losses: 6,
+  ties: 0,
+  pointsFor: 1926.92,
+  playoffSeed: 3,
+},
     {
       rank: 3,
       owner: "Danny",
@@ -39,6 +42,7 @@ export const seasonStandings: Record<
       losses: 3,
       ties: 0,
       pointsFor: 1890.56,
+      playoffSeed: 1,
     },
     {
       rank: 4,
@@ -48,6 +52,7 @@ export const seasonStandings: Record<
       losses: 4,
       ties: 0,
       pointsFor: 1895.26,
+      playoffSeed: 2,
     },
     {
       rank: 5,
@@ -57,6 +62,7 @@ export const seasonStandings: Record<
       losses: 7,
       ties: 0,
       pointsFor: 1878.90,
+      playoffSeed: 6,
     },
     {
       rank: 6,
@@ -66,6 +72,7 @@ export const seasonStandings: Record<
       losses: 6,
       ties: 0,
       pointsFor: 1776.72,
+      playoffSeed: 5,
     },
     {
       rank: 7,
@@ -75,6 +82,7 @@ export const seasonStandings: Record<
       losses: 6,
       ties: 0,
       pointsFor: 1677.56,
+      playoffSeed: null,
     },
     {
       rank: 8,
@@ -84,6 +92,7 @@ export const seasonStandings: Record<
       losses: 10,
       ties: 0,
       pointsFor: 1573.76,
+      playoffSeed: null,
     },
     {
       rank: 9,
@@ -93,6 +102,7 @@ export const seasonStandings: Record<
       losses: 11,
       ties: 0,
       pointsFor: 1777.50,
+      playoffSeed: null,
     },
     {
       rank: 10,
@@ -102,6 +112,7 @@ export const seasonStandings: Record<
       losses: 11,
       ties: 0,
       pointsFor: 1689.62,
+      playoffSeed: null,
     },
   ],
 };
