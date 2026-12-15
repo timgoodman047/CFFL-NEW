@@ -1,9 +1,7 @@
 import { franchises } from "../../../data/franchises";
 import { ownerCareerData } from "../../../data/ownerCareerData";
 import { headToHeadRecords } from "../../../data/headToHeadRecords";
-import { allTimeStandings } from "../../../data/allTimeStandings";
-import { sleeperOwnerMap } from "../../../data/sleeperOwnerMap";
-import { getLeague, getLeagueTeams } from "../../../lib/sleeper";
+import { getCareerStats, getCareerKey } from "../../../lib/careerStats";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -22,18 +20,11 @@ export default async function FranchisePage({
  notFound();
 }
 
-const careerKeyMap = {
- "drew-e": "drewE",
- "uncle-lyle": "uncleLyle",
- "ryan-ederle": "ryanEderle",
- "uncle-jason": "uncleJason",
- "e-man": "eMan",
-};
+// ----------------------------------
+// SHARED CAREER STATISTICS
+// ----------------------------------
 
-const careerKey =
- careerKeyMap[
-  franchise.slug as keyof typeof careerKeyMap
- ] ?? franchise.slug;
+const careerKey = getCareerKey(franchise.slug);
 
 const careerData =
  ownerCareerData[
@@ -45,67 +36,14 @@ const headToHead =
   careerKey as keyof typeof headToHeadRecords
  ];
 
-const careerStats =
- allTimeStandings[
-  careerKey as keyof typeof allTimeStandings
- ];
+const allCareerStats = await getCareerStats();
 
-// ----------------------------------
-// LIVE 2026 SLEEPER RECORD
-// ----------------------------------
+const careerStats = allCareerStats[careerKey];
 
-let liveRecord = {
-  wins: 0,
-  losses: 0,
-  ties: 0,
-};
-
-const sleeperOwnerId = sleeperOwnerMap[careerKey];
-
-if (sleeperOwnerId) {
-  const league = await getLeague();
-
-  if (String(league.season) === "2026") {
-    const teams = await getLeagueTeams();
-
-    const matchingTeams = teams.filter(
-      (team: any) =>
-        String(team.ownerId) === sleeperOwnerId
-    );
-
-    if (matchingTeams.length === 1) {
-      const team = matchingTeams[0];
-
-      liveRecord = {
-        wins: Number(team.wins ?? 0),
-        losses: Number(team.losses ?? 0),
-        ties: 0,
-      };
-    }
-  }
-}
-
-// ----------------------------------
-// COMBINED CAREER RECORD
-// ----------------------------------
-
-const careerWins =
- (careerStats?.wins ?? 0) + liveRecord.wins;
-
-const careerLosses =
- (careerStats?.losses ?? 0) + liveRecord.losses;
-
-const careerTies =
- (careerStats?.ties ?? 0) + liveRecord.ties;
-
-const careerGames =
- careerWins + careerLosses + careerTies;
-
-const careerWinPct =
- careerGames > 0
-  ? (careerWins + careerTies * 0.5) / careerGames
-  : 0;
-
+const careerWins = careerStats?.wins ?? 0;
+const careerLosses = careerStats?.losses ?? 0;
+const careerTies = careerStats?.ties ?? 0;
+const careerWinPct = careerStats?.winPct ?? 0;
 return (
     <main
       style={{
