@@ -1,6 +1,10 @@
 import { allTimeStandings } from "../data/allTimeStandings";
 import { sleeperOwnerMap } from "../data/sleeperOwnerMap";
 import {
+  seasonRecordArchive,
+  historicalBaselineSeason,
+} from "../data/seasonRecordArchive";
+import {
   getLeague,
   getRosters,
 } from "./sleeper";
@@ -86,9 +90,52 @@ export async function getCareerStats() {
       ties: 0,
     };
 
-    const wins = historical.wins + live.wins;
-    const losses = historical.losses + live.losses;
-    const ties = historical.ties + live.ties;
+    // ----------------------------------
+// COMPLETED SEASONS AFTER BASELINE
+// ----------------------------------
+
+const archived = seasonRecordArchive
+  .filter(
+    (season) =>
+      season.season > historicalBaselineSeason
+  )
+  .reduce(
+    (total, season) => {
+      const record = season.records[ownerKey];
+
+      if (record) {
+        total.wins += record.wins;
+        total.losses += record.losses;
+        total.ties += record.ties;
+      }
+
+      return total;
+    },
+    {
+      wins: 0,
+      losses: 0,
+      ties: 0,
+    }
+  );
+
+// ----------------------------------
+// COMBINED CAREER TOTALS
+// ----------------------------------
+
+const wins =
+  historical.wins +
+  archived.wins +
+  live.wins;
+
+const losses =
+  historical.losses +
+  archived.losses +
+  live.losses;
+
+const ties =
+  historical.ties +
+  archived.ties +
+  live.ties;
 
     const totalGames = wins + losses + ties;
 
