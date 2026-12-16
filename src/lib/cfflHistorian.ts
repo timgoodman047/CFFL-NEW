@@ -90,13 +90,199 @@ export function askCFFLHistorian(
   }
 
   // ----------------------------------
+  // OWNER CAREER STATISTICS
+  // ----------------------------------
+
+  const ownerNames: Record<string, string> = {
+    tim: "Tim",
+    danny: "Danny",
+    brian: "Brian",
+    nick: "Nick",
+    chris: "Chris",
+    drew: "Drew",
+    drewE: "Drew E",
+    jason: "Jason",
+    jeff: "Jeff",
+    spencer: "Spencer",
+    tom: "Tom",
+    matt: "Matt",
+    getsy: "Getsy",
+    ryanEderle: "Ryan Ederle",
+    uncleLyle: "Uncle Lyle",
+    uncleJason: "Uncle Jason",
+    eMan: "E-Man",
+    michael: "Michael",
+  };
+
+  const ownerSlugs: Record<string, string> = {
+    drewE: "drew-e",
+    uncleLyle: "uncle-lyle",
+    ryanEderle: "ryan-ederle",
+    uncleJason: "uncle-jason",
+    eMan: "e-man",
+  };
+
+  const ownerEntries = Object.entries(allTimeStandings);
+
+  // ----------------------------------
+  // ALL-TIME STATISTICAL LEADERS
+  // ----------------------------------
+
+  if (
+    query.includes("most playoff") ||
+    query.includes("most postseason")
+  ) {
+    const maxTrips = Math.max(
+      ...ownerEntries.map(([, stats]) => stats.playoffTrips)
+    );
+
+    const leaders = ownerEntries
+      .filter(([, stats]) => stats.playoffTrips === maxTrips)
+      .map(([key]) => ownerNames[key] ?? key);
+
+    return {
+      answer:
+        `${leaders.join(" and ")} lead CFFL history ` +
+        `with ${maxTrips} playoff appearances each.`,
+    };
+  }
+
+  if (
+    query.includes("highest winning percentage") ||
+    query.includes("best winning percentage") ||
+    query.includes("highest win percentage") ||
+    query.includes("best win percentage") ||
+    query.includes("highest win pct")
+  ) {
+    const sorted = [...ownerEntries].sort(
+      (a, b) => b[1].winPct - a[1].winPct
+    );
+
+    const [ownerKey, stats] = sorted[0];
+
+    return {
+      answer:
+        `${ownerNames[ownerKey] ?? ownerKey} has the ` +
+        `highest recorded career winning percentage ` +
+        `at ${(stats.winPct * 100).toFixed(1)}%.`,
+      link:
+        `/franchise/${ownerSlugs[ownerKey] ?? ownerKey}`,
+      linkText: "View Owner Career",
+    };
+  }
+
+  // ----------------------------------
+  // IDENTIFY THE OWNER
+  // ----------------------------------
+
+  const normalizedQuery = query
+    .replace(/\bdrew\s+e\b/g, "drewe")
+    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\buncle\s+lyle\b/g, "unclelyle")
+    .replace(/\buncle\s+jason\b/g, "unclejason")
+    .replace(/\be-man\b/g, "eman");
+
+  const ownerAliases: Record<string, string> = {
+    drewe: "drewE",
+    ryanederle: "ryanEderle",
+    unclelyle: "uncleLyle",
+    unclejason: "uncleJason",
+    eman: "eMan",
+    d: "danny",
+  };
+
+  const matchedOwner = Object.keys(ownerNames).find((key) => {
+    const name = ownerNames[key]
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+
+    const alias = Object.entries(ownerAliases).find(
+      ([, ownerKey]) => ownerKey === key
+    )?.[0];
+
+    return (
+      new RegExp(`\\b${name}\\b`).test(normalizedQuery) ||
+      (alias
+        ? new RegExp(`\\b${alias}\\b`).test(normalizedQuery)
+        : false)
+    );
+  });
+
+  if (matchedOwner) {
+    const stats =
+      allTimeStandings[
+        matchedOwner as keyof typeof allTimeStandings
+      ];
+
+    const ownerName = ownerNames[matchedOwner];
+
+    const ownerLink =
+      `/franchise/${ownerSlugs[matchedOwner] ?? matchedOwner}`;
+
+    // CHAMPIONSHIPS BY OWNER
+
+    if (
+      query.includes("championship") ||
+      query.includes("titles") ||
+      query.includes("rings")
+    ) {
+      return {
+        answer:
+          `${ownerName} has won ${stats.championships} ` +
+          `CFFL championships.`,
+        link: ownerLink,
+        linkText: `View ${ownerName}'s Career`,
+      };
+    }
+
+    // PLAYOFF APPEARANCES BY OWNER
+
+    if (
+      query.includes("playoff") ||
+      query.includes("postseason")
+    ) {
+      return {
+        answer:
+          `${ownerName} has ${stats.playoffTrips} ` +
+          `recorded playoff appearances through 2025.`,
+        link: ownerLink,
+        linkText: `View ${ownerName}'s Playoff History`,
+      };
+    }
+
+    // CAREER RECORD
+
+    if (
+      query.includes("record") ||
+      query.includes("wins") ||
+      query.includes("losses") ||
+      query.includes("win percentage")
+    ) {
+      const record =
+        `${stats.wins}-${stats.losses}` +
+        (stats.ties > 0 ? `-${stats.ties}` : "");
+
+      return {
+        answer:
+          `${ownerName}'s historical career record ` +
+          `through 2025 is ${record}, with a ` +
+          `${(stats.winPct * 100).toFixed(1)}% ` +
+          `winning percentage.`,
+        link: ownerLink,
+        linkText: `View ${ownerName}'s Career`,
+      };
+    }
+  }
+
+  // ----------------------------------
   // FALLBACK
   // ----------------------------------
 
   return {
     answer:
       "I couldn't find an answer to that question yet. " +
-      "Try asking who won a championship in a specific year " +
-      "or who has the most championships.",
+      "Try asking about an owner's championships, " +
+      "playoff appearances, career record, or " +
+      "all-time league leaders.",
   };
 }
