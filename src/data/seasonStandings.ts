@@ -13,6 +13,45 @@ export const seasonStandings: Record<
   number,
   SeasonStanding[]
 > = {
+  2017: [
+    { rank: 1, owner: "Tim", team: "The Champ", wins: 10, losses: 3, ties: 0, pointsFor: 1215, playoffSeed: 1 },
+    { rank: 2, owner: "Drew E", team: "Moose Knuckles", wins: 6, losses: 6, ties: 1, pointsFor: 1069, playoffSeed: 6 },
+    { rank: 3, owner: "Uncle Lyle", team: "Orangeman", wins: 9, losses: 3, ties: 1, pointsFor: 1094, playoffSeed: 2 },
+    { rank: 4, owner: "Matt", team: "Fucking Clown Shoes", wins: 7, losses: 6, ties: 0, pointsFor: 1049, playoffSeed: 5 },
+    { rank: 5, owner: "Danny", team: "I'm Done", wins: 7, losses: 4, ties: 2, pointsFor: 965, playoffSeed: 4 },
+    { rank: 6, owner: "Brian", team: "Las Vegas Raiders", wins: 8, losses: 5, ties: 0, pointsFor: 1184, playoffSeed: 3 },
+    { rank: 7, owner: "Jason", team: "No Name", wins: 5, losses: 8, ties: 0, pointsFor: 1080, playoffSeed: null },
+    { rank: 8, owner: "Tom", team: "VanDownByTheRivers", wins: 2, losses: 10, ties: 1, pointsFor: 1003, playoffSeed: null },
+    { rank: 9, owner: "Chris", team: "Hyde Ya Kids", wins: 2, losses: 9, ties: 2, pointsFor: 889, playoffSeed: null },
+    { rank: 10, owner: "Spencer", team: "Breaston plants", wins: 5, losses: 7, ties: 1, pointsFor: 985, playoffSeed: null },
+  ],
+
+  2018: [
+    { rank: 1, owner: "Drew E", team: "Moose Knuckles", wins: 9, losses: 4, ties: 0, pointsFor: 1428, playoffSeed: 1 },
+    { rank: 2, owner: "Tom", team: "BarkleyPremierLeague", wins: 8, losses: 5, ties: 0, pointsFor: 1422, playoffSeed: 2 },
+    { rank: 3, owner: "Spencer", team: "Team 4", wins: 7, losses: 6, ties: 0, pointsFor: 1228, playoffSeed: 5 },
+    { rank: 4, owner: "Nick", team: "Orangeman", wins: 8, losses: 5, ties: 0, pointsFor: 1325, playoffSeed: 3 },
+    { rank: 5, owner: "Jason", team: "No Name", wins: 6, losses: 7, ties: 0, pointsFor: 1257, playoffSeed: 6 },
+    { rank: 6, owner: "Matt", team: "Fucking Jesse James", wins: 8, losses: 5, ties: 0, pointsFor: 1274, playoffSeed: 4 },
+    { rank: 7, owner: "Danny", team: "Dez's Career", wins: 5, losses: 8, ties: 0, pointsFor: 1161, playoffSeed: null },
+    { rank: 8, owner: "Chris", team: "Super Green", wins: 5, losses: 7, ties: 1, pointsFor: 1213, playoffSeed: null },
+    { rank: 9, owner: "Tim", team: "The Champ", wins: 4, losses: 8, ties: 1, pointsFor: 1072, playoffSeed: null },
+    { rank: 10, owner: "Brian", team: "Las Vegas Raiders", wins: 4, losses: 9, ties: 0, pointsFor: 1036, playoffSeed: null },
+  ],
+
+  2019: [
+    { rank: 1, owner: "Tim", team: "Chiefs 2020 Champs", wins: 10, losses: 3, ties: 0, pointsFor: 1750.02, playoffSeed: 1 },
+    { rank: 2, owner: "Jason", team: "No Name", wins: 9, losses: 4, ties: 0, pointsFor: 1603.14, playoffSeed: 2 },
+    { rank: 3, owner: "Drew E", team: "The Mahomies", wins: 6, losses: 7, ties: 0, pointsFor: 1441.94, playoffSeed: 5 },
+    { rank: 4, owner: "Nick", team: "Orangeman", wins: 7, losses: 5, ties: 1, pointsFor: 1547.34, playoffSeed: 3 },
+    { rank: 5, owner: "Spencer", team: "Luck be a Lady", wins: 6, losses: 7, ties: 0, pointsFor: 1395.80, playoffSeed: 6 },
+    { rank: 6, owner: "Chris", team: "Lockett Up", wins: 6, losses: 7, ties: 0, pointsFor: 1444.28, playoffSeed: 4 },
+    { rank: 7, owner: "Matt", team: "Better Than Nuke", wins: 6, losses: 7, ties: 0, pointsFor: 1310.32, playoffSeed: null },
+    { rank: 8, owner: "Brian", team: "Your 2020 Champs", wins: 3, losses: 10, ties: 0, pointsFor: 1454.90, playoffSeed: null },
+    { rank: 9, owner: "Danny", team: "Scoops Ahoy", wins: 5, losses: 7, ties: 1, pointsFor: 1597.42, playoffSeed: null },
+    { rank: 10, owner: "Tom", team: "The Biggest Losers", wins: 6, losses: 7, ties: 0, pointsFor: 1360.38, playoffSeed: null },
+  ],
+
   2020: [
     { rank: 1, owner: "Danny", team: "Office S4E09 13m56s", wins: 9, losses: 4, ties: 0, pointsFor: 1805.50, playoffSeed: 2 },
     { rank: 2, owner: "Jason", team: "No Name", wins: 7, losses: 6, ties: 0, pointsFor: 1479.26, playoffSeed: 4 },
