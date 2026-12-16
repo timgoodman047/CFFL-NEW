@@ -13,6 +13,45 @@ export const seasonStandings: Record<
   number,
   SeasonStanding[]
 > = {
+  2008: [
+    { rank: 1, owner: "Danny", team: "Smoke You Linehan", wins: 7, losses: 6, ties: 0, pointsFor: 1218, playoffSeed: 4 },
+    { rank: 2, owner: "Ryan Ederle", team: "MIZZOU", wins: 6, losses: 6, ties: 1, pointsFor: 1162, playoffSeed: 6 },
+    { rank: 3, owner: "Tim", team: "Reggie's Bush", wins: 10, losses: 3, ties: 0, pointsFor: 1241, playoffSeed: 1 },
+    { rank: 4, owner: "Tom", team: "Rowin down the river", wins: 8, losses: 5, ties: 0, pointsFor: 1254, playoffSeed: 2 },
+    { rank: 5, owner: "Brian", team: "MT (Michael Turner)", wins: 7, losses: 5, ties: 1, pointsFor: 1222, playoffSeed: 3 },
+    { rank: 6, owner: "Drew", team: "#4", wins: 7, losses: 6, ties: 0, pointsFor: 1123, playoffSeed: 5 },
+    { rank: 7, owner: "Spencer", team: "Livin on a Prayer", wins: 6, losses: 7, ties: 0, pointsFor: 1103, playoffSeed: null },
+    { rank: 8, owner: "Matt", team: "Colts in 08", wins: 5, losses: 8, ties: 0, pointsFor: 1047, playoffSeed: null },
+    { rank: 9, owner: "Chris", team: "Yadi's Team", wins: 5, losses: 8, ties: 0, pointsFor: 954, playoffSeed: null },
+    { rank: 10, owner: "Michael", team: "TheSidewaysRaindrops", wins: 3, losses: 10, ties: 0, pointsFor: 874, playoffSeed: null },
+  ],
+
+  2009: [
+    { rank: 1, owner: "Chris", team: "Yadi's Team", wins: 6, losses: 7, ties: 0, pointsFor: 1344, playoffSeed: 6 },
+    { rank: 2, owner: "Ryan Ederle", team: "DaBoobs", wins: 12, losses: 1, ties: 0, pointsFor: 1491, playoffSeed: 1 },
+    { rank: 3, owner: "Tim", team: "Fuck Tebow", wins: 9, losses: 4, ties: 0, pointsFor: 1496, playoffSeed: 2 },
+    { rank: 4, owner: "Danny", team: "The Commish", wins: 9, losses: 4, ties: 0, pointsFor: 1400, playoffSeed: 4 },
+    { rank: 5, owner: "Tom", team: "*The Replacements", wins: 6, losses: 7, ties: 0, pointsFor: 1366, playoffSeed: 5 },
+    { rank: 6, owner: "Drew", team: "#4", wins: 9, losses: 4, ties: 0, pointsFor: 1403, playoffSeed: 3 },
+    { rank: 7, owner: "Brian", team: "The Comeback Kids", wins: 5, losses: 8, ties: 0, pointsFor: 1239, playoffSeed: null },
+    { rank: 8, owner: "Michael", team: "thesteelcurtain", wins: 4, losses: 9, ties: 0, pointsFor: 1125, playoffSeed: null },
+    { rank: 9, owner: "Matt", team: "Slaton On Thin Ice", wins: 3, losses: 10, ties: 0, pointsFor: 1275, playoffSeed: null },
+    { rank: 10, owner: "Spencer", team: "The Rams", wins: 2, losses: 11, ties: 0, pointsFor: 1194, playoffSeed: null },
+  ],
+
+  2010: [
+    { rank: 1, owner: "Brian", team: "Go Team!", wins: 6, losses: 7, ties: 0, pointsFor: 1330, playoffSeed: 6 },
+    { rank: 2, owner: "Getsy", team: "GetsysGoons", wins: 9, losses: 4, ties: 0, pointsFor: 1586, playoffSeed: 1 },
+    { rank: 3, owner: "Ryan Ederle", team: "DaBear", wins: 9, losses: 4, ties: 0, pointsFor: 1499, playoffSeed: 2 },
+    { rank: 4, owner: "Tom", team: "Callahan Auto Parts", wins: 7, losses: 6, ties: 0, pointsFor: 1298, playoffSeed: 5 },
+    { rank: 5, owner: "Tim", team: "TD's 'N Beer", wins: 8, losses: 5, ties: 0, pointsFor: 1316, playoffSeed: 4 },
+    { rank: 6, owner: "Matt", team: "Bradford's Bunch", wins: 9, losses: 4, ties: 0, pointsFor: 1436, playoffSeed: 3 },
+    { rank: 7, owner: "Danny", team: "Dayman", wins: 5, losses: 8, ties: 0, pointsFor: 1189, playoffSeed: null },
+    { rank: 8, owner: "Chris", team: "Yadi's Team", wins: 4, losses: 9, ties: 0, pointsFor: 1337, playoffSeed: null },
+    { rank: 9, owner: "Drew", team: "#4", wins: 4, losses: 9, ties: 0, pointsFor: 1172, playoffSeed: null },
+    { rank: 10, owner: "Spencer", team: "Sam Walkingstick", wins: 4, losses: 9, ties: 0, pointsFor: 1262, playoffSeed: null },
+  ],
+
   2011: [
     { rank: 1, owner: "Drew", team: "#4", wins: 5, losses: 8, ties: 0, pointsFor: 1609, playoffSeed: 6 },
     { rank: 2, owner: "Tom", team: "2 Mannings 1 bowl", wins: 6, losses: 7, ties: 0, pointsFor: 1379, playoffSeed: 5 },
