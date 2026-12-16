@@ -2,6 +2,7 @@ import { franchises } from "../../../data/franchises";
 import { ownerCareerData } from "../../../data/ownerCareerData";
 import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { getCareerStats, getCareerKey } from "../../../lib/careerStats";
+import OwnerPlayoffHistory from "../../../components/OwnerPlayoffHistory";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -260,9 +261,11 @@ return (
     Champion
   </div>
 </Link>
-    ))}
+ ))}
 </div>
  </div>
+
+<OwnerPlayoffHistory owner={franchise.owner} />
 
 {careerData && (
 <div
