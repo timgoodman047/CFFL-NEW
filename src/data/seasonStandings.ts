@@ -13,6 +13,45 @@ export const seasonStandings: Record<
   number,
   SeasonStanding[]
 > = {
+  2014: [
+    { rank: 1, owner: "Uncle Lyle", team: "Orangeman", wins: 8, losses: 5, ties: 0, pointsFor: 1272, playoffSeed: 4 },
+    { rank: 2, owner: "Chris", team: "(╯°□°）╯︵ ┻━┻", wins: 9, losses: 4, ties: 0, pointsFor: 1216, playoffSeed: 2 },
+    { rank: 3, owner: "Brian", team: "Beats by Ray", wins: 7, losses: 6, ties: 0, pointsFor: 1284, playoffSeed: 6 },
+    { rank: 4, owner: "Danny", team: "Leauge Champ", wins: 10, losses: 3, ties: 0, pointsFor: 1416, playoffSeed: 1 },
+    { rank: 5, owner: "Tom", team: "Rampage @ Chief Zee", wins: 8, losses: 5, ties: 0, pointsFor: 1126, playoffSeed: 5 },
+    { rank: 6, owner: "Spencer", team: "Breaston plants", wins: 8, losses: 5, ties: 0, pointsFor: 1290, playoffSeed: 3 },
+    { rank: 7, owner: "Jason", team: "Greenman", wins: 5, losses: 8, ties: 0, pointsFor: 1083, playoffSeed: null },
+    { rank: 8, owner: "Tim", team: "Going 4 Consolation", wins: 4, losses: 9, ties: 0, pointsFor: 1063, playoffSeed: null },
+    { rank: 9, owner: "Uncle Jason", team: "JoffreyJockItch", wins: 4, losses: 9, ties: 0, pointsFor: 963, playoffSeed: null },
+    { rank: 10, owner: "Matt", team: "Fucking Ridiculous", wins: 2, losses: 11, ties: 0, pointsFor: 1016, playoffSeed: null },
+  ],
+
+  2015: [
+    { rank: 1, owner: "Jason", team: "No Name", wins: 6, losses: 7, ties: 0, pointsFor: 1095, playoffSeed: 6 },
+    { rank: 2, owner: "Danny", team: "The Fourth Awakens", wins: 9, losses: 3, ties: 1, pointsFor: 1192, playoffSeed: 1 },
+    { rank: 3, owner: "Brian", team: "LA Rams", wins: 9, losses: 4, ties: 0, pointsFor: 1278, playoffSeed: 2 },
+    { rank: 4, owner: "Matt", team: "No Good Charles", wins: 7, losses: 6, ties: 0, pointsFor: 956, playoffSeed: 4 },
+    { rank: 5, owner: "Chris", team: "A.A. Ron", wins: 6, losses: 7, ties: 0, pointsFor: 1160, playoffSeed: 5 },
+    { rank: 6, owner: "Tim", team: "Dominic's T-Ravs", wins: 8, losses: 4, ties: 1, pointsFor: 1252, playoffSeed: 3 },
+    { rank: 7, owner: "Spencer", team: "Breaston plants", wins: 4, losses: 9, ties: 0, pointsFor: 1215, playoffSeed: null },
+    { rank: 8, owner: "Uncle Jason", team: "Mike Honcho Spread", wins: 5, losses: 8, ties: 0, pointsFor: 1025, playoffSeed: null },
+    { rank: 9, owner: "Uncle Lyle", team: "Orangeman", wins: 5, losses: 8, ties: 0, pointsFor: 1099, playoffSeed: null },
+    { rank: 10, owner: "Tom", team: "Dougie Spoons", wins: 5, losses: 8, ties: 0, pointsFor: 1069, playoffSeed: null },
+  ],
+
+  2016: [
+    { rank: 1, owner: "Brian", team: "Las Vegas Raiders", wins: 10, losses: 3, ties: 0, pointsFor: 1276, playoffSeed: 1 },
+    { rank: 2, owner: "Jason", team: "No Name", wins: 7, losses: 5, ties: 1, pointsFor: 1237, playoffSeed: 3 },
+    { rank: 3, owner: "Tim", team: "Papa's John", wins: 7, losses: 6, ties: 0, pointsFor: 1293, playoffSeed: 4 },
+    { rank: 4, owner: "Matt", team: "Big Dog HatestheNFL", wins: 8, losses: 5, ties: 0, pointsFor: 1209, playoffSeed: 2 },
+    { rank: 5, owner: "Danny", team: "Mr. Manager", wins: 7, losses: 6, ties: 0, pointsFor: 1009, playoffSeed: 5 },
+    { rank: 6, owner: "Uncle Lyle", team: "Orangeman", wins: 6, losses: 7, ties: 0, pointsFor: 1003, playoffSeed: 6 },
+    { rank: 7, owner: "Tom", team: "DreadsOutForHarambe", wins: 5, losses: 8, ties: 0, pointsFor: 1250, playoffSeed: null },
+    { rank: 8, owner: "Chris", team: "Newton's 4th Law", wins: 4, losses: 9, ties: 0, pointsFor: 1188, playoffSeed: null },
+    { rank: 9, owner: "Spencer", team: "Breaston plants", wins: 5, losses: 8, ties: 0, pointsFor: 1107, playoffSeed: null },
+    { rank: 10, owner: "E-Man", team: "Henry Rowengartner", wins: 5, losses: 7, ties: 1, pointsFor: 1105, playoffSeed: null },
+  ],
+
   2017: [
     { rank: 1, owner: "Tim", team: "The Champ", wins: 10, losses: 3, ties: 0, pointsFor: 1215, playoffSeed: 1 },
     { rank: 2, owner: "Drew E", team: "Moose Knuckles", wins: 6, losses: 6, ties: 1, pointsFor: 1069, playoffSeed: 6 },
