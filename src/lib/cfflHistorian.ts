@@ -1,6 +1,7 @@
 import { history } from "../data/history";
 import { allTimeStandings } from "../data/allTimeStandings";
 import { headToHeadRecords } from "../data/headToHeadRecords";
+import { seasonStandings } from "../data/seasonStandings";
 
 export type HistorianAnswer = {
   answer: string;
@@ -17,6 +18,149 @@ export function askCFFLHistorian(
     return {
       answer: "Ask me a question about CFFL history!",
     };
+  }
+
+  // ----------------------------------
+  // PLAYOFF SEED & CHAMPIONSHIP TRIVIA
+  // ----------------------------------
+
+  const championshipSeasons = Object.entries(seasonStandings)
+    .flatMap(([year, standings]) =>
+      standings
+        .filter(
+          (team) =>
+            team.rank === 1 &&
+            team.playoffSeed != null
+        )
+        .map((team) => ({
+          year: Number(year),
+          owner: team.owner,
+          team: team.team,
+          seed: team.playoffSeed as number,
+        }))
+    );
+
+  // LOWEST-SEEDED CHAMPION
+
+  if (
+    query.includes("lowest seed") ||
+    query.includes("lowest-seeded") ||
+    query.includes("biggest underdog champion")
+  ) {
+    const lowestSeed = Math.max(
+      ...championshipSeasons.map((season) => season.seed)
+    );
+
+    const champions = championshipSeasons.filter(
+      (season) => season.seed === lowestSeed
+    );
+
+    return {
+      answer:
+        `The lowest seed to win a CFFL championship ` +
+        `was the No. ${lowestSeed} seed. ` +
+        champions
+          .map(
+            (season) =>
+              `${season.owner} (${season.year})`
+          )
+          .join(", ") +
+        ` accomplished it.`,
+    };
+  }
+
+  // CHAMPIONS WHO WON AS A SPECIFIC SEED
+
+  const seedMatch = query.match(
+    /\b(?:number|no\.?|#)?\s*([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/
+  );
+
+  if (
+    seedMatch &&
+    (
+      query.includes("champion") ||
+      query.includes("won") ||
+      query.includes("titles")
+    ) &&
+    !query.match(/\b20\d{2}\b/)
+  ) {
+    const seed = Number(seedMatch[1]);
+
+    const champions = championshipSeasons.filter(
+      (season) => season.seed === seed
+    );
+
+    if (champions.length === 0) {
+      return {
+        answer:
+          `No CFFL championship is recorded ` +
+          `for a No. ${seed} seed.`,
+      };
+    }
+
+    return {
+      answer:
+        `The following owners won CFFL championships ` +
+        `as the No. ${seed} seed: ` +
+        champions
+          .map(
+            (season) =>
+              `${season.owner} (${season.year})`
+          )
+          .join(", ") +
+        `.`,
+    };
+  }
+
+  // CHAMPIONSHIPS WON BY NO. 1 SEEDS
+
+  if (
+    query.includes("how many") &&
+    query.includes("championship") &&
+    (
+      query.includes("1 seed") ||
+      query.includes("1-seed") ||
+      query.includes("number one seed") ||
+      query.includes("top seed")
+    )
+  ) {
+    const topSeedChampions = championshipSeasons.filter(
+      (season) => season.seed === 1
+    );
+
+    return {
+      answer:
+        `${topSeedChampions.length} CFFL championships ` +
+        `have been won by No. 1 seeds.`,
+    };
+  }
+
+  // CHAMPION'S SEED IN A SPECIFIC YEAR
+
+  const seedYearMatch = query.match(/\b(20\d{2})\b/);
+
+  if (
+    seedYearMatch &&
+    (
+      query.includes("seed") ||
+      query.includes("underdog")
+    )
+  ) {
+    const year = Number(seedYearMatch[1]);
+
+    const champion = championshipSeasons.find(
+      (season) => season.year === year
+    );
+
+    if (champion) {
+      return {
+        answer:
+          `${champion.owner} won the ${year} ` +
+          `CFFL championship as the No. ${champion.seed} seed.`,
+        link: `/season/${year}`,
+        linkText: `View ${year} Season Review`,
+      };
+    }
   }
 
   // ----------------------------------
