@@ -4,6 +4,7 @@ import FranchiseProfiles from "../../components/FranchiseProfiles";
 import RecordBook from "../../components/RecordBook";
 import SeasonBrowser from "../../components/SeasonBrowser";
 import RivalryTracker from "../../components/RivalryTracker";
+import CFFLHistorian from "../../components/CFFLHistorian";
 import { franchiseLineages } from "../../data/franchiseLineages";
 
 export default function MuseumPage() {
@@ -87,16 +88,18 @@ export default function MuseumPage() {
       Short Board Champ
     </div>
   </div>
-</div>      
+</div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fit,minmax(450px,1fr))",
-          gap: "20px",
-        }}
-      >
+<CFFLHistorian />
+
+<div
+ style={{
+ display: "grid",
+ gridTemplateColumns:
+ "repeat(auto-fit,minmax(450px,1fr))",
+ gap: "20px",
+ }}
+>
         <HallOfChampions />
 <DynastyRankings />
 <FranchiseProfiles />
