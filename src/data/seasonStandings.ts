@@ -13,6 +13,45 @@ export const seasonStandings: Record<
   number,
   SeasonStanding[]
 > = {
+  2011: [
+    { rank: 1, owner: "Drew", team: "#4", wins: 5, losses: 8, ties: 0, pointsFor: 1609, playoffSeed: 6 },
+    { rank: 2, owner: "Tom", team: "2 Mannings 1 bowl", wins: 6, losses: 7, ties: 0, pointsFor: 1379, playoffSeed: 5 },
+    { rank: 3, owner: "Getsy", team: "CecilShortsOwnsYou", wins: 12, losses: 1, ties: 0, pointsFor: 1738, playoffSeed: 1 },
+    { rank: 4, owner: "Danny", team: "Annie's Boobs", wins: 9, losses: 4, ties: 0, pointsFor: 1407, playoffSeed: 2 },
+    { rank: 5, owner: "Jason", team: "Rodgers Rabbit", wins: 8, losses: 5, ties: 0, pointsFor: 1429, playoffSeed: 3 },
+    { rank: 6, owner: "Tim", team: "Carmenjello", wins: 6, losses: 7, ties: 0, pointsFor: 1431, playoffSeed: 4 },
+    { rank: 7, owner: "Spencer", team: "Vinegar Strokes", wins: 5, losses: 8, ties: 0, pointsFor: 1436, playoffSeed: null },
+    { rank: 8, owner: "Brian", team: "Kiss the Baby", wins: 5, losses: 8, ties: 0, pointsFor: 1191, playoffSeed: null },
+    { rank: 9, owner: "Matt", team: "Amendola Billz Y'all", wins: 4, losses: 9, ties: 0, pointsFor: 1418, playoffSeed: null },
+    { rank: 10, owner: "Chris", team: "Yadi's Team", wins: 5, losses: 8, ties: 0, pointsFor: 1291, playoffSeed: null },
+  ],
+
+  2012: [
+    { rank: 1, owner: "Tim", team: "IsaiahPeadTheBed", wins: 8, losses: 5, ties: 0, pointsFor: 1040, playoffSeed: 3 },
+    { rank: 2, owner: "Getsy", team: "Cecil'sNewShorts", wins: 10, losses: 3, ties: 0, pointsFor: 1270, playoffSeed: 1 },
+    { rank: 3, owner: "Matt", team: "Amendola Billz Y'all", wins: 7, losses: 6, ties: 0, pointsFor: 986, playoffSeed: 5 },
+    { rank: 4, owner: "Chris", team: "Yadi's Team", wins: 8, losses: 5, ties: 0, pointsFor: 1087, playoffSeed: 2 },
+    { rank: 5, owner: "Tom", team: "Sparta", wins: 7, losses: 6, ties: 0, pointsFor: 875, playoffSeed: 6 },
+    { rank: 6, owner: "Brian", team: "Commish", wins: 8, losses: 5, ties: 0, pointsFor: 1019, playoffSeed: 4 },
+    { rank: 7, owner: "Uncle Lyle", team: "realman", wins: 5, losses: 8, ties: 0, pointsFor: 963, playoffSeed: null },
+    { rank: 8, owner: "Danny", team: "Ya Heard With Perd", wins: 4, losses: 9, ties: 0, pointsFor: 825, playoffSeed: null },
+    { rank: 9, owner: "Spencer", team: "The Fear Boners", wins: 4, losses: 9, ties: 0, pointsFor: 811, playoffSeed: null },
+    { rank: 10, owner: "Jason", team: "Angry Bowel Syndrome", wins: 4, losses: 9, ties: 0, pointsFor: 900, playoffSeed: null },
+  ],
+
+  2013: [
+    { rank: 1, owner: "Danny", team: "Heisenberg", wins: 7, losses: 6, ties: 0, pointsFor: 1291, playoffSeed: 4 },
+    { rank: 2, owner: "Matt", team: "This is bullshit!", wins: 6, losses: 7, ties: 0, pointsFor: 1203, playoffSeed: 6 },
+    { rank: 3, owner: "Brian", team: "Manning of Steel", wins: 9, losses: 4, ties: 0, pointsFor: 1322, playoffSeed: 2 },
+    { rank: 4, owner: "Getsy", team: "ShartShorts", wins: 10, losses: 3, ties: 0, pointsFor: 1378, playoffSeed: 1 },
+    { rank: 5, owner: "Spencer", team: "Mr McGibblets", wins: 7, losses: 6, ties: 0, pointsFor: 1236, playoffSeed: 5 },
+    { rank: 6, owner: "Jason", team: "Kegel the Elf", wins: 8, losses: 5, ties: 0, pointsFor: 1128, playoffSeed: 3 },
+    { rank: 7, owner: "Tim", team: "Best 9th Place Team!", wins: 4, losses: 9, ties: 0, pointsFor: 1122, playoffSeed: null },
+    { rank: 8, owner: "Uncle Lyle", team: "realman", wins: 4, losses: 9, ties: 0, pointsFor: 1001, playoffSeed: null },
+    { rank: 9, owner: "Tom", team: "my 1st time here", wins: 5, losses: 8, ties: 0, pointsFor: 965, playoffSeed: null },
+    { rank: 10, owner: "Chris", team: "(╯°□°）╯︵ ┻━┻", wins: 5, losses: 8, ties: 0, pointsFor: 1046, playoffSeed: null },
+  ],
+
   2014: [
     { rank: 1, owner: "Uncle Lyle", team: "Orangeman", wins: 8, losses: 5, ties: 0, pointsFor: 1272, playoffSeed: 4 },
     { rank: 2, owner: "Chris", team: "(╯°□°）╯︵ ┻━┻", wins: 9, losses: 4, ties: 0, pointsFor: 1216, playoffSeed: 2 },
