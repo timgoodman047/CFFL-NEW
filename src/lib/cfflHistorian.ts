@@ -1,4 +1,5 @@
 import { history } from "../data/history";
+import { allTimeStandings } from "../data/allTimeStandings";
 
 export type HistorianAnswer = {
   answer: string;
