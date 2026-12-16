@@ -16,12 +16,12 @@ export const seasonStandings: Record<
   2006: [
     { rank: 1, owner: "Danny", team: "Best Brother 06", wins: 7, losses: 7, ties: 0, pointsFor: 9971, playoffSeed: 3 },
     { rank: 2, owner: "Brian", team: "not this year rams", wins: 11, losses: 3, ties: 0, pointsFor: 12190, playoffSeed: 1 },
-    { rank: 3, owner: "Ryan Ederle", team: "ItsGoinDown", wins: 7, losses: 7, ties: 0, pointsFor: 10447, playoffSeed: 4 },
-    { rank: 4, owner: "Tim", team: "The Main Event", wins: 9, losses: 5, ties: 0, pointsFor: 11147, playoffSeed: 2 },
-    { rank: 5, owner: "Drew", team: "drewd", wins: 6, losses: 8, ties: 0, pointsFor: 0, playoffSeed: null },
-    { rank: 6, owner: "Tom", team: "jack meoff", wins: 6, losses: 8, ties: 0, pointsFor: 0, playoffSeed: null },
-    { rank: 7, owner: "Team 2", team: "sspbaseball47", wins: 5, losses: 9, ties: 0, pointsFor: 0, playoffSeed: null },
-    { rank: 8, owner: "Matt", team: "Ramslers", wins: 5, losses: 9, ties: 0, pointsFor: 0, playoffSeed: null },
+    { rank: 3, owner: "Ryan Ederle", team: "ItsGoinDown", wins: 7, losses: 7, ties: 0, pointsFor: 9776, playoffSeed: 4 },
+    { rank: 4, owner: "Tim", team: "The Main Event", wins: 9, losses: 5, ties: 0, pointsFor: 11006, playoffSeed: 2 },
+    { rank: 5, owner: "Drew", team: "drewd", wins: 6, losses: 8, ties: 0, pointsFor: 9379, playoffSeed: null },
+    { rank: 6, owner: "Tom", team: "jack meoff", wins: 6, losses: 8, ties: 0, pointsFor: 8926, playoffSeed: null },
+    { rank: 7, owner: "Team 2", team: "sspbaseball47", wins: 5, losses: 9, ties: 0, pointsFor: 9239, playoffSeed: null },
+    { rank: 8, owner: "Matt", team: "Ramslers", wins: 5, losses: 9, ties: 0, pointsFor: 8329, playoffSeed: null },
   ],
 
   2008: [
