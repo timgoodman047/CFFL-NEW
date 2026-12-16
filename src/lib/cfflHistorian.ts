@@ -1,5 +1,6 @@
 import { history } from "../data/history";
 import { allTimeStandings } from "../data/allTimeStandings";
+import { headToHeadRecords } from "../data/headToHeadRecords";
 
 export type HistorianAnswer = {
   answer: string;
@@ -87,6 +88,141 @@ export function askCFFLHistorian(
           `${leader[1]} championships.`,
       };
     }
+  }
+
+  // ----------------------------------
+  // CAREER HEAD-TO-HEAD QUESTIONS
+  // ----------------------------------
+
+  const rivalryOwners: Record<string, string> = {
+    tim: "Tim",
+    danny: "Danny",
+    brian: "Brian",
+    nick: "Nick",
+    chris: "Chris",
+    drew: "Drew",
+    drewE: "Drew E",
+    jason: "Jason",
+    jeff: "Jeff",
+    spencer: "Spencer",
+    tom: "Tom",
+    matt: "Matt",
+    getsy: "Getsy",
+    ryanEderle: "Ryan Ederle",
+    uncleLyle: "Uncle Lyle",
+    uncleJason: "Uncle Jason",
+    eMan: "E-Man",
+    michael: "Michael",
+  };
+
+  const normalizedRivalryQuery = query
+    .replace(/\bdrew\s+e\b/g, "drewe")
+    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\buncle\s+lyle\b/g, "unclelyle")
+    .replace(/\buncle\s+jason\b/g, "unclejason")
+    .replace(/\be-man\b/g, "eman");
+
+  const mentionedOwners = Object.entries(rivalryOwners)
+    .filter(([key, name]) => {
+      const normalizedName = name
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+      const pattern = new RegExp(
+        `\\b${normalizedName}\\b`
+      );
+
+      return pattern.test(normalizedRivalryQuery);
+    })
+    .map(([key]) => key);
+
+  const isRivalryQuestion =
+    query.includes("against") ||
+    query.includes(" vs ") ||
+    query.includes("versus") ||
+    query.includes("head-to-head") ||
+    query.includes("rivalry") ||
+    query.includes("beaten");
+
+  if (
+    isRivalryQuestion &&
+    mentionedOwners.length === 2
+  ) {
+    const [ownerA, ownerB] = mentionedOwners;
+
+    const ownerRecords =
+      headToHeadRecords[
+        ownerA as keyof typeof headToHeadRecords
+      ];
+
+    const record = ownerRecords
+      ? (
+          ownerRecords as Record<
+            string,
+            {
+              wins: number;
+              losses: number;
+              ties: number;
+              playoffWins: number;
+              playoffLosses: number;
+            }
+          >
+        )[ownerB]
+      : undefined;
+
+    const nameA = rivalryOwners[ownerA];
+    const nameB = rivalryOwners[ownerB];
+
+    if (!record) {
+      return {
+        answer:
+          `I don't have a recorded head-to-head ` +
+          `matchup between ${nameA} and ${nameB}.`,
+      };
+    }
+
+    const regularRecord =
+      `${record.wins}-${record.losses}` +
+      (record.ties > 0
+        ? `-${record.ties}`
+        : "");
+
+    const playoffRecord =
+      `${record.playoffWins}-${record.playoffLosses}`;
+
+    const leader =
+      record.wins > record.losses
+        ? nameA
+        : record.losses > record.wins
+          ? nameB
+          : "Neither owner";
+
+    const leaderText =
+      leader === "Neither owner"
+        ? "The regular-season rivalry is tied."
+        : `${leader} leads the regular-season rivalry.`;
+
+    return {
+      answer:
+        `${nameA} is ${regularRecord} against ${nameB} ` +
+        `in the regular season and ${playoffRecord} ` +
+        `against ${nameB} in the playoffs. ` +
+        leaderText,
+      link: `/franchise/${
+        ownerA === "drewE"
+          ? "drew-e"
+          : ownerA === "uncleLyle"
+            ? "uncle-lyle"
+            : ownerA === "ryanEderle"
+              ? "ryan-ederle"
+              : ownerA === "uncleJason"
+                ? "uncle-jason"
+                : ownerA === "eMan"
+                  ? "e-man"
+                  : ownerA
+      }`,
+      linkText: `View ${nameA}'s Career`,
+    };
   }
 
   // ----------------------------------
