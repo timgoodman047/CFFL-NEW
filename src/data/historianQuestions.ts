@@ -45,4 +45,13 @@ export const historianQuestions: HistorianQuestion[] = [
     link: "/season/2011",
     linkText: "View 2011 Season Review",
   },
+{
+    questions: [
+      "Who is the biggest trash talker?",
+      "Who talks the most trash in CFFL?",
+    ],
+    keywords: ["trash", "talk"],
+    answer:
+      "The CFFL group chat has plenty of candidates, but nobody has officially claimed the crown.",
+  },  
 ];
