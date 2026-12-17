@@ -22,12 +22,62 @@ export default function CFFLHistorian() {
       .filter((question): question is string => Boolean(question)),
   ];
 
-  function handleAsk(value: string) {
+async function handleAsk(value: string) {
+    setQuestion(value);
+
+    // Get the existing Historian answer first.
     const result = askCFFLHistorian(value);
 
-    setQuestion(value);
-    setAnswer(result);
-  }
+    // Only request live statistics for career-record questions.
+    const normalizedQuestion = value.toLowerCase();
+
+    const isCareerRecordQuestion =
+      (
+        normalizedQuestion.includes("career") ||
+        normalizedQuestion.includes("record") ||
+        normalizedQuestion.includes("wins") ||
+        normalizedQuestion.includes("losses") ||
+        normalizedQuestion.includes("winning percentage")
+      ) &&
+      !normalizedQuestion.includes("against") &&
+      !normalizedQuestion.includes("head-to-head") &&
+      !normalizedQuestion.includes("rivalry");
+
+    if (!isCareerRecordQuestion) {
+      setAnswer(result);
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        "/api/historian/stats",
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to retrieve live statistics");
+      }
+
+      const data = await response.json();
+
+      // Live statistics are now available.
+      // We'll connect them to the answer logic next.
+      console.log(
+        "CFFL Historian live career stats:",
+        data.stats
+      );
+
+      setAnswer(result);
+    } catch (error) {
+      console.error(
+        "CFFL Historian live stats error:",
+        error
+      );
+
+      // Preserve the existing historical answer if the API fails.
+      setAnswer(result);
+    }
+  } 
 
   return (
     <div
