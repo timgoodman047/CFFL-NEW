@@ -35,18 +35,64 @@ export function askCFFLHistorian(
 
 const normalizedCustomQuery = normalizeQuestion(query);
 
-  const customMatch = historianQuestions.find((entry) =>
+  // ----------------------------------
+  // EXACT CUSTOM QUESTION MATCH
+  // ----------------------------------
+
+  const exactCustomMatch = historianQuestions.find((entry) =>
     entry.questions.some(
       (question) =>
         normalizeQuestion(question) === normalizedCustomQuery
     )
   );
 
-  if (customMatch) {
+  if (exactCustomMatch) {
     return {
-      answer: customMatch.answer,
-      link: customMatch.link,
-      linkText: customMatch.linkText,
+      answer: exactCustomMatch.answer,
+      link: exactCustomMatch.link,
+      linkText: exactCustomMatch.linkText,
+    };
+  }
+
+  // ----------------------------------
+  // CUSTOM KEYWORD MATCH
+  // ----------------------------------
+
+  const queryWords = normalizedCustomQuery.split(" ");
+
+  const keywordMatch = historianQuestions.find((entry) => {
+    if (!entry.keywords || entry.keywords.length === 0) {
+      return false;
+    }
+
+    return entry.keywords.every((keyword) => {
+      const normalizedKeyword = normalizeQuestion(keyword);
+
+      if (!normalizedKeyword) {
+        return false;
+      }
+
+      const keywordWords = normalizedKeyword.split(" ");
+
+      return keywordWords.every((word, index) => {
+        if (keywordWords.length === 1) {
+          return queryWords.includes(word);
+        }
+
+        const phrase = keywordWords.join(" ");
+
+        return (
+          ` ${normalizedCustomQuery} `.includes(` ${phrase} `)
+        );
+      });
+    });
+  });
+
+  if (keywordMatch) {
+    return {
+      answer: keywordMatch.answer,
+      link: keywordMatch.link,
+      linkText: keywordMatch.linkText,
     };
   }
 
