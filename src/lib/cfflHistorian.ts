@@ -182,14 +182,16 @@ const normalizedCustomQuery = normalizeQuestion(query);
     .replace(/\be-man\b/g, "eman");
 
  const mentionedSeedOwner = Object.entries(seedOwnerNames)
-    .find(([key, name]) => {
-      const normalizedName = name
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
+  .sort((a, b) => b[1].length - a[1].length)
+  .find(([key]) => {
+    const normalizedKey = key.toLowerCase();
 
-      const pattern = new RegExp(
-        `\\b${normalizedName}\\b`
-      );
+    const pattern = new RegExp(
+      `\\b${normalizedKey}\\b`
+    );
+
+    return pattern.test(normalizedSeedQuery);
+  });
 
       return pattern.test(normalizedSeedQuery);
     });  
