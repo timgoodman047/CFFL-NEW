@@ -29,6 +29,134 @@ async function handleAsk(value: string) {
     const normalizedQuestion = value.toLowerCase();
 
     // ----------------------------------
+    // LIVE CAREER WINS & LOSSES LEADERBOARDS
+    // ----------------------------------
+
+    const isWinsLeaderboard =
+      (
+        normalizedQuestion.includes("most career wins") ||
+        normalizedQuestion.includes("most wins") ||
+        normalizedQuestion.includes("all-time wins") ||
+        normalizedQuestion.includes("all time wins") ||
+        normalizedQuestion.includes("second in all-time wins") ||
+        normalizedQuestion.includes("second in all time wins")
+      ) &&
+      !normalizedQuestion.includes("against");
+
+    const isLossesLeaderboard =
+      (
+        normalizedQuestion.includes("most career losses") ||
+        normalizedQuestion.includes("most losses") ||
+        normalizedQuestion.includes("all-time losses") ||
+        normalizedQuestion.includes("all time losses") ||
+        normalizedQuestion.includes("second-most career losses")
+      ) &&
+      !normalizedQuestion.includes("against");
+
+    if (isWinsLeaderboard || isLossesLeaderboard) {
+      try {
+        const response = await fetch(
+          "/api/historian/stats",
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to retrieve live statistics");
+        }
+
+        const data = await response.json();
+
+        const stats = data.stats as Record<
+          string,
+          {
+            wins: number;
+            losses: number;
+          }
+        >;
+
+        const ownerNames: Record<string, string> = {
+          tim: "Tim",
+          danny: "Danny",
+          brian: "Brian",
+          nick: "Nick",
+          chris: "Chris",
+          drew: "Drew",
+          drewE: "Drew E",
+          jason: "Jason",
+          jeff: "Jeff",
+          spencer: "Spencer",
+          tom: "Tom",
+          matt: "Matt",
+          getsy: "Getsy",
+          ryanEderle: "Ryan Ederle",
+          uncleLyle: "Uncle Lyle",
+          uncleJason: "Uncle Jason",
+          eMan: "E-Man",
+          michael: "Michael",
+        };
+
+        const category = isWinsLeaderboard
+          ? "wins"
+          : "losses";
+
+        const sorted = Object.entries(stats)
+          .sort(
+            (a, b) =>
+              b[1][category] - a[1][category]
+          );
+
+        const isSecondPlace =
+          normalizedQuestion.includes("second") ||
+          normalizedQuestion.includes("2nd");
+
+        const position = isSecondPlace ? 1 : 0;
+
+        const [ownerKey, ownerStats] = sorted[position];
+
+        const ownerName =
+          ownerNames[ownerKey] ?? ownerKey;
+
+        const total = ownerStats[category];
+
+        const label =
+          category === "wins" ? "wins" : "losses";
+
+        const placement =
+          isSecondPlace ? "second-most" : "most";
+
+        setAnswer({
+          answer:
+            `${ownerName} has the ${placement} career ` +
+            `${label} in CFFL history with ${total}.`,
+          link: `/franchise/${
+            ownerKey === "drewE"
+              ? "drew-e"
+              : ownerKey === "uncleLyle"
+                ? "uncle-lyle"
+                : ownerKey === "ryanEderle"
+                  ? "ryan-ederle"
+                  : ownerKey === "uncleJason"
+                    ? "uncle-jason"
+                    : ownerKey === "eMan"
+                      ? "e-man"
+                      : ownerKey
+          }`,
+          linkText: `View ${ownerName}'s Career`,
+        });
+
+        return;
+      } catch (error) {
+        console.error(
+          "CFFL Historian leaderboard error:",
+          error
+        );
+
+        setAnswer(result);
+        return;
+      }
+    }
+
+    // ----------------------------------
     // IDENTIFY CAREER STATISTICS QUESTIONS
     // ----------------------------------
 
