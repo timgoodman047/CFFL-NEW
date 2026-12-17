@@ -1,0 +1,61 @@
+import type { HistorianAnswer } from "./cfflHistorian";
+
+type CareerStats = {
+  wins: number;
+  losses: number;
+  ties: number;
+  winPct: number;
+  seasons: number;
+  championships: number;
+  runnerUps: number;
+  playoffTrips: number;
+};
+
+type CareerStatsMap = Record<string, CareerStats>;
+
+const ownerNames: Record<string, string> = {
+  tim: "Tim",
+  danny: "Danny",
+  brian: "Brian",
+  nick: "Nick",
+  chris: "Chris",
+  drewE: "Drew E",
+  drew: "Drew",
+  jason: "Jason",
+  jeff: "Jeff",
+  spencer: "Spencer",
+  tom: "Tom",
+  matt: "Matt",
+  getsy: "Getsy",
+  ryanEderle: "Ryan Ederle",
+  uncleLyle: "Uncle Lyle",
+  uncleJason: "Uncle Jason",
+  eMan: "E-Man",
+  michael: "Michael",
+};
+
+const ownerSlugs: Record<string, string> = {
+  drewE: "drew-e",
+  uncleLyle: "uncle-lyle",
+  ryanEderle: "ryan-ederle",
+  uncleJason: "uncle-jason",
+  eMan: "e-man",
+};
+
+function ownerLink(ownerKey: string) {
+  return `/franchise/${ownerSlugs[ownerKey] ?? ownerKey}`;
+}
+
+function normalizeOwnerQuery(query: string) {
+  return query
+    .replace(/\bdrew\s+e\b/g, "drewe")
+    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\buncle\s+lyle\b/g, "unclelyle")
+    .replace(/\buncle\s+jason\b/g, "unclejason")
+    .replace(/\be-man\b/g, "eman");
+}
+
+function findOwner(query: string) {
+  const normalized = normalizeOwnerQuery(query);
+
+  return Object.entries(ownerNames
