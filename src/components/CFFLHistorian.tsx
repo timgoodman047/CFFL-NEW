@@ -25,11 +25,12 @@ export default function CFFLHistorian() {
 async function handleAsk(value: string) {
     setQuestion(value);
 
-    // Get the existing Historian answer first.
     const result = askCFFLHistorian(value);
-
-    // Only request live statistics for career-record questions.
     const normalizedQuestion = value.toLowerCase();
+
+    // ----------------------------------
+    // IDENTIFY CAREER STATISTICS QUESTIONS
+    // ----------------------------------
 
     const isCareerRecordQuestion =
       (
@@ -48,6 +49,61 @@ async function handleAsk(value: string) {
       return;
     }
 
+    // ----------------------------------
+    // IDENTIFY THE OWNER
+    // ----------------------------------
+
+    const ownerNames: Record<string, string> = {
+      tim: "Tim",
+      danny: "Danny",
+      brian: "Brian",
+      nick: "Nick",
+      chris: "Chris",
+      drewE: "Drew E",
+      drew: "Drew",
+      jason: "Jason",
+      jeff: "Jeff",
+      spencer: "Spencer",
+      tom: "Tom",
+      matt: "Matt",
+      getsy: "Getsy",
+      ryanEderle: "Ryan Ederle",
+      uncleLyle: "Uncle Lyle",
+      uncleJason: "Uncle Jason",
+      eMan: "E-Man",
+      michael: "Michael",
+    };
+
+    const normalizedOwnerQuery = normalizedQuestion
+      .replace(/\bdrew\s+e\b/g, "drewe")
+      .replace(/\bryan\s+ederle\b/g, "ryanederle")
+      .replace(/\buncle\s+lyle\b/g, "unclelyle")
+      .replace(/\buncle\s+jason\b/g, "unclejason")
+      .replace(/\be-man\b/g, "eman");
+
+    const matchedOwner = Object.entries(ownerNames).find(
+      ([key, name]) => {
+        const normalizedName = name
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "");
+
+        return new RegExp(
+          `\\b${normalizedName}\\b`
+        ).test(normalizedOwnerQuery);
+      }
+    );
+
+    if (!matchedOwner) {
+      setAnswer(result);
+      return;
+    }
+
+    const [ownerKey, ownerName] = matchedOwner;
+
+    // ----------------------------------
+    // RETRIEVE LIVE CAREER STATISTICS
+    // ----------------------------------
+
     try {
       const response = await fetch(
         "/api/historian/stats",
@@ -60,21 +116,51 @@ async function handleAsk(value: string) {
 
       const data = await response.json();
 
-      // Live statistics are now available.
-      // We'll connect them to the answer logic next.
-      console.log(
-        "CFFL Historian live career stats:",
-        data.stats
-      );
+      const stats = data.stats?.[ownerKey];
 
-      setAnswer(result);
+      if (!stats) {
+        setAnswer(result);
+        return;
+      }
+
+      // ----------------------------------
+      // BUILD LIVE CAREER ANSWER
+      // ----------------------------------
+
+      const record =
+        `${stats.wins}-${stats.losses}` +
+        (stats.ties > 0 ? `-${stats.ties}` : "");
+
+      const winPct =
+        (stats.winPct * 100).toFixed(1);
+
+      const ownerSlugs: Record<string, string> = {
+        drewE: "drew-e",
+        uncleLyle: "uncle-lyle",
+        ryanEderle: "ryan-ederle",
+        uncleJason: "uncle-jason",
+        eMan: "e-man",
+      };
+
+      const ownerLink =
+        `/franchise/${ownerSlugs[ownerKey] ?? ownerKey}`;
+
+      setAnswer({
+        answer:
+          `${ownerName}'s current CFFL career record ` +
+          `is ${record}, with a ${winPct}% ` +
+          `winning percentage across ${stats.seasons} seasons.`,
+        link: ownerLink,
+        linkText: `View ${ownerName}'s Career`,
+      });
+
     } catch (error) {
       console.error(
         "CFFL Historian live stats error:",
         error
       );
 
-      // Preserve the existing historical answer if the API fails.
+      // Preserve historical answer if live data is unavailable.
       setAnswer(result);
     }
   } 
