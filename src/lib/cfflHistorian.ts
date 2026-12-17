@@ -150,8 +150,24 @@ const normalizedCustomQuery = normalizeQuestion(query);
   // ----------------------------------
 
   const seedMatch = query.match(
-    /\b(?:number|no\.?|#)?\s*([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/
-  );
+  /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/ ||
+  /\b(?:first|second|third|fourth|fifth|sixth)\s+seed\b/
+);
+
+const seedWords: Record<string, number> = {
+  first: 1,
+  second: 2,
+  third: 3,
+  fourth: 4,
+  fifth: 5,
+  sixth: 6,
+};
+
+const requestedSeedNumber = seedMatch
+  ? seedMatch[1]
+    ? Number(seedMatch[1])
+    : seedWords[seedMatch[0].split(" ")[0]]
+  : null;
 
   const seedOwnerNames: Record<string, string> = {
     tim: "Tim",
@@ -194,16 +210,18 @@ const normalizedCustomQuery = normalizeQuestion(query);
     });  
 
 if (
-    seedMatch &&
-    mentionedSeedOwner &&
-    (
-      query.includes("champion") ||
-      query.includes("won") ||
-      query.includes("win") ||
-      query.includes("title")
-    )
-  ) {  
-    const requestedSeed = Number(seedMatch[1]);
+  seedMatch &&
+  mentionedSeedOwner &&
+  (
+    query.includes("champion") ||
+    query.includes("won") ||
+    query.includes("win") ||
+    query.includes("title") ||
+    query.includes("ring") ||
+    query.includes("won it all")
+  )
+) {
+    const requestedSeed = requestedSeedNumber!;
 
     const [ownerKey, ownerName] = mentionedSeedOwner;
 
@@ -248,7 +266,7 @@ if (
     ) &&
     !query.match(/\b20\d{2}\b/)
   ) {
-    const seed = Number(seedMatch[1]);
+    const seed = requestedSeedNumber!;
 
     const champions = championshipSeasons.filter(
       (season) => season.seed === seed
