@@ -176,7 +176,7 @@ const normalizedCustomQuery = normalizeQuestion(query);
 
   const normalizedSeedQuery = query
     .replace(/\bdrew\s+e\b/g, "drewe")
-    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\bryan?\s+ederle\b/g, "ryanederle")
     .replace(/\buncle\s+lyle\b/g, "unclelyle")
     .replace(/\buncle\s+jason\b/g, "unclejason")
     .replace(/\be-man\b/g, "eman");
@@ -425,7 +425,7 @@ if (
 
   const normalizedRivalryQuery = query
     .replace(/\bdrew\s+e\b/g, "drewe")
-    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\bryan?\s+ederle\b/g, "ryanederle")
     .replace(/\buncle\s+lyle\b/g, "unclelyle")
     .replace(/\buncle\s+jason\b/g, "unclejason")
     .replace(/\be-man\b/g, "eman");
@@ -621,7 +621,7 @@ if (
 
   const normalizedQuery = query
     .replace(/\bdrew\s+e\b/g, "drewe")
-    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\bryan?\s+ederle\b/g, "ryanederle")
     .replace(/\buncle\s+lyle\b/g, "unclelyle")
     .replace(/\buncle\s+jason\b/g, "unclejason")
     .replace(/\be-man\b/g, "eman");
