@@ -6,6 +6,7 @@ import {
   askCFFLHistorian,
   type HistorianAnswer,
 } from "../lib/cfflHistorian";
+import { historianQuestions } from "../data/historianQuestions";
 
 export default function CFFLHistorian() {
   const [question, setQuestion] = useState("");
@@ -16,6 +17,9 @@ export default function CFFLHistorian() {
     "Who has the most championships?",
     "Who won the 2011 championship?",
     "Who won the 2025 championship?",
+    ...historianQuestions
+      .map((entry) => entry.questions[0])
+      .filter((question): question is string => Boolean(question)),
   ];
 
   function handleAsk(value: string) {
