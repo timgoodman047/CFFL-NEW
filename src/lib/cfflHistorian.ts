@@ -105,7 +105,7 @@ export function askCFFLHistorian(
     .replace(/\buncle\s+jason\b/g, "unclejason")
     .replace(/\be-man\b/g, "eman");
 
-  const mentionedSeedOwner = Object.entries(seedOwnerNames)
+ const mentionedSeedOwner = Object.entries(seedOwnerNames)
     .find(([key, name]) => {
       const normalizedName = name
         .toLowerCase()
@@ -116,17 +116,18 @@ export function askCFFLHistorian(
       );
 
       return pattern.test(normalizedSeedQuery);
-    });
+    });  
 
-  if (
+if (
     seedMatch &&
     mentionedSeedOwner &&
     (
       query.includes("champion") ||
       query.includes("won") ||
+      query.includes("win") ||
       query.includes("title")
     )
-  ) {
+  ) {  
     const requestedSeed = Number(seedMatch[1]);
 
     const [ownerKey, ownerName] = mentionedSeedOwner;
