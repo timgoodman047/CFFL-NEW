@@ -2,6 +2,7 @@ import { history } from "../data/history";
 import { allTimeStandings } from "../data/allTimeStandings";
 import { headToHeadRecords } from "../data/headToHeadRecords";
 import { seasonStandings } from "../data/seasonStandings";
+import { historianQuestions } from "../data/historianQuestions";
 
 export type HistorianAnswer = {
   answer: string;
@@ -17,6 +18,35 @@ export function askCFFLHistorian(
   if (!query) {
     return {
       answer: "Ask me a question about CFFL history!",
+    };
+  }
+
+  // ----------------------------------
+  // CUSTOM CFFL QUESTIONS & ANSWERS
+  // ----------------------------------
+
+  const normalizeQuestion = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+const normalizedCustomQuery = normalizeQuestion(query);
+
+  const customMatch = historianQuestions.find((entry) =>
+    entry.questions.some(
+      (question) =>
+        normalizeQuestion(question) === normalizedCustomQuery
+    )
+  );
+
+  if (customMatch) {
+    return {
+      answer: customMatch.answer,
+      link: customMatch.link,
+      linkText: customMatch.linkText,
     };
   }
 
