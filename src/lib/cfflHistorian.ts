@@ -69,11 +69,99 @@ export function askCFFLHistorian(
     };
   }
 
-  // CHAMPIONS WHO WON AS A SPECIFIC SEED
+// ----------------------------------
+  // OWNER-SPECIFIC PLAYOFF SEED QUESTIONS
+  // ----------------------------------
 
   const seedMatch = query.match(
     /\b(?:number|no\.?|#)?\s*([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/
   );
+
+  const seedOwnerNames: Record<string, string> = {
+    tim: "Tim",
+    danny: "Danny",
+    brian: "Brian",
+    nick: "Nick",
+    chris: "Chris",
+    drewE: "Drew E",
+    drew: "Drew",
+    jason: "Jason",
+    jeff: "Jeff",
+    spencer: "Spencer",
+    tom: "Tom",
+    matt: "Matt",
+    getsy: "Getsy",
+    ryanEderle: "Ryan Ederle",
+    uncleLyle: "Uncle Lyle",
+    uncleJason: "Uncle Jason",
+    eMan: "E-Man",
+    michael: "Michael",
+  };
+
+  const normalizedSeedQuery = query
+    .replace(/\bdrew\s+e\b/g, "drewe")
+    .replace(/\bryan\s+ederle\b/g, "ryanederle")
+    .replace(/\buncle\s+lyle\b/g, "unclelyle")
+    .replace(/\buncle\s+jason\b/g, "unclejason")
+    .replace(/\be-man\b/g, "eman");
+
+  const mentionedSeedOwner = Object.entries(seedOwnerNames)
+    .find(([key, name]) => {
+      const normalizedName = name
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+      const pattern = new RegExp(
+        `\\b${normalizedName}\\b`
+      );
+
+      return pattern.test(normalizedSeedQuery);
+    });
+
+  if (
+    seedMatch &&
+    mentionedSeedOwner &&
+    (
+      query.includes("champion") ||
+      query.includes("won") ||
+      query.includes("title")
+    )
+  ) {
+    const requestedSeed = Number(seedMatch[1]);
+
+    const [ownerKey, ownerName] = mentionedSeedOwner;
+
+    const matchingChampionships = championshipSeasons.filter(
+      (season) =>
+        season.owner.toLowerCase() === ownerName.toLowerCase() &&
+        season.seed === requestedSeed
+    );
+
+    if (matchingChampionships.length > 0) {
+      const years = matchingChampionships
+        .map((season) => season.year)
+        .sort((a, b) => a - b);
+
+      return {
+        answer:
+          `Yes! ${ownerName} won the CFFL championship ` +
+          `as the No. ${requestedSeed} seed in ` +
+          `${years.join(", ")}.`,
+        link: `/season/${years[0]}`,
+        linkText: `View ${years[0]} Season Review`,
+      };
+    }
+
+    return {
+      answer:
+        `No. ${ownerName} has not won a recorded ` +
+        `CFFL championship as the No. ${requestedSeed} seed.`,
+    };
+  }
+
+  // ----------------------------------
+  // CHAMPIONS WHO WON AS A SPECIFIC SEED
+  // ----------------------------------
 
   if (
     seedMatch &&
