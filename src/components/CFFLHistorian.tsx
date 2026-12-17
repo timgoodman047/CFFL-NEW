@@ -27,6 +27,175 @@ async function handleAsk(value: string) {
 
     const result = askCFFLHistorian(value);
     const normalizedQuestion = value.toLowerCase();
+// ----------------------------------
+    // LIVE ALL-TIME LEADERBOARDS
+    // ----------------------------------
+
+    const isChampionshipLeaderboard =
+      normalizedQuestion.includes("most championships") ||
+      normalizedQuestion.includes("most titles") ||
+      normalizedQuestion.includes("most rings");
+
+    const isPlayoffLeaderboard =
+      normalizedQuestion.includes("most playoff appearances") ||
+      normalizedQuestion.includes("most playoff trips") ||
+      normalizedQuestion.includes("most postseason appearances");
+
+    const isSeasonsLeaderboard =
+      normalizedQuestion.includes("most seasons") ||
+      normalizedQuestion.includes("most years played") ||
+      normalizedQuestion.includes("longest career");
+
+    const isWinPctLeaderboard =
+      normalizedQuestion.includes("highest winning percentage") ||
+      normalizedQuestion.includes("best winning percentage") ||
+      normalizedQuestion.includes("highest win percentage") ||
+      normalizedQuestion.includes("best win percentage") ||
+      normalizedQuestion.includes("best career win percentage");
+
+    if (
+      isChampionshipLeaderboard ||
+      isPlayoffLeaderboard ||
+      isSeasonsLeaderboard ||
+      isWinPctLeaderboard
+    ) {
+      try {
+        const response = await fetch(
+          "/api/historian/stats",
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to retrieve live statistics");
+        }
+
+        const data = await response.json();
+
+        const stats = data.stats as Record<
+          string,
+          {
+            championships: number;
+            playoffTrips: number;
+            seasons: number;
+            winPct: number;
+          }
+        >;
+
+        const ownerNames: Record<string, string> = {
+          tim: "Tim",
+          danny: "Danny",
+          brian: "Brian",
+          nick: "Nick",
+          chris: "Chris",
+          drew: "Drew",
+          drewE: "Drew E",
+          jason: "Jason",
+          jeff: "Jeff",
+          spencer: "Spencer",
+          tom: "Tom",
+          matt: "Matt",
+          getsy: "Getsy",
+          ryanEderle: "Ryan Ederle",
+          uncleLyle: "Uncle Lyle",
+          uncleJason: "Uncle Jason",
+          eMan: "E-Man",
+          michael: "Michael",
+        };
+
+        const category:
+          | "championships"
+          | "playoffTrips"
+          | "seasons"
+          | "winPct" =
+          isChampionshipLeaderboard
+            ? "championships"
+            : isPlayoffLeaderboard
+              ? "playoffTrips"
+              : isSeasonsLeaderboard
+                ? "seasons"
+                : "winPct";
+
+        const minimumFiveSeasons =
+          isWinPctLeaderboard &&
+          (
+            normalizedQuestion.includes("minimum 5") ||
+            normalizedQuestion.includes("at least 5") ||
+            normalizedQuestion.includes("five seasons") ||
+            normalizedQuestion.includes("5 seasons")
+          );
+
+        const eligibleOwners = Object.entries(stats)
+          .filter(
+            ([, ownerStats]) =>
+              !minimumFiveSeasons ||
+              ownerStats.seasons >= 5
+          );
+
+        const maxValue = Math.max(
+          ...eligibleOwners.map(
+            ([, ownerStats]) => ownerStats[category]
+          )
+        );
+
+        const leaders = eligibleOwners
+          .filter(
+            ([, ownerStats]) =>
+              ownerStats[category] === maxValue
+          )
+          .map(
+            ([ownerKey]) =>
+              ownerNames[ownerKey] ?? ownerKey
+          );
+
+        const leaderText = leaders.join(" and ");
+
+        let answerText = "";
+
+        if (category === "championships") {
+          answerText =
+            `${leaderText} lead CFFL history with ` +
+            `${maxValue} championships.`;
+        }
+
+        if (category === "playoffTrips") {
+          answerText =
+            `${leaderText} lead CFFL history with ` +
+            `${maxValue} playoff appearances.`;
+        }
+
+        if (category === "seasons") {
+          answerText =
+            `${leaderText} have played the most CFFL seasons ` +
+            `with ${maxValue} each.`;
+        }
+
+        if (category === "winPct") {
+          answerText =
+            `${leaderText} lead CFFL history with a ` +
+            `${(maxValue * 100).toFixed(1)}% ` +
+            `career winning percentage` +
+            (
+              minimumFiveSeasons
+                ? " among owners with at least five seasons."
+                : "."
+            );
+        }
+
+        setAnswer({
+          answer: answerText,
+        });
+
+        return;
+      } catch (error) {
+        console.error(
+          "CFFL Historian leaderboard error:",
+          error
+        );
+
+        setAnswer(result);
+        return;
+      }
+    }
 
     // ----------------------------------
     // LIVE CAREER WINS & LOSSES LEADERBOARDS
