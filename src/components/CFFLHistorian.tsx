@@ -27,7 +27,78 @@ async function handleAsk(value: string) {
 
     const result = askCFFLHistorian(value);
     const normalizedQuestion = value.toLowerCase();
-// ----------------------------------
+
+    // ----------------------------------
+    // CUSTOM QUESTIONS ALWAYS TAKE PRIORITY
+    // ----------------------------------
+
+    const normalizeCustomQuestion = (text: string) =>
+      text
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const normalizedCustomQuery =
+      normalizeCustomQuestion(value);
+
+    // Check exact custom questions first.
+    const exactCustomMatch = historianQuestions.find(
+      (entry) =>
+        entry.questions.some(
+          (question) =>
+            normalizeCustomQuestion(question) ===
+            normalizedCustomQuery
+        )
+    );
+
+    if (exactCustomMatch) {
+      setAnswer({
+        answer: exactCustomMatch.answer,
+        link: exactCustomMatch.link,
+        linkText: exactCustomMatch.linkText,
+      });
+      return;
+    }
+
+    // Check custom keyword questions second.
+    const keywordCustomMatch = historianQuestions.find(
+      (entry) => {
+        if (
+          !entry.keywords ||
+          entry.keywords.length === 0
+        ) {
+          return false;
+        }
+
+        return entry.keywords.every((keyword) => {
+          const normalizedKeyword =
+            normalizeCustomQuestion(keyword);
+
+          if (!normalizedKeyword) {
+            return false;
+          }
+
+          return (
+            ` ${normalizedCustomQuery} `.includes(
+              ` ${normalizedKeyword} `
+            )
+          );
+        });
+      }
+    );
+
+    if (keywordCustomMatch) {
+      setAnswer({
+        answer: keywordCustomMatch.answer,
+        link: keywordCustomMatch.link,
+        linkText: keywordCustomMatch.linkText,
+      });
+      return;
+    }
+
+    // ----------------------------------
     // LIVE ALL-TIME LEADERBOARDS
     // ----------------------------------
 
