@@ -190,9 +190,6 @@ const normalizedCustomQuery = normalizeQuestion(query);
       `\\b${normalizedKey}\\b`
     );
 
-    return pattern.test(normalizedSeedQuery);
-  });
-
       return pattern.test(normalizedSeedQuery);
     });  
 
