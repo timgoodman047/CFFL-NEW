@@ -1,5 +1,6 @@
 export type HistorianQuestion = {
   questions: string[];
+  keywords?: string[];
   answer: string;
   link?: string;
   linkText?: string;
