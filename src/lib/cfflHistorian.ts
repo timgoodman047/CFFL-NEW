@@ -149,10 +149,13 @@ const normalizedCustomQuery = normalizeQuestion(query);
   // OWNER-SPECIFIC PLAYOFF SEED QUESTIONS
   // ----------------------------------
 
-  const seedMatch = query.match(
-  /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/ ||
-  /\b(?:first|second|third|fourth|fifth|sixth)\s+seed\b/
-);
+  const seedMatch =
+  query.match(
+    /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/
+  ) ||
+  query.match(
+    /\b(?:first|second|third|fourth|fifth|sixth)\s+seed\b/
+  );
 
 const seedWords: Record<string, number> = {
   first: 1,
