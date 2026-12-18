@@ -149,29 +149,38 @@ const normalizedCustomQuery = normalizeQuestion(query);
   // OWNER-SPECIFIC PLAYOFF SEED QUESTIONS
   // ----------------------------------
 
+  // ----------------------------------
+  // NATURAL LANGUAGE SEED RECOGNITION
+  // ----------------------------------
+
+  const seedWords: Record<string, number> = {
+    first: 1,
+    second: 2,
+    third: 3,
+    fourth: 4,
+    fifth: 5,
+    sixth: 6,
+  };
+
+  // Recognize numeric and written playoff seeds.
+  // Examples:
+  // 6 seed, 6-seed, 6th seed, sixth seed,
+  // number 6 seed, No. 6 seed, #6 seed,
+  // 6 spot, sixth spot, from the 6 spot.
+
   const seedMatch =
-  query.match(
-    /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*seed\b/
-  ) ||
-  query.match(
-    /\b(?:first|second|third|fourth|fifth|sixth)\s+seed\b/
-  );
+    query.match(
+      /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*(?:seed|spot)\b/
+    ) ||
+    query.match(
+      /\b(first|second|third|fourth|fifth|sixth)[\s-]+(?:seed|spot)\b/
+    );
 
-const seedWords: Record<string, number> = {
-  first: 1,
-  second: 2,
-  third: 3,
-  fourth: 4,
-  fifth: 5,
-  sixth: 6,
-};
-
-const requestedSeedNumber = seedMatch
-  ? seedMatch[1]
-    ? Number(seedMatch[1])
-    : seedWords[seedMatch[0].split(" ")[0]]
-  : null;
-
+  const requestedSeedNumber = seedMatch
+    ? /^[1-6]$/.test(seedMatch[1])
+      ? Number(seedMatch[1])
+      : seedWords[seedMatch[1]]
+    : null; 
   const seedOwnerNames: Record<string, string> = {
     tim: "Tim",
     danny: "Danny",
