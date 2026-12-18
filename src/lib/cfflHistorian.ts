@@ -881,20 +881,47 @@ if (
 
     // CHAMPIONSHIPS BY OWNER
 
-    if (
+    // CHAMPIONSHIPS BY OWNER
+
+    const isOwnerChampionshipQuestion =
       query.includes("championship") ||
-      query.includes("titles") ||
-      query.includes("rings")
-    ) {
+      query.includes("champion") ||
+      query.includes("title") ||
+      query.includes("ring") ||
+      query.includes("won it all") ||
+      query.includes("won the league") ||
+      query.includes("won the cffl") ||
+      query.includes("won the whole thing");
+
+    if (isOwnerChampionshipQuestion) {
+      const championshipCount = stats.championships;
+
+      const isYesNoQuestion =
+        query.startsWith("has ") ||
+        query.startsWith("did ") ||
+        query.startsWith("does ") ||
+        query.startsWith("is ");
+
+      if (isYesNoQuestion) {
+        return {
+          answer:
+            championshipCount > 0
+              ? `Yes! ${ownerName} has won ${championshipCount} ` +
+                `CFFL championship${championshipCount === 1 ? "" : "s"}.`
+              : `No. ${ownerName} has not won a CFFL championship.`,
+          link: ownerLink,
+          linkText: `View ${ownerName}'s Career`,
+        };
+      }
+
       return {
         answer:
-          `${ownerName} has won ${stats.championships} ` +
-          `CFFL championships.`,
+          `${ownerName} has won ${championshipCount} ` +
+          `CFFL championship${championshipCount === 1 ? "" : "s"}.`,
         link: ownerLink,
         linkText: `View ${ownerName}'s Career`,
       };
     }
-
     // PLAYOFF APPEARANCES BY OWNER
 
     if (
