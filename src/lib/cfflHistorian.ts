@@ -1026,17 +1026,96 @@ if (
       };
     }
 
-    // CAREER RECORD
+// ----------------------------------
+    // NATURAL LANGUAGE CAREER STATISTICS
+    // ----------------------------------
 
-    if (
+    const isCareerRecordQuestion =
       query.includes("record") ||
       query.includes("wins") ||
       query.includes("losses") ||
-      query.includes("win percentage")
-    ) {
+      query.includes("win percentage") ||
+      query.includes("winning percentage") ||
+      query.includes("win-loss") ||
+      query.includes("games won") ||
+      query.includes("games lost") ||
+      query.includes("games played") ||
+      query.includes("how many games") ||
+      query.includes("how many times");
+
+    if (isCareerRecordQuestion) {
+      const totalGames =
+        stats.wins + stats.losses + stats.ties;
+
       const record =
         `${stats.wins}-${stats.losses}` +
         (stats.ties > 0 ? `-${stats.ties}` : "");
+
+      // SPECIFIC WIN QUESTIONS
+
+      if (
+        query.includes("how many wins") ||
+        query.includes("games won") ||
+        query.includes("times has") && query.includes("won")
+      ) {
+        return {
+          answer:
+            `${ownerName} has won ${stats.wins} ` +
+            `recorded CFFL games through 2025.`,
+          link: ownerLink,
+          linkText: `View ${ownerName}'s Career`,
+        };
+      }
+
+      // SPECIFIC LOSS QUESTIONS
+
+      if (
+        query.includes("how many losses") ||
+        query.includes("games lost") ||
+        query.includes("times has") && query.includes("lost")
+      ) {
+        return {
+          answer:
+            `${ownerName} has lost ${stats.losses} ` +
+            `recorded CFFL games through 2025.`,
+          link: ownerLink,
+          linkText: `View ${ownerName}'s Career`,
+        };
+      }
+
+      // GAMES PLAYED
+
+      if (
+        query.includes("games played") ||
+        query.includes("how many games")
+      ) {
+        return {
+          answer:
+            `${ownerName} has played ${totalGames} ` +
+            `recorded CFFL games through 2025.`,
+          link: ownerLink,
+          linkText: `View ${ownerName}'s Career`,
+        };
+      }
+
+      // WINNING PERCENTAGE
+
+      if (
+        query.includes("winning percentage") ||
+        query.includes("win percentage") ||
+        query.includes("win pct")
+      ) {
+        return {
+          answer:
+            `${ownerName}'s historical CFFL winning ` +
+            `percentage through 2025 is ` +
+            `${(stats.winPct * 100).toFixed(1)}%.`,
+          link: ownerLink,
+          linkText: `View ${ownerName}'s Career`,
+        };
+      }
+
+      // FULL CAREER RECORD
 
       return {
         answer:
@@ -1047,7 +1126,7 @@ if (
         link: ownerLink,
         linkText: `View ${ownerName}'s Career`,
       };
-    }
+    }   
   }
 
   // ----------------------------------
