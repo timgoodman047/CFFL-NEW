@@ -784,6 +784,91 @@ if (
 
   const ownerEntries = Object.entries(allTimeStandings);
 
+ // ----------------------------------
+  // OWNER CHAMPIONSHIP COMPARISONS
+  // ----------------------------------
+
+  const comparisonQuery = query
+    .replace(/\bdrew\s+e\b/g, "drewe")
+    .replace(/\bryan?\s+ederle\b/g, "ryanederle")
+    .replace(/\buncle\s+lyle\b/g, "unclelyle")
+    .replace(/\buncle\s+jason\b/g, "unclejason")
+    .replace(/\be-man\b/g, "eman");
+
+  const comparisonOwners = Object.keys(ownerNames).filter(
+    (key) => {
+      const normalizedName = ownerNames[key]
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+      return new RegExp(
+        `\\b${normalizedName}\\b`
+      ).test(comparisonQuery);
+    }
+  );
+
+  const isChampionshipComparison =
+    query.includes("championship") ||
+    query.includes("title") ||
+    query.includes("ring");
+
+  const isComparisonQuestion =
+    query.includes("more") ||
+    query.includes("most") ||
+    query.includes("combined") ||
+    query.includes("between") ||
+    query.includes("compare");
+
+  if (
+    isChampionshipComparison &&
+    isComparisonQuestion &&
+    comparisonOwners.length === 2
+  ) {
+    const [ownerA, ownerB] = comparisonOwners;
+
+    const statsA =
+      allTimeStandings[
+        ownerA as keyof typeof allTimeStandings
+      ];
+
+    const statsB =
+      allTimeStandings[
+        ownerB as keyof typeof allTimeStandings
+      ];
+
+    const nameA = ownerNames[ownerA];
+    const nameB = ownerNames[ownerB];
+
+    const titlesA = statsA.championships;
+    const titlesB = statsB.championships;
+
+    if (query.includes("combined") || query.includes("together")) {
+      return {
+        answer:
+          `${nameA} and ${nameB} have won ` +
+          `${titlesA + titlesB} combined CFFL championships. ` +
+          `${nameA} has ${titlesA}, and ${nameB} has ${titlesB}.`,
+      };
+    }
+
+    if (titlesA === titlesB) {
+      return {
+        answer:
+          `${nameA} and ${nameB} are tied with ` +
+          `${titlesA} CFFL championships each.`,
+      };
+    }
+
+    const leader = titlesA > titlesB ? nameA : nameB;
+    const leaderTitles = Math.max(titlesA, titlesB);
+
+    return {
+      answer:
+        `${leader} leads with ${leaderTitles} CFFL championships. ` +
+        `${nameA} has ${titlesA}, while ${nameB} has ${titlesB}.`,
+    };
+  }
+  
   // ----------------------------------
   // ALL-TIME STATISTICAL LEADERS
   // ----------------------------------
