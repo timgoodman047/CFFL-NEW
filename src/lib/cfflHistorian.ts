@@ -393,17 +393,12 @@ if (
 
   // MOST SUCCESSFUL CHAMPIONSHIP SEED
 
- if (
+if (
+    /\b(which|what)\s+(playoff\s+)?seed\b/.test(query) &&
     (
-      query.includes("which seed") ||
-      query.includes("what seed") ||
-      query.includes("which playoff seed") ||
-      query.includes("what playoff seed")
-    ) &&
-    (
-      query.includes("most championships") ||
-      query.includes("most titles") ||
-      query.includes("most rings") ||
+      query.includes("most championship") ||
+      query.includes("most title") ||
+      query.includes("most ring") ||
       query.includes("won the most") ||
       query.includes("most often")
     )
