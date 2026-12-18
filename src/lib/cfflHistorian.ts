@@ -170,10 +170,10 @@ const normalizedCustomQuery = normalizeQuestion(query);
 
   const seedMatch =
     query.match(
-      /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*(?:seed|spot)\b/
+      /\b(?:number\s+|no\.?\s*|#\s*)?([1-6])(?:st|nd|rd|th)?[\s-]*(?:seeds?|spots?)\b/
     ) ||
     query.match(
-      /\b(first|second|third|fourth|fifth|sixth)[\s-]+(?:seed|spot)\b/
+      /\b(first|second|third|fourth|fifth|sixth)[\s-]+(?:seeds?|spots?)\b/
     );
 
   const requestedSeedNumber = seedMatch
@@ -393,16 +393,19 @@ if (
 
   // MOST SUCCESSFUL CHAMPIONSHIP SEED
 
-  if (
+ if (
     (
       query.includes("which seed") ||
-      query.includes("what seed")
+      query.includes("what seed") ||
+      query.includes("which playoff seed") ||
+      query.includes("what playoff seed")
     ) &&
     (
       query.includes("most championships") ||
       query.includes("most titles") ||
       query.includes("most rings") ||
-      query.includes("won the most")
+      query.includes("won the most") ||
+      query.includes("most often")
     )
   ) {
     if (championshipSeasons.length === 0) {
