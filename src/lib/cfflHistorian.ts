@@ -269,15 +269,19 @@ if (
   // CHAMPIONS WHO WON AS A SPECIFIC SEED
   // ----------------------------------
 
-  if (
+if (
     seedMatch &&
     (
       query.includes("champion") ||
       query.includes("won") ||
-      query.includes("titles")
+      query.includes("win") ||
+      query.includes("title") ||
+      query.includes("ring") ||
+      query.includes("won it all") ||
+      query.includes("ever won")
     ) &&
     !query.match(/\b20\d{2}\b/)
-  ) {
+  ) {  
     const seed = requestedSeedNumber!;
 
     const champions = championshipSeasons.filter(
