@@ -21,6 +21,65 @@ export function askCFFLHistorian(
     };
   }
 
+// ----------------------------------
+  // WINNINGEST CHAMPIONSHIP PLAYOFF SEED
+  // ----------------------------------
+
+  const isWinningestSeedQuestion =
+    /\b(which|what)\s+(playoff\s+)?seed\b/.test(query) &&
+    (
+      query.includes("most championship") ||
+      query.includes("most title") ||
+      query.includes("most ring") ||
+      query.includes("won the most") ||
+      query.includes("most often")
+    );
+
+  if (isWinningestSeedQuestion) {
+    const championsBySeed = Object.entries(seasonStandings)
+      .flatMap(([year, standings]) =>
+        standings
+          .filter(
+            (team) =>
+              team.rank === 1 &&
+              team.playoffSeed != null
+          )
+          .map((team) => ({
+            year: Number(year),
+            seed: team.playoffSeed as number,
+          }))
+      );
+
+    if (championsBySeed.length === 0) {
+      return {
+        answer:
+          "Championship seed statistics are not available yet.",
+      };
+    }
+
+    const seedCounts: Record<number, number> = {};
+
+    championsBySeed.forEach((champion) => {
+      seedCounts[champion.seed] =
+        (seedCounts[champion.seed] ?? 0) + 1;
+    });
+
+    const maxCount = Math.max(
+      ...Object.values(seedCounts)
+    );
+
+    const leadingSeeds = Object.entries(seedCounts)
+      .filter(([, count]) => count === maxCount)
+      .map(([seed]) => `No. ${seed}`);
+
+    return {
+      answer:
+        `${leadingSeeds.join(" and ")} seeds have won ` +
+        `the most recorded CFFL championships ` +
+        `with ${maxCount} titles.`,
+    };
+  }
+  
   // ----------------------------------
   // CUSTOM CFFL QUESTIONS & ANSWERS
   // ----------------------------------
