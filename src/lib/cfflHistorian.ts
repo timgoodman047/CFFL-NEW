@@ -587,9 +587,13 @@ if (
   // ----------------------------------
 
   if (
-    query.includes("most championships") ||
-    query.includes("most titles") ||
-    query.includes("most rings")
+    (
+      query.includes("most championships") ||
+      query.includes("most titles") ||
+      query.includes("most rings")
+    ) &&
+    !query.includes("between") &&
+    !query.includes("compare")
   ) {
     const counts: Record<string, number> = {};
 
