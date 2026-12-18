@@ -279,9 +279,16 @@ if (
       query.includes("ring") ||
       query.includes("won it all") ||
       query.includes("ever won")
-    ) &&
-    !query.match(/\b20\d{2}\b/)
-  ) {  
+ ) &&
+    !query.match(/\b20\d{2}\b/) &&
+    !query.includes("how many") &&
+    !query.includes("how often") &&
+    !query.includes("how frequently") &&
+    !query.includes("number of times") &&
+    !query.includes("percentage") &&
+    !query.includes("percent") &&
+    !query.includes("%")
+  ) {
     const seed = requestedSeedNumber!;
 
     const champions = championshipSeasons.filter(
@@ -310,6 +317,124 @@ if (
     };
   }
 
+ // ----------------------------------
+  // CHAMPIONSHIP SEED STATISTICS
+  // ----------------------------------
+
+  const isChampionshipSeedQuestion =
+    query.includes("champion") ||
+    query.includes("title") ||
+    query.includes("ring") ||
+    query.includes("won") ||
+    query.includes("win");
+
+  const isSeedCountQuestion =
+    query.includes("how many") ||
+    query.includes("how often") ||
+    query.includes("how frequently") ||
+    query.includes("number of times");
+
+  const isSeedPercentageQuestion =
+    query.includes("percentage") ||
+    query.includes("percent") ||
+    query.includes("%");
+
+  // CHAMPIONSHIP PERCENTAGE BY SEED
+
+  if (
+    seedMatch &&
+    isChampionshipSeedQuestion &&
+    isSeedPercentageQuestion
+  ) {
+    const seed = requestedSeedNumber!;
+
+    const total = championshipSeasons.length;
+
+    const count = championshipSeasons.filter(
+      (season) => season.seed === seed
+    ).length;
+
+    if (total === 0) {
+      return {
+        answer:
+          "Championship seed statistics are not available yet.",
+      };
+    }
+
+    const percentage = (count / total) * 100;
+
+    return {
+      answer:
+        `No. ${seed} seeds have won ${count} of ` +
+        `${total} recorded CFFL championships ` +
+        `(${percentage.toFixed(1)}%).`,
+    };
+  }
+
+  // NUMBER OF CHAMPIONSHIPS BY SEED
+
+  if (
+    seedMatch &&
+    isChampionshipSeedQuestion &&
+    isSeedCountQuestion
+  ) {
+    const seed = requestedSeedNumber!;
+
+    const count = championshipSeasons.filter(
+      (season) => season.seed === seed
+    ).length;
+
+    return {
+      answer:
+        `No. ${seed} seeds have won ${count} ` +
+        `recorded CFFL championships.`,
+    };
+  }
+
+  // MOST SUCCESSFUL CHAMPIONSHIP SEED
+
+  if (
+    (
+      query.includes("which seed") ||
+      query.includes("what seed")
+    ) &&
+    (
+      query.includes("most championships") ||
+      query.includes("most titles") ||
+      query.includes("most rings") ||
+      query.includes("won the most")
+    )
+  ) {
+    if (championshipSeasons.length === 0) {
+      return {
+        answer:
+          "Championship seed statistics are not available yet.",
+      };
+    }
+
+    const seedCounts: Record<number, number> = {};
+
+    championshipSeasons.forEach((season) => {
+      seedCounts[season.seed] =
+        (seedCounts[season.seed] ?? 0) + 1;
+    });
+
+    const maxCount = Math.max(
+      ...Object.values(seedCounts)
+    );
+
+    const leadingSeeds = Object.entries(seedCounts)
+      .filter(([, count]) => count === maxCount)
+      .map(([seed]) => `No. ${seed}`);
+
+    return {
+      answer:
+        `${leadingSeeds.join(" and ")} seeds have won ` +
+        `the most recorded CFFL championships ` +
+        `with ${maxCount} titles.`,
+    };
+  } 
+  
   // CHAMPIONSHIPS WON BY NO. 1 SEEDS
 
   if (
