@@ -471,9 +471,21 @@ return (
     TIM'S ALL-TIME ROSTER
 ---------------------------------- */}
 
-{careerKey === "tim" && (
-  <AllTimeRoster owner="Tim" />
-)}
+<AllTimeRoster
+  owner={
+    careerKey === "drewE"
+      ? "Drew E"
+      : careerKey === "uncleLyle"
+        ? "Uncle Lyle"
+        : careerKey === "ryanEderle"
+          ? "Ryan Ederle"
+          : careerKey === "uncleJason"
+            ? "Uncle Jason"
+            : careerKey === "eMan"
+              ? "E-Man"
+              : franchise.owner
+  }
+/>
 
 </main>
 );
