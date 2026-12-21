@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import rosterData from "../data/cffl_all_time_roster_summary.json";
 
 type RosterPlayer = {
@@ -20,6 +23,23 @@ export default function AllTimeRoster({
   owner,
 }: AllTimeRosterProps) {
   // ----------------------------------
+  // POSITION FILTER
+  // ----------------------------------
+
+  const [selectedPosition, setSelectedPosition] =
+    useState("ALL");
+
+  const positions = [
+    "ALL",
+    "QB",
+    "RB",
+    "WR",
+    "TE",
+    "K",
+    "DEF",
+  ];
+
+  // ----------------------------------
   // FIND PLAYERS FOR THIS OWNER
   // ----------------------------------
 
@@ -29,7 +49,11 @@ export default function AllTimeRoster({
     .filter(
       (player) =>
         player.owner.toLowerCase() ===
-        owner.toLowerCase()
+          owner.toLowerCase() &&
+        (
+          selectedPosition === "ALL" ||
+          player.position.split(",").includes(selectedPosition)
+        )
     )
     .sort(
       (a, b) =>
@@ -69,7 +93,43 @@ export default function AllTimeRoster({
         ranked by fantasy points scored as starters.
       </p>
 
-      {players.length === 0 ? (
+      {/* POSITION FILTER BUTTONS */}
+
+      <div
+        style={{
+ *        display: "flex",
+         *flexWrap: "wrap",
+          gap: "*px",
+          marginBottom: "20px*,
+        }}
+      >
+        {posi*ions.map((position) => (
+         *<button
+            key={position}*            type="button"
+        *   onClick={() => setSelectedPosit*on(position)}
+            aria-pre*sed={selectedPosition === position*
+            style={{
+            * background:
+                selec*edPosition === position
+          *       ? "#22c55e"
+               *  : "#1b2a40",
+              color*
+                selectedPosition *== position
+                  ? "#*11827"
+                  : "white"*
+              border: "none",
+   *          borderRadius: "8px",
+   *          padding: "10px 16px",
+  *           fontWeight: "bold",
+   *          cursor: "pointer",
+     *      }}
+          >
+            {*osition}
+          </button>
+     *  ))}
+      </div>
+
+      {players*length === 0 ? (
         <p style={{ color: "#94a3b8" }}>
           No historical roster data available.
         </p>
