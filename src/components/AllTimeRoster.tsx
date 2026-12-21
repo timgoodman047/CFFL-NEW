@@ -130,7 +130,7 @@ export default function AllTimeRoster({
         ))}
       </div>
 
-      {players*length === 0 ? (
+      {players.length === 0 ? (
         <p style={{ color: "#94a3b8" }}>
           No historical roster data available.
         </p>
