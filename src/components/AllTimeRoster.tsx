@@ -93,40 +93,41 @@ export default function AllTimeRoster({
         ranked by fantasy points scored as starters.
       </p>
 
-      {/* POSITION FILTER BUTTONS */}
+     {/* POSITION FILTER BUTTONS */}
 
       <div
         style={{
- *        display: "flex",
-         *flexWrap: "wrap",
-          gap: "*px",
-          marginBottom: "20px*,
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "8px",
+          marginBottom: "20px",
         }}
       >
-        {posi*ions.map((position) => (
-         *<button
-            key={position}*            type="button"
-        *   onClick={() => setSelectedPosit*on(position)}
-            aria-pre*sed={selectedPosition === position*
+        {positions.map((position) => (
+          <button
+            key={position}
+            type="button"
+            onClick={() => setSelectedPosition(position)}
+            aria-pressed={selectedPosition === position}
             style={{
-            * background:
-                selec*edPosition === position
-          *       ? "#22c55e"
-               *  : "#1b2a40",
-              color*
-                selectedPosition *== position
-                  ? "#*11827"
-                  : "white"*
+              background:
+                selectedPosition === position
+                  ? "#22c55e"
+                  : "#1b2a40",
+              color:
+                selectedPosition === position
+                  ? "#111827"
+                  : "white",
               border: "none",
-   *          borderRadius: "8px",
-   *          padding: "10px 16px",
-  *           fontWeight: "bold",
-   *          cursor: "pointer",
-     *      }}
+              borderRadius: "8px",
+              padding: "10px 16px",
+              fontWeight: "bold",
+              cursor: "pointer",
+            }}
           >
-            {*osition}
+            {position}
           </button>
-     *  ))}
+        ))}
       </div>
 
       {players*length === 0 ? (
