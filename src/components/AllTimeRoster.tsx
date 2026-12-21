@@ -38,8 +38,11 @@ export default function AllTimeRoster({
   const [selectedPosition, setSelectedPosition] =
     useState("ALL");
 
-  const [sortBy, setSortBy] =
+ const [sortBy, setSortBy] =
     useState("points");
+
+  const [searchTerm, setSearchTerm] =
+    useState("");
 
   const [expandedPlayer, setExpandedPlayer] =
     useState<string | null>(null);
@@ -65,6 +68,9 @@ export default function AllTimeRoster({
       (player) =>
         player.owner.toLowerCase() ===
           owner.toLowerCase() &&
+        player.player
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase().trim()) &&
         (
           selectedPosition === "ALL" ||
           player.position
@@ -121,6 +127,43 @@ export default function AllTimeRoster({
         Click a player to view season-by-season statistics.
       </p>
 
+{/* PLAYER SEARCH */}
+
+      <div style={{ marginBottom: "20px" }}>
+        <label
+          htmlFor={`roster-search-${owner.replace(/\s+/g, "-")}`}
+          style={{
+            display: "block",
+            color: "#94a3b8",
+            fontWeight: "bold",
+            marginBottom: "8px",
+          }}
+        >
+          Search Players
+        </label>
+
+        <input
+          id={`roster-search-${owner.replace(/\s+/g, "-")}`}
+          type="search"
+          value={searchTerm}
+          onChange={(e) => {
+            setSearchTerm(e.target.value);
+            setExpandedPlayer(null);
+          }}
+          placeholder="Search NFL players..."
+          style={{
+            width: "100%",
+            padding: "12px",
+            background: "#1b2a40",
+            color: "white",
+            border: "1px solid #334155",
+            borderRadius: "8px",
+            fontSize: "16px",
+            boxSizing: "border-box",
+          }}
+        />
+      </div>
+      
       {/* POSITION FILTERS */}
 
       <div
