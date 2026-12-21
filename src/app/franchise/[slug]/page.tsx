@@ -3,6 +3,7 @@ import { ownerCareerData } from "../../../data/ownerCareerData";
 import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { getCareerStats, getCareerKey } from "../../../lib/careerStats";
 import OwnerPlayoffHistory from "../../../components/OwnerPlayoffHistory";
+import AllTimeRoster from "../../../components/AllTimeRoster";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -460,12 +461,20 @@ return (
        <strong>Playoffs:</strong>{" "}
        {record.playoffWins}-{record.playoffLosses}
       </div>
-     </div>
+   </div>
     );
    })
  )}
 </div>
 
- </main>
+{/* ----------------------------------
+    TIM'S ALL-TIME ROSTER
+---------------------------------- */}
+
+{careerKey === "tim" && (
+  <AllTimeRoster owner="Tim" />
+)}
+
+</main>
 );
 }
