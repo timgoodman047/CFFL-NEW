@@ -26,8 +26,10 @@ export default function AllTimeRoster({
   // POSITION FILTER
   // ----------------------------------
 
-  const [selectedPosition, setSelectedPosition] =
+const [selectedPosition, setSelectedPosition] =
     useState("ALL");
+
+  const [sortBy, setSortBy] = useState("points");
 
   const positions = [
     "ALL",
@@ -55,10 +57,21 @@ export default function AllTimeRoster({
           player.position.split(",").includes(selectedPosition)
         )
     )
-    .sort(
-      (a, b) =>
-        b.starterPoints - a.starterPoints
-    );
+    .sort((a, b) => {
+      if (sortBy === "starts") {
+        return b.startedWeeks - a.startedWeeks;
+      }
+
+      if (sortBy === "seasons") {
+        return b.seasons.length - a.seasons.length;
+      }
+
+      if (sortBy === "name") {
+        return a.player.localeCompare(b.player);
+      }
+
+      return b.starterPoints - a.starterPoints;
+    });
 
   // ----------------------------------
   // DISPLAY ROSTER
@@ -126,8 +139,49 @@ export default function AllTimeRoster({
             }}
           >
             {position}
-          </button>
+                </button>
         ))}
+      </div>
+
+      {/* ROSTER SORTING */}
+
+      <div
+        style={{
+          marginBottom: "20px",
+          display: "flex",
+          alignItems: "center",
+          gap: "12px",
+          flexWrap: "wrap",
+        }}
+      >
+        <label
+          htmlFor="roster-sort"
+          style={{
+            color: "#94a3b8",
+            fontWeight: "bold",
+          }}
+        >
+          Sort Players:
+        </label>
+
+        <select
+          id="roster-sort"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          style={{
+            background: "#1b2a40",
+            color: "white",
+            border: "1px solid #334155",
+            borderRadius: "8px",
+            padding: "10px 14px",
+            cursor: "pointer",
+          }}
+        >
+          <option value="points">Most Starter Points</option>
+          <option value="starts">Most Games Started</option>
+          <option value="seasons">Most Seasons Rostered</option>
+          <option value="name">Player Name (A–Z)</option>
+        </select>
       </div>
 
       {players.length === 0 ? (
