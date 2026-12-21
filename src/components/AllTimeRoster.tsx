@@ -1,18 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import rosterData from "../data/cffl_all_time_roster_summary.json";
+import rosterData from "../data/cffl_all_time_roster_summary_v2.json";
+
+type SeasonDetail = {
+  season: number;
+  rosteredWeeks: number;
+  startedWeeks: number;
+  rosterPoints: number;
+  starterPoints: number;
+};
 
 type RosterPlayer = {
   owner: string;
-  playerKey: string;
   player: string;
   position: string;
+  playerKeys: string[];
   seasons: number[];
   rosteredWeeks: number;
   startedWeeks: number;
   rosterPoints: number;
   starterPoints: number;
+  seasonDetails: SeasonDetail[];
 };
 
 type AllTimeRosterProps = {
@@ -23,13 +32,17 @@ export default function AllTimeRoster({
   owner,
 }: AllTimeRosterProps) {
   // ----------------------------------
-  // POSITION FILTER
+  // FILTER AND SORT STATE
   // ----------------------------------
 
-const [selectedPosition, setSelectedPosition] =
+  const [selectedPosition, setSelectedPosition] =
     useState("ALL");
 
-  const [sortBy, setSortBy] = useState("points");
+  const [sortBy, setSortBy] =
+    useState("points");
+
+  const [expandedPlayer, setExpandedPlayer] =
+    useState<string | null>(null);
 
   const positions = [
     "ALL",
@@ -42,7 +55,7 @@ const [selectedPosition, setSelectedPosition] =
   ];
 
   // ----------------------------------
-  // FIND PLAYERS FOR THIS OWNER
+  // FIND AND SORT PLAYERS
   // ----------------------------------
 
   const players = (
@@ -54,7 +67,9 @@ const [selectedPosition, setSelectedPosition] =
           owner.toLowerCase() &&
         (
           selectedPosition === "ALL" ||
-          player.position.split(",").includes(selectedPosition)
+          player.position
+            .split(",")
+            .includes(selectedPosition)
         )
     )
     .sort((a, b) => {
@@ -102,11 +117,11 @@ const [selectedPosition, setSelectedPosition] =
           marginBottom: "20px",
         }}
       >
-        Historical NFL players rostered by {owner},
-        ranked by fantasy points scored as starters.
+        Historical NFL players rostered by {owner}.
+        Click a player to view season-by-season statistics.
       </p>
 
-     {/* POSITION FILTER BUTTONS */}
+      {/* POSITION FILTERS */}
 
       <div
         style={{
@@ -120,7 +135,10 @@ const [selectedPosition, setSelectedPosition] =
           <button
             key={position}
             type="button"
-            onClick={() => setSelectedPosition(position)}
+            onClick={() => {
+              setSelectedPosition(position);
+              setExpandedPlayer(null);
+            }}
             aria-pressed={selectedPosition === position}
             style={{
               background:
@@ -139,11 +157,11 @@ const [selectedPosition, setSelectedPosition] =
             }}
           >
             {position}
-                </button>
+          </button>
         ))}
       </div>
 
-      {/* ROSTER SORTING */}
+      {/* SORTING */}
 
       <div
         style={{
@@ -155,7 +173,7 @@ const [selectedPosition, setSelectedPosition] =
         }}
       >
         <label
-          htmlFor="roster-sort"
+          htmlFor={`roster-sort-${owner.replace(/\s+/g, "-")}`}
           style={{
             color: "#94a3b8",
             fontWeight: "bold",
@@ -165,7 +183,7 @@ const [selectedPosition, setSelectedPosition] =
         </label>
 
         <select
-          id="roster-sort"
+          id={`roster-sort-${owner.replace(/\s+/g, "-")}`}
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           style={{
@@ -177,12 +195,25 @@ const [selectedPosition, setSelectedPosition] =
             cursor: "pointer",
           }}
         >
-          <option value="points">Most Starter Points</option>
-          <option value="starts">Most Games Started</option>
-          <option value="seasons">Most Seasons Rostered</option>
-          <option value="name">Player Name (A–Z)</option>
+          <option value="points">
+            Most Starter Points
+          </option>
+
+          <option value="starts">
+            Most Games Started
+          </option>
+
+          <option value="seasons">
+            Most Seasons Rostered
+          </option>
+
+          <option value="name">
+            Player Name (A-Z)
+          </option>
         </select>
       </div>
+
+      {/* PLAYER TABLE */}
 
       {players.length === 0 ? (
         <p style={{ color: "#94a3b8" }}>
@@ -229,40 +260,156 @@ const [selectedPosition, setSelectedPosition] =
             </thead>
 
             <tbody>
-              {players.map((player) => (
-                <tr
-                  key={`${player.owner}-${player.playerKey}`}
-                  style={{
-                    borderBottom: "1px solid #334155",
-                  }}
-                >
-                  <td style={{ padding: "12px" }}>
-                    {player.player}
-                  </td>
+              {players.map((player) => {
+                const playerId =
+                  `${player.owner}-${player.player}-${player.position}`;
 
-                  <td style={{ padding: "12px" }}>
-                    {player.position}
-                  </td>
+                const isExpanded =
+                  expandedPlayer === playerId;
 
-                  <td style={{ padding: "12px" }}>
-                    {player.seasons.join(", ")}
-                  </td>
+                return (
+                  <tr key={playerId}>
+                    <td
+                      colSpan={5}
+                      style={{
+                        padding: 0,
+                        borderBottom:
+                          "1px solid #334155",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns:
+                            "2fr 0.7fr 1fr 0.7fr 1.2fr",
+                          alignItems: "center",
+                          minWidth: "650px",
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedPlayer(
+                              isExpanded
+                                ? null
+                                : playerId
+                            )
+                          }
+                          aria-expanded={isExpanded}
+                          style={{
+                            background: "transparent",
+                            border: "none",
+                            color: "#22c55e",
+                            cursor: "pointer",
+                            textAlign: "left",
+                            padding: "12px",
+                            fontWeight: "bold",
+                          }}
+                        >
+                          {isExpanded ? "▼" : "▶"}{" "}
+                          {player.player}
+                        </button>
 
-                  <td style={{ padding: "12px" }}>
-                    {player.startedWeeks}
-                  </td>
+                        <div style={{ padding: "12px" }}>
+                          {player.position}
+                        </div>
 
-                  <td
-                    style={{
-                      padding: "12px",
-                      color: "#22c55e",
-                      fontWeight: "bold",
-                    }}
-                  >
-                    {player.starterPoints.toFixed(2)}
-                  </td>
-                </tr>
-              ))}
+                        <div style={{ padding: "12px" }}>
+                          {player.seasons.length}
+                        </div>
+
+                        <div style={{ padding: "12px" }}>
+                          {player.startedWeeks}
+                        </div>
+
+                        <div
+                          style={{
+                            padding: "12px",
+                            color: "#22c55e",
+                            fontWeight: "bold",
+                          }}
+                        >
+                          {player.starterPoints.toFixed(2)}
+                        </div>
+                      </div>
+
+                      {/* EXPANDED SEASON DETAILS */}
+
+                      {isExpanded && (
+                        <div
+                          style={{
+                            background: "#1b2a40",
+                            padding: "16px",
+                            borderRadius: "8px",
+                            margin: "8px 12px 16px",
+                          }}
+                        >
+                          <h3
+                            style={{
+                              color: "#22c55e",
+                              marginTop: 0,
+                            }}
+                          >
+                            {player.player} - Season History
+                          </h3>
+
+                          <table
+                            style={{
+                              width: "100%",
+                              borderCollapse: "collapse",
+                              fontSize: "14px",
+                            }}
+                          >
+                            <thead>
+                              <tr>
+                                <th style={{ padding: "8px" }}>
+                                  Season
+                                </th>
+
+                                <th style={{ padding: "8px" }}>
+                                  Rostered Weeks
+                                </th>
+
+                                <th style={{ padding: "8px" }}>
+                                  Starts
+                                </th>
+
+                                <th style={{ padding: "8px" }}>
+                                  Starter Points
+                                </th>
+                              </tr>
+                            </thead>
+
+                            <tbody>
+                              {player.seasonDetails.map(
+                                (season) => (
+                                  <tr key={season.season}>
+                                    <td style={{ padding: "8px" }}>
+                                      {season.season}
+                                    </td>
+
+                                    <td style={{ padding: "8px" }}>
+                                      {season.rosteredWeeks}
+                                    </td>
+
+                                    <td style={{ padding: "8px" }}>
+                                      {season.startedWeeks}
+                                    </td>
+
+                                    <td style={{ padding: "8px" }}>
+                                      {season.starterPoints.toFixed(2)}
+                                    </td>
+                                  </tr>
+                                )
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
