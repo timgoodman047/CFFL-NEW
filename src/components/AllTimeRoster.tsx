@@ -9,6 +9,9 @@ type SeasonDetail = {
   startedWeeks: number;
   rosterPoints: number;
   starterPoints: number;
+  originalStarterPoints: number;
+  adjustedStarterPoints: number;
+  adjustmentStatus: string;
 };
 
 type RosterPlayer = {
@@ -21,8 +24,13 @@ type RosterPlayer = {
   startedWeeks: number;
   rosterPoints: number;
   starterPoints: number;
+  originalStarterPoints: number;
+  adjustedStarterPoints: number;
+  adjustmentDifference: number;
+  adjustmentStatus: string;
   seasonDetails: SeasonDetail[];
 };
+
 
 type AllTimeRosterProps = {
   owner: string;
@@ -126,6 +134,20 @@ export default function AllTimeRoster({
         Historical NFL players rostered by {owner}.
         Click a player to view season-by-season statistics.
       </p>
+
+<p
+  style={{
+    color: "#facc15",
+    fontSize: "13px",
+    marginBottom: "20px",
+  }}
+>
+  🏆 2006 fantasy points have been recalculated
+  using modern CFFL scoring rules for historical
+  comparisons. Original scores are preserved.
+  Adjusted offensive scores remain provisional,
+  and 2006 kicker/defense scores are not yet recalculated.
+</p>      
 
 {/* PLAYER SEARCH */}
 
@@ -418,8 +440,12 @@ export default function AllTimeRoster({
                                 </th>
 
                                 <th style={{ padding: "8px" }}>
-                                  Starter Points
-                                </th>
+  Original Points
+</th>
+
+<th style={{ padding: "8px" }}>
+  Adjusted Points
+</th>
                               </tr>
                             </thead>
 
@@ -440,8 +466,24 @@ export default function AllTimeRoster({
                                     </td>
 
                                     <td style={{ padding: "8px" }}>
-                                      {season.starterPoints.toFixed(2)}
-                                    </td>
+  {season.originalStarterPoints.toFixed(2)}
+</td>
+
+<td
+  style={{
+    padding: "8px",
+    color:
+      season.season === 2006
+        ? "#22c55e"
+        : "white",
+    fontWeight:
+      season.season === 2006
+        ? "bold"
+        : "normal",
+  }}
+>
+  {season.adjustedStarterPoints.toFixed(2)}
+</td>
                                   </tr>
                                 )
                               )}
