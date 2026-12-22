@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import rosterData from "../data/cffl_all_time_roster_summary_v3.json";
 
 type SeasonDetail = {
@@ -302,6 +302,52 @@ export default function AllTimeRoster({
                   color: "#22c55e",
                 }}
               >
+                <th
+                  style={{
+                    padding: "12px",
+                    textAlign: "left",
+                  }}
+                >
+                  Player
+                </th>
+
+                <th
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                  }}
+                >
+                  POS
+                </th>
+
+                <th
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                  }}
+                >
+                  Seasons
+                </th>
+
+                <th
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                  }}
+                >
+                  Starts
+                </th>
+
+                <th
+                  style={{
+                    padding: "12px",
+                    textAlign: "right",
+                  }}
+                >
+                  Adjusted Points
+                </th>
+              </tr>
+            </thead>
                 <th style={{ padding: "12px" }}>
                   Player
                 </th>
@@ -324,7 +370,7 @@ export default function AllTimeRoster({
               </tr>
             </thead>
 
-            <tbody>
+<tbody>
               {players.map((player) => {
                 const playerId =
                   `${player.owner}-${player.player}-${player.position}`;
@@ -333,31 +379,21 @@ export default function AllTimeRoster({
                   expandedPlayer === playerId;
 
                 return (
-                  <tr key={playerId}>
-                    <td
-                      colSpan={5}
+                  <Fragment key={playerId}>
+
+                    {/* MAIN PLAYER ROW */}
+
+                    <tr
                       style={{
-                        padding: 0,
-                        borderBottom:
-                          "1px solid #334155",
+                        borderBottom: "1px solid #334155",
                       }}
                     >
-                      <div
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns:
-                            "2fr 0.7fr 1fr 0.7fr 1.2fr",
-                          alignItems: "center",
-                          minWidth: "650px",
-                        }}
-                      >
+                      <td style={{ padding: "12px" }}>
                         <button
                           type="button"
                           onClick={() =>
                             setExpandedPlayer(
-                              isExpanded
-                                ? null
-                                : playerId
+                              isExpanded ? null : playerId
                             )
                           }
                           aria-expanded={isExpanded}
@@ -367,132 +403,182 @@ export default function AllTimeRoster({
                             color: "#22c55e",
                             cursor: "pointer",
                             textAlign: "left",
-                            padding: "12px",
+                            padding: 0,
                             fontWeight: "bold",
                           }}
                         >
                           {isExpanded ? "▼" : "▶"}{" "}
                           {player.player}
                         </button>
+                      </td>
 
-                        <div style={{ padding: "12px" }}>
-                          {player.position}
-                        </div>
+                      <td
+                        style={{
+                          padding: "12px",
+                          textAlign: "center",
+                        }}
+                      >
+                        {player.position}
+                      </td>
 
-                        <div style={{ padding: "12px" }}>
-                          {player.seasons.length}
-                        </div>
+                      <td
+                        style={{
+                          padding: "12px",
+                          textAlign: "center",
+                        }}
+                      >
+                        {player.seasons.length}
+                      </td>
 
-                        <div style={{ padding: "12px" }}>
-                          {player.startedWeeks}
-                        </div>
+                      <td
+                        style={{
+                          padding: "12px",
+                          textAlign: "center",
+                        }}
+                      >
+                        {player.startedWeeks}
+                      </td>
 
-                        <div
+                      <td
+                        style={{
+                          padding: "12px",
+                          textAlign: "right",
+                          color: "#22c55e",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {player.adjustedStarterPoints.toFixed(2)}
+                      </td>
+                    </tr>
+
+                    {/* EXPANDED SEASON DETAILS */}
+
+                    {isExpanded && (
+                      <tr>
+                        <td
+                          colSpan={5}
                           style={{
                             padding: "12px",
-                            color: "#22c55e",
-                            fontWeight: "bold",
+                            borderBottom: "1px solid #334155",
                           }}
                         >
-                          {player.adjustedStarterPoints.toFixed(2)}
-                        </div>
-                      </div>
-
-                      {/* EXPANDED SEASON DETAILS */}
-
-                      {isExpanded && (
-                        <div
-                          style={{
-                            background: "#1b2a40",
-                            padding: "16px",
-                            borderRadius: "8px",
-                            margin: "8px 12px 16px",
-                          }}
-                        >
-                          <h3
+                          <div
                             style={{
-                              color: "#22c55e",
-                              marginTop: 0,
+                              background: "#1b2a40",
+                              padding: "16px",
+                              borderRadius: "8px",
                             }}
                           >
-                            {player.player} - Season History
-                          </h3>
+                            <h3
+                              style={{
+                                color: "#22c55e",
+                                marginTop: 0,
+                              }}
+                            >
+                              {player.player} - Season History
+                            </h3>
 
-                          <table
-                            style={{
-                              width: "100%",
-                              borderCollapse: "collapse",
-                              fontSize: "14px",
-                            }}
-                          >
-                            <thead>
-                              <tr>
-                                <th style={{ padding: "8px" }}>
-                                  Season
-                                </th>
+                            <div style={{ overflowX: "auto" }}>
+                              <table
+                                style={{
+                                  width: "100%",
+                                  borderCollapse: "collapse",
+                                  fontSize: "14px",
+                                  color: "white",
+                                }}
+                              >
+                                <thead>
+                                  <tr>
+                                    <th style={{ padding: "8px" }}>
+                                      Season
+                                    </th>
 
-                                <th style={{ padding: "8px" }}>
-                                  Rostered Weeks
-                                </th>
+                                    <th style={{ padding: "8px" }}>
+                                      Rostered Weeks
+                                    </th>
 
-                                <th style={{ padding: "8px" }}>
-                                  Starts
-                                </th>
+                                    <th style={{ padding: "8px" }}>
+                                      Starts
+                                    </th>
 
-                                <th style={{ padding: "8px" }}>
-  Original Points
-</th>
+                                    <th style={{ padding: "8px" }}>
+                                      Original Points
+                                    </th>
 
-<th style={{ padding: "8px" }}>
-  Adjusted Points
-</th>
-                              </tr>
-                            </thead>
-
-                            <tbody>
-                              {player.seasonDetails.map(
-                                (season) => (
-                                  <tr key={season.season}>
-                                    <td style={{ padding: "8px" }}>
-                                      {season.season}
-                                    </td>
-
-                                    <td style={{ padding: "8px" }}>
-                                      {season.rosteredWeeks}
-                                    </td>
-
-                                    <td style={{ padding: "8px" }}>
-                                      {season.startedWeeks}
-                                    </td>
-
-                                    <td style={{ padding: "8px" }}>
-  {season.originalStarterPoints.toFixed(2)}
-</td>
-
-<td
-  style={{
-    padding: "8px",
-    color:
-      season.season === 2006
-        ? "#22c55e"
-        : "white",
-    fontWeight:
-      season.season === 2006
-        ? "bold"
-        : "normal",
-  }}
->
-  {season.adjustedStarterPoints.toFixed(2)}
-</td>
+                                    <th style={{ padding: "8px" }}>
+                                      Adjusted Points
+                                    </th>
                                   </tr>
-                                )
-                              )}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
+                                </thead>
+
+                                <tbody>
+                                  {player.seasonDetails.map(
+                                    (season) => (
+                                      <tr key={season.season}>
+                                        <td
+                                          style={{
+                                            padding: "8px",
+                                            textAlign: "center",
+                                          }}
+                                        >
+                                          {season.season}
+                                        </td>
+
+                                        <td
+                                          style={{
+                                            padding: "8px",
+                                            textAlign: "center",
+                                          }}
+                                        >
+                                          {season.rosteredWeeks}
+                                        </td>
+
+                                        <td
+                                          style={{
+                                            padding: "8px",
+                                            textAlign: "center",
+                                          }}
+                                        >
+                                          {season.startedWeeks}
+                                        </td>
+
+                                        <td
+                                          style={{
+                                            padding: "8px",
+                                            textAlign: "center",
+                                          }}
+                                        >
+                                          {season.originalStarterPoints.toFixed(2)}
+                                        </td>
+
+                                        <td
+                                          style={{
+                                            padding: "8px",
+                                            textAlign: "center",
+                                            color:
+                                              season.season === 2006
+                                                ? "#22c55e"
+                                                : "white",
+                                            fontWeight:
+                                              season.season === 2006
+                                                ? "bold"
+                                                : "normal",
+                                          }}
+                                        >
+                                          {season.adjustedStarterPoints.toFixed(2)}
+                                        </td>
+                                      </tr>
+                                    )
+                                  )}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+
+                  </Fragment>
                 );
               })}
             </tbody>
