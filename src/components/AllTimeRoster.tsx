@@ -99,7 +99,7 @@ export default function AllTimeRoster({
         return a.player.localeCompare(b.player);
       }
 
-      return b.starterPoints - a.starterPoints;
+      return b.adjustedStarterPoints - a.adjustedStarterPoints;
     });
 
   // ----------------------------------
@@ -319,8 +319,8 @@ export default function AllTimeRoster({
                 </th>
 
                 <th style={{ padding: "12px" }}>
-                  Starter Points
-                </th>
+  Adjusted Points
+</th>
               </tr>
             </thead>
 
@@ -394,7 +394,7 @@ export default function AllTimeRoster({
                             fontWeight: "bold",
                           }}
                         >
-                          {player.starterPoints.toFixed(2)}
+                          {player.adjustedStarterPoints.toFixed(2)}
                         </div>
                       </div>
 
