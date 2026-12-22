@@ -348,29 +348,8 @@ export default function AllTimeRoster({
                 </th>
               </tr>
             </thead>
-                <th style={{ padding: "12px" }}>
-                  Player
-                </th>
 
-                <th style={{ padding: "12px" }}>
-                  POS
-                </th>
-
-                <th style={{ padding: "12px" }}>
-                  Seasons
-                </th>
-
-                <th style={{ padding: "12px" }}>
-                  Starts
-                </th>
-
-                <th style={{ padding: "12px" }}>
-  Adjusted Points
-</th>
-              </tr>
-            </thead>
-
-<tbody>
+            <tbody>
               {players.map((player) => {
                 const playerId =
                   `${player.owner}-${player.player}-${player.position}`;
