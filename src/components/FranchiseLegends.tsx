@@ -47,16 +47,6 @@ export default function FranchiseLegends({
         marginBottom: "20px",
       }}
     >
-      <h2
-        style={{
-          color: "#facc15",
-          marginTop: 0,
-          marginBottom: "8px",
-        }}
-      >
-        🏆 Top 10 Franchise Legends
-      </h2>
-
       <p
         style={{
           color: "#94a3b8",
