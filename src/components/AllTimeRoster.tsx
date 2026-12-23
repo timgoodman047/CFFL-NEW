@@ -115,16 +115,6 @@ export default function AllTimeRoster({
         marginBottom: "20px",
       }}
     >
-      <h2
-        style={{
-          color: "#22c55e",
-          marginTop: 0,
-          marginBottom: "8px",
-        }}
-      >
-        🏈 All-Time Roster
-      </h2>
-
       <p
         style={{
           color: "#94a3b8",
