@@ -281,24 +281,55 @@ return (
         </div>
       </details>
 
-<OwnerPlayoffHistory owner={franchise.owner} />
+<details
+  style={{
+    background: "#111c2d",
+    borderRadius: "12px",
+    marginBottom: "12px",
+    border: "1px solid #334155",
+    overflow: "hidden",
+  }}
+>
+  <summary
+    style={{
+      padding: "20px",
+      color: "#22c55e",
+      fontSize: "22px",
+      fontWeight: "bold",
+      cursor: "pointer",
+    }}
+  >
+    🏈 Playoff History
+  </summary>
+
+  <div style={{ padding: "0 20px 20px" }}>
+    <OwnerPlayoffHistory owner={franchise.owner} />
+  </div>
+</details>
 
 {careerData && (
-<div
- style={{
- background: "#111c2d",
- padding: "20px",
- borderRadius: "12px",
- marginTop: "20px",
- }}
->
- <h2
-  style={{
-   color: "#22c55e",
-  }}
- >
-  📜 Team History
- </h2>
+  <details
+    style={{
+      background: "#111c2d",
+      borderRadius: "12px",
+      marginBottom: "12px",
+      border: "1px solid #334155",
+      overflow: "hidden",
+    }}
+  >
+    <summary
+      style={{
+        padding: "20px",
+        color: "#22c55e",
+        fontSize: "22px",
+        fontWeight: "bold",
+        cursor: "pointer",
+      }}
+    >
+      📜 Team History
+    </summary>
+
+    <div style={{ padding: "0 20px 20px" }}>
 
  <div
   style={{
@@ -349,23 +380,31 @@ return (
   </>
  )}
 </div>
+  </details>
 )}
 
-<div
- style={{
-  background: "#111c2d",
-  padding: "20px",
-  borderRadius: "12px",
-  marginTop: "20px",
- }}
->
- <h2
+<details
   style={{
-   color: "#22c55e",
+    background: "#111c2d",
+    borderRadius: "12px",
+    marginBottom: "12px",
+    border: "1px solid #334155",
+    overflow: "hidden",
   }}
- >
-  ⚔️ Career Head-to-Head
- </h2>
+>
+  <summary
+    style={{
+      padding: "20px",
+      color: "#22c55e",
+      fontSize: "22px",
+      fontWeight: "bold",
+      cursor: "pointer",
+    }}
+  >
+    ⚔️ Career Head-to-Head
+  </summary>
+
+  <div style={{ padding: "0 20px 20px" }}>
 
  {Object.keys(headToHead || {}).length === 0 ? (
   <div
@@ -480,42 +519,91 @@ return (
     );
    })
  )}
-</div>
+  </div>
+</details>
 
 {/* ----------------------------------
     TIM'S ALL-TIME ROSTER
 ---------------------------------- */}
-<FranchiseLegends
-  owner={
-    careerKey === "drewE"
-      ? "Drew E"
-      : careerKey === "uncleLyle"
-        ? "Uncle Lyle"
-        : careerKey === "ryanEderle"
-          ? "Ryan Ederle"
-          : careerKey === "uncleJason"
-            ? "Uncle Jason"
-            : careerKey === "eMan"
-              ? "E-Man"
-              : franchise.owner
-  }
-/>
+<details
+  style={{
+    background: "#111c2d",
+    borderRadius: "12px",
+    marginBottom: "12px",
+    border: "1px solid #334155",
+    overflow: "hidden",
+  }}
+>
+  <summary
+    style={{
+      padding: "20px",
+      color: "#facc15",
+      fontSize: "22px",
+      fontWeight: "bold",
+      cursor: "pointer",
+    }}
+  >
+    ⭐ Top 10 Franchise Legends
+  </summary>
+
+  <div style={{ padding: "0 20px 20px" }}>
+    <FranchiseLegends
+      owner={
+        careerKey === "drewE"
+          ? "Drew E"
+          : careerKey === "uncleLyle"
+            ? "Uncle Lyle"
+            : careerKey === "ryanEderle"
+              ? "Ryan Ederle"
+              : careerKey === "uncleJason"
+                ? "Uncle Jason"
+                : careerKey === "eMan"
+                  ? "E-Man"
+                  : franchise.owner
+      }
+    />
+  </div>
+</details>
       
-<AllTimeRoster
-  owner={
-    careerKey === "drewE"
-      ? "Drew E"
-      : careerKey === "uncleLyle"
-        ? "Uncle Lyle"
-        : careerKey === "ryanEderle"
-          ? "Ryan Ederle"
-          : careerKey === "uncleJason"
-            ? "Uncle Jason"
-            : careerKey === "eMan"
-              ? "E-Man"
-              : franchise.owner
-  }
-/>
+<details
+  style={{
+    background: "#111c2d",
+    borderRadius: "12px",
+    marginBottom: "12px",
+    border: "1px solid #334155",
+    overflow: "hidden",
+  }}
+>
+  <summary
+    style={{
+      padding: "20px",
+      color: "#22c55e",
+      fontSize: "22px",
+      fontWeight: "bold",
+      cursor: "pointer",
+    }}
+  >
+    📊 All-Time Rosters
+  </summary>
+
+  <div style={{ padding: "0 20px 20px" }}>
+    <AllTimeRoster
+      owner={
+        careerKey === "drewE"
+          ? "Drew E"
+          : careerKey === "uncleLyle"
+            ? "Uncle Lyle"
+            : careerKey === "ryanEderle"
+              ? "Ryan Ederle"
+              : careerKey === "uncleJason"
+                ? "Uncle Jason"
+                : careerKey === "eMan"
+                  ? "E-Man"
+                  : franchise.owner
+      }
+    />
+  </div>
+</details>
 
 </main>
 );
