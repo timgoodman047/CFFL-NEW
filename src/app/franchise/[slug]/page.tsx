@@ -4,6 +4,7 @@ import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { getCareerStats, getCareerKey } from "../../../lib/careerStats";
 import OwnerPlayoffHistory from "../../../components/OwnerPlayoffHistory";
 import AllTimeRoster from "../../../components/AllTimeRoster";
+import FranchiseLegends from "@/components/FranchiseLegends";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -470,7 +471,22 @@ return (
 {/* ----------------------------------
     TIM'S ALL-TIME ROSTER
 ---------------------------------- */}
-
+<FranchiseLegends
+  owner={
+    careerKey === "drewE"
+      ? "Drew E"
+      : careerKey === "uncleLyle"
+        ? "Uncle Lyle"
+        : careerKey === "ryanEderle"
+          ? "Ryan Ederle"
+          : careerKey === "uncleJason"
+            ? "Uncle Jason"
+            : careerKey === "eMan"
+              ? "E-Man"
+              : franchise.owner
+  }
+/>
+      
 <AllTimeRoster
   owner={
     careerKey === "drewE"
