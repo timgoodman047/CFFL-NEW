@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import rosterData from "../data/cffl_all_time_roster_summary_v3.json";
+import rosterData from "../data/CFFL All-Time Roster Database V4.json";
 
 type SeasonDetail = {
   season: number;
