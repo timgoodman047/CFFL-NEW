@@ -4,7 +4,7 @@ import { headToHeadRecords } from "../../../data/headToHeadRecords";
 import { getCareerStats, getCareerKey } from "../../../lib/careerStats";
 import OwnerPlayoffHistory from "../../../components/OwnerPlayoffHistory";
 import AllTimeRoster from "../../../components/AllTimeRoster";
-import FranchiseLegends from "@/components/FranchiseLegends";
+import FranchiseLegends from "../../../components/FranchiseLegends";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
