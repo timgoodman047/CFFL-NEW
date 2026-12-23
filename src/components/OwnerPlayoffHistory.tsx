@@ -47,15 +47,6 @@ export default function OwnerPlayoffHistory({
         marginTop: "20px",
       }}
     >
-      <h2
-        style={{
-          color: "#22c55e",
-          marginTop: 0,
-        }}
-      >
-        🏆 Playoff History
-      </h2>
-
       <div
         style={{
           color: "#94a3b8",
