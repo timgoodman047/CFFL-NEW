@@ -176,20 +176,33 @@ return (
   </div>
 )}
 
-      <div
+      <details
+        open
         style={{
           background: "#111c2d",
-          padding: "20px",
           borderRadius: "12px",
+          marginBottom: "12px",
+          border: "1px solid #334155",
+          overflow: "hidden",
         }}
       >
-        <h2
+        <summary
           style={{
-            color: "#22c55e",
+            padding: "20px",
+            color: "#facc15",
+            fontSize: "22px",
+            fontWeight: "bold",
+            cursor: "pointer",
           }}
         >
-          Trophy Case
-        </h2>
+          🏆 Trophy Case
+        </summary>
+
+        <div
+          style={{
+            padding: "0 20px 20px",
+          }}
+        >
 
 <div
   style={{
@@ -260,12 +273,13 @@ return (
       opacity: 0.75,
     }}
   >
-    Champion
+ Champion
   </div>
 </Link>
  ))}
 </div>
- </div>
+        </div>
+      </details>
 
 <OwnerPlayoffHistory owner={franchise.owner} />
 
