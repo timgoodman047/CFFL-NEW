@@ -68,7 +68,7 @@ export default async function NFLPlayerPage({
         ← Back to CFFL Museum
       </Link>
 
-      <NFLPlayerProfile playerName={player.name} />
+      <NFLPlayerProfile canonicalId={player.canonicalId} />
     </main>
   );
 }
