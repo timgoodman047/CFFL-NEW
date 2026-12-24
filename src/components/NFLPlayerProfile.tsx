@@ -1,0 +1,323 @@
+import rosterData from "../data/CFFL All-Time Roster Database V4.json";
+import singleGameData from "../data/CFFL Single-Game Records.json";
+
+type SeasonDetail = {
+  season: number;
+  rosteredWeeks: number;
+  startedWeeks: number;
+  originalStarterPoints: number;
+  adjustedStarterPoints: number;
+};
+
+type RosterPlayer = {
+  owner: string;
+  player: string;
+  position: string;
+  playerKeys: string[];
+  seasons: number[];
+  rosteredWeeks: number;
+  startedWeeks: number;
+  originalStarterPoints: number;
+  adjustedStarterPoints: number;
+  seasonDetails: SeasonDetail[];
+};
+
+type GameRecord = {
+  owner: string;
+  player: string;
+  position: string;
+  season: number;
+  week: number;
+  originalPoints: number;
+  adjustedPoints: number | null;
+};
+
+type NFLPlayerProfileProps = {
+  playerName: string;
+};
+
+export default function NFLPlayerProfile({
+  playerName,
+}: NFLPlayerProfileProps) {
+  const normalizedName = playerName.toLowerCase();
+
+  const records = (
+    rosterData.records as RosterPlayer[]
+  ).filter(
+    (record) =>
+      record.player.toLowerCase() === normalizedName
+  );
+
+  if (records.length === 0) {
+    return (
+      <p style={{ color: "#94a3b8" }}>
+        No historical CFFL records found for this player.
+      </p>
+    );
+  }
+
+  const player = records[0];
+
+  const owners = [...new Set(records.map((r) => r.owner))];
+
+  const totalStarts = records.reduce(
+    (sum, r) => sum + r.startedWeeks,
+    0
+  );
+
+  const totalPoints = records.reduce(
+    (sum, r) => sum + r.adjustedStarterPoints,
+    0
+  );
+
+  const allSeasons = records.flatMap((record) =>
+    record.seasonDetails.map((season) => ({
+      ...season,
+      owner: record.owner,
+    }))
+  );
+
+  const bestSeason = [...allSeasons].sort(
+    (a, b) =>
+      b.adjustedStarterPoints - a.adjustedStarterPoints
+  )[0];
+
+  const games = (
+    singleGameData.records as GameRecord[]
+  )
+    .filter(
+      (game) =>
+        game.player.toLowerCase() === normalizedName &&
+        game.adjustedPoints !== null
+    )
+    .sort(
+      (a, b) =>
+        (b.adjustedPoints ?? 0) -
+        (a.adjustedPoints ?? 0)
+    )
+    .slice(0, 5);
+
+  return (
+    <section
+      style={{
+        background: "#111c2d",
+        padding: "24px",
+        borderRadius: "12px",
+        color: "white",
+      }}
+    >
+      <h1
+        style={{
+          color: "#22c55e",
+          fontSize: "40px",
+          marginTop: 0,
+        }}
+      >
+        🏈 {player.player}
+      </h1>
+
+      <p style={{ color: "#94a3b8" }}>
+        CFFL Historical Player Profile · {player.position}
+      </p>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(160px, 1fr))",
+          gap: "12px",
+          marginTop: "24px",
+          marginBottom: "32px",
+        }}
+      >
+        {[
+          { label: "CFFL Owners", value: owners.length },
+          { label: "Career Starts", value: totalStarts },
+          {
+            label: "Adjusted Starter Points",
+            value: totalPoints.toFixed(2),
+          },
+          {
+            label: "Best Season",
+            value: bestSeason?.season ?? "N/A",
+          },
+        ].map((stat) => (
+          <div
+            key={stat.label}
+            style={{
+              background: "#1b2a40",
+              padding: "18px",
+              borderRadius: "10px",
+              textAlign: "center",
+            }}
+          >
+            <div
+              style={{
+                color: "#94a3b8",
+                fontSize: "13px",
+                marginBottom: "8px",
+              }}
+            >
+              {stat.label}
+            </div>
+
+            <div
+              style={{
+                color: "#facc15",
+                fontSize: "24px",
+                fontWeight: "bold",
+              }}
+            >
+              {stat.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h2 style={{ color: "#facc15" }}>
+        🏆 Ownership History
+      </h2>
+
+      {records.map((record) => (
+        <div
+          key={`${record.owner}-${record.position}`}
+          style={{
+            background: "#1b2a40",
+            padding: "16px",
+            borderRadius: "10px",
+            marginBottom: "10px",
+          }}
+        >
+          <strong style={{ color: "#22c55e" }}>
+            {record.owner}
+          </strong>
+
+          <div style={{ marginTop: "8px" }}>
+            {record.seasons.join(", ")}
+          </div>
+
+          <div style={{ color: "#94a3b8" }}>
+            {record.startedWeeks} starts ·{" "}
+            {record.adjustedStarterPoints.toFixed(2)} points
+          </div>
+        </div>
+      ))}
+
+      <h2 style={{ color: "#facc15", marginTop: "32px" }}>
+        📅 Season-by-Season History
+      </h2>
+
+      <div style={{ overflowX: "auto" }}>
+        <table
+          style={{
+            width: "100%",
+            minWidth: "600px",
+            borderCollapse: "collapse",
+          }}
+        >
+          <thead>
+            <tr style={{ color: "#22c55e" }}>
+              {[
+                "Season",
+                "CFFL Owner",
+                "Starts",
+                "Original Points",
+                "Adjusted Points",
+              ].map((heading) => (
+                <th
+                  key={heading}
+                  style={{ padding: "10px", textAlign: "left" }}
+                >
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {allSeasons
+              .sort((a, b) => b.season - a.season)
+              .map((season) => (
+                <tr
+                  key={`${season.owner}-${season.season}`}
+                  style={{
+                    borderBottom: "1px solid #334155",
+                  }}
+                >
+                  <td style={{ padding: "10px" }}>
+                    {season.season}
+                  </td>
+
+                  <td style={{ padding: "10px" }}>
+                    {season.owner}
+                  </td>
+
+                  <td style={{ padding: "10px" }}>
+                    {season.startedWeeks}
+                  </td>
+
+                  <td style={{ padding: "10px" }}>
+                    {season.originalStarterPoints.toFixed(2)}
+                  </td>
+
+                  <td
+                    style={{
+                      padding: "10px",
+                      color: "#facc15",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {season.adjustedStarterPoints.toFixed(2)}
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style={{ color: "#facc15", marginTop: "32px" }}>
+        🔥 Top 5 Single Games
+      </h2>
+
+      {games.map((game) => (
+        <div
+          key={`${game.owner}-${game.season}-${game.week}`}
+          style={{
+            background: "#1b2a40",
+            padding: "12px",
+            borderRadius: "8px",
+            marginBottom: "8px",
+          }}
+        >
+          <strong style={{ color: "#22c55e" }}>
+            {game.season} Week {game.week}
+          </strong>
+
+          <span style={{ color: "#cbd5e1" }}>
+            {" "}· {game.owner}
+          </span>
+
+          <strong
+            style={{
+              color: "#facc15",
+              float: "right",
+            }}
+          >
+            {game.adjustedPoints?.toFixed(2)}
+          </strong>
+        </div>
+      ))}
+
+      <p
+        style={{
+          color: "#94a3b8",
+          fontSize: "12px",
+          marginTop: "24px",
+        }}
+      >
+        Statistics reflect CFFL starter production.
+        Adjusted 2006 scores remain provisional.
+      </p>
+    </section>
+  );
+}
