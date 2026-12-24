@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import rosterData from "../data/CFFL All-Time Roster Database V4.json";
+import singleGameData from "../data/CFFL Single-Game Records.json";
 
 type SeasonDetail = {
   season: number;
@@ -18,17 +19,33 @@ type RosterPlayer = {
   seasonDetails: SeasonDetail[];
 };
 
-type SeasonPerformance = {
+type GameRecord = {
   owner: string;
   player: string;
   position: string;
   season: number;
-  starts: number;
+  week: number;
   originalPoints: number;
+  adjustedPoints: number | null;
+  adjustmentStatus: string;
+};
+
+type Performance = {
+  owner: string;
+  player: string;
+  position: string;
+  season: number;
+  week?: number;
+  starts?: number;
   adjustedPoints: number;
+  originalPoints: number;
 };
 
 export default function SingleSeasonLegends() {
+  const [view, setView] = useState<"season" | "game">(
+    "season"
+  );
+
   const [position, setPosition] = useState("ALL");
 
   const positions = [
@@ -41,9 +58,9 @@ export default function SingleSeasonLegends() {
     "DEF",
   ];
 
-  // Convert player histories into individual seasons.
+  // SINGLE-SEASON PERFORMANCES
 
-  const performances: SeasonPerformance[] = (
+  const seasonPerformances: Performance[] = (
     rosterData.records as RosterPlayer[]
   ).flatMap((player) =>
     player.seasonDetails
@@ -59,18 +76,40 @@ export default function SingleSeasonLegends() {
       }))
   );
 
-  // Filter by position and rank by adjusted points.
+  // SINGLE-GAME PERFORMANCES
+
+  const gamePerformances: Performance[] = (
+    singleGameData.records as GameRecord[]
+  )
+    .filter((game) => game.adjustedPoints !== null)
+    .map((game) => ({
+      owner: game.owner,
+      player: game.player,
+      position: game.position,
+      season: game.season,
+      week: game.week,
+      originalPoints: game.originalPoints,
+      adjustedPoints: game.adjustedPoints as number,
+    }));
+
+  // CHOOSE VIEW AND RANK
+
+  const performances =
+    view === "season"
+      ? seasonPerformances
+      : gamePerformances;
 
   const leaders = performances
     .filter(
       (player) =>
         position === "ALL" ||
-        player.position.split(",").includes(position)
+        player.position
+          .split(",")
+          .includes(position)
     )
     .sort(
       (a, b) =>
         b.adjustedPoints - a.adjustedPoints ||
-        b.starts - a.starts ||
         a.player.localeCompare(b.player)
     )
     .slice(0, 25);
@@ -90,7 +129,7 @@ export default function SingleSeasonLegends() {
           marginTop: 0,
         }}
       >
-        🏆 Greatest Single-Season Performances
+        🏆 CFFL Greatest Performances
       </h2>
 
       <p
@@ -99,9 +138,67 @@ export default function SingleSeasonLegends() {
           marginBottom: "20px",
         }}
       >
-        The greatest individual fantasy seasons in
-        CFFL history, ranked by adjusted starter points.
+        Explore the greatest single-season and
+        single-game fantasy performances in
+        CFFL history.
       </p>
+
+      {/* VIEW TABS */}
+
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "10px",
+          marginBottom: "24px",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setView("season")}
+          aria-pressed={view === "season"}
+          style={{
+            background:
+              view === "season"
+                ? "#facc15"
+                : "#1b2a40",
+            color:
+              view === "season"
+                ? "#111827"
+                : "white",
+            border: "none",
+            borderRadius: "8px",
+            padding: "12px 18px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          🏆 Single-Season Top 25
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setView("game")}
+          aria-pressed={view === "game"}
+          style={{
+            background:
+              view === "game"
+                ? "#facc15"
+                : "#1b2a40",
+            color:
+              view === "game"
+                ? "#111827"
+                : "white",
+            border: "none",
+            borderRadius: "8px",
+            padding: "12px 18px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          🔥 Single-Game Top 25
+        </button>
+      </div>
 
       {/* POSITION FILTERS */}
 
@@ -122,7 +219,7 @@ export default function SingleSeasonLegends() {
             style={{
               background:
                 position === pos
-                  ? "#facc15"
+                  ? "#22c55e"
                   : "#1b2a40",
               color:
                 position === pos
@@ -135,7 +232,7 @@ export default function SingleSeasonLegends() {
               cursor: "pointer",
             }}
           >
-            {pos === "ALL" ? "Overall Top 25" : pos}
+            {pos === "ALL" ? "Overall" : pos}
           </button>
         ))}
       </div>
@@ -163,8 +260,8 @@ export default function SingleSeasonLegends() {
                 "NFL Player",
                 "CFFL Owner",
                 "Season",
+                view === "game" ? "Week" : "Starts",
                 "POS",
-                "Starts",
                 "Adjusted Points",
               ].map((heading) => (
                 <th
@@ -187,7 +284,7 @@ export default function SingleSeasonLegends() {
           <tbody>
             {leaders.map((player, index) => (
               <tr
-                key={`${player.owner}-${player.player}-${player.season}-${player.position}`}
+                key={`${player.owner}-${player.player}-${player.season}-${player.week ?? "season"}-${player.position}`}
                 style={{
                   borderBottom: "1px solid #334155",
                 }}
@@ -239,7 +336,9 @@ export default function SingleSeasonLegends() {
                     textAlign: "center",
                   }}
                 >
-                  {player.position}
+                  {view === "game"
+                    ? player.week
+                    : player.starts}
                 </td>
 
                 <td
@@ -248,7 +347,7 @@ export default function SingleSeasonLegends() {
                     textAlign: "center",
                   }}
                 >
-                  {player.starts}
+                  {player.position}
                 </td>
 
                 <td
@@ -274,10 +373,10 @@ export default function SingleSeasonLegends() {
           marginTop: "20px",
         }}
       >
-        Rankings reflect points earned while starting
-        for the listed CFFL owner. Adjusted 2006
-        scoring remains provisional. Other seasons
-        retain their historical scoring.
+        Rankings reflect fantasy points earned
+        while starting for the listed CFFL owner.
+        Adjusted 2006 scoring remains provisional.
+        Other seasons retain historical scoring.
       </p>
     </section>
   );
