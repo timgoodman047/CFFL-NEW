@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NFLPlayerProfile from "../../../components/NFLPlayerProfile";
-import rosterData from "../../../data/CFFL All-Time Roster Database V4.json";
+import identityData from "../../../data/CFFL Canonical Player Identity Mapping.json";
 
-type PlayerRecord = {
-  player: string;
-  position: string;
-  playerKeys: string[];
+type PlayerIdentity = {
+  canonicalId: string;
+  name: string;
+  positions: string[];
+  aliases: string[];
+  recordIndexes: number[];
+  identityStatus: string;
 };
 
 type PlayerPageProps = {
@@ -25,13 +28,24 @@ export default async function NFLPlayerPage({
 }: PlayerPageProps) {
   const { slug } = await params;
 
-  const player = (
-    rosterData.records as PlayerRecord[]
-  ).find((record) => makeSlug(record.player) === slug);
+  const identities =
+    identityData.entities as PlayerIdentity[];
 
-  if (!player) {
+  const matches = identities.filter(
+    (identity) => makeSlug(identity.name) === slug
+  );
+
+  // Only allow a unique, established identity.
+  // Ambiguous names must not be merged.
+
+  if (
+    matches.length !== 1 ||
+    matches[0].identityStatus !== "verified_key"
+  ) {
     notFound();
   }
+
+  const player = matches[0];
 
   return (
     <main
@@ -54,7 +68,7 @@ export default async function NFLPlayerPage({
         ← Back to CFFL Museum
       </Link>
 
-      <NFLPlayerProfile playerName={player.player} />
+      <NFLPlayerProfile playerName={player.name} />
     </main>
   );
 }
