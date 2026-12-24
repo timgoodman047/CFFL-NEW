@@ -1,5 +1,6 @@
 import rosterData from "../data/CFFL All-Time Roster Database V4.json";
 import singleGameData from "../data/CFFL Single-Game Records.json";
+import identityData from "../data/CFFL Canonical Player Identity Mapping.json";
 
 type SeasonDetail = {
   season: number;
@@ -32,22 +33,55 @@ type GameRecord = {
   adjustedPoints: number | null;
 };
 
+type PlayerIdentity = {
+  canonicalId: string;
+  name: string;
+  positions: string[];
+  aliases: string[];
+  recordIndexes: number[];
+  identityStatus: string;
+};
+
 type NFLPlayerProfileProps = {
-  playerName: string;
+  playerName?: string;
+  canonicalId?: string;
 };
 
 export default function NFLPlayerProfile({
   playerName,
+  canonicalId,
 }: NFLPlayerProfileProps) {
-  const normalizedName = playerName.toLowerCase();
+  const identities =
+    identityData.entities as PlayerIdentity[];
 
-  const records = (
-    rosterData.records as RosterPlayer[]
-  ).filter(
-    (record) =>
-      record.player.toLowerCase() === normalizedName
-  );
+  const matches = canonicalId
+    ? identities.filter(
+        (identity) =>
+          identity.canonicalId === canonicalId
+      )
+    : identities.filter(
+        (identity) =>
+          identity.name.toLowerCase() ===
+          (playerName ?? "").toLowerCase()
+      );
 
+  const identity =
+    matches.length === 1 &&
+    matches[0].identityStatus === "verified_key"
+      ? matches[0]
+      : null;
+
+  const rosterRecords =
+    rosterData.records as RosterPlayer[];
+
+  const records = identity
+    ? identity.recordIndexes
+        .map((index) => rosterRecords[index])
+        .filter(
+          (record): record is RosterPlayer =>
+            record !== undefined
+        )
+    : [];
   if (records.length === 0) {
     return (
       <p style={{ color: "#94a3b8" }}>
@@ -84,20 +118,33 @@ export default function NFLPlayerProfile({
       b.adjustedStarterPoints - a.adjustedStarterPoints
   )[0];
 
-  const games = (
-    singleGameData.records as GameRecord[]
-  )
-    .filter(
-      (game) =>
-        game.player.toLowerCase() === normalizedName &&
-        game.adjustedPoints !== null
-    )
-    .sort(
-      (a, b) =>
-        (b.adjustedPoints ?? 0) -
-        (a.adjustedPoints ?? 0)
-    )
-    .slice(0, 5);
+  const nameIsAmbiguous = (
+    identityData.conflicts as {
+      name: string;
+    }[]
+  ).some(
+    (conflict) =>
+      conflict.name.toLowerCase() ===
+      player.player.toLowerCase()
+  );
+
+  const games = nameIsAmbiguous
+    ? []
+    : (
+        singleGameData.records as GameRecord[]
+      )
+        .filter(
+          (game) =>
+            game.player.toLowerCase() ===
+              player.player.toLowerCase() &&
+            game.adjustedPoints !== null
+        )
+        .sort(
+          (a, b) =>
+            (b.adjustedPoints ?? 0) -
+            (a.adjustedPoints ?? 0)
+        )
+        .slice(0, 5);
 
   return (
     <section
