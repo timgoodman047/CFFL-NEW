@@ -58,7 +58,9 @@ export default function NFLPlayerProfile({
 
   const player = records[0];
 
-  const owners = [...new Set(records.map((r) => r.owner))];
+  const owners = Array.from(
+  new Set(records.map((r) => r.owner))
+);
 
   const totalStarts = records.reduce(
     (sum, r) => sum + r.startedWeeks,
