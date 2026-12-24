@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import rosterData from "../data/CFFL All-Time Roster Database V4.json";
 import singleGameData from "../data/CFFL Single-Game Records.json";
+import identityData from "../data/CFFL Canonical Player Identity Mapping.json";
 
 type SeasonDetail = {
   season: number;
@@ -57,6 +59,41 @@ export default function SingleSeasonLegends() {
     "K",
     "DEF",
   ];
+
+  // CANONICAL PLAYER PROFILE LINKS
+
+  type PlayerIdentity = {
+    canonicalId: string;
+    name: string;
+    identityStatus: string;
+  };
+
+  const identities =
+    identityData.entities as PlayerIdentity[];
+
+  function makeSlug(name: string) {
+    return name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function getPlayerLink(name: string) {
+    const matches = identities.filter(
+      (identity) =>
+        identity.name.toLowerCase() ===
+        name.toLowerCase()
+    );
+
+    if (
+      matches.length !== 1 ||
+      matches[0].identityStatus !== "verified_key"
+    ) {
+      return null;
+    }
+
+    return `/players/${makeSlug(matches[0].name)}`;
+  }
 
   // SINGLE-SEASON PERFORMANCES
 
@@ -314,9 +351,21 @@ export default function SingleSeasonLegends() {
                     fontWeight: "bold",
                   }}
                 >
-                  {player.player}
+                  {getPlayerLink(player.player) ? (
+                    <Link
+                      href={getPlayerLink(player.player)!}
+                      style={{
+                        color: "#22c55e",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                      }}
+                    >
+                      {player.player}
+                    </Link>
+                  ) : (
+                    player.player
+                  )}
                 </td>
-
                 <td style={{ padding: "12px" }}>
                   {player.owner}
                 </td>
