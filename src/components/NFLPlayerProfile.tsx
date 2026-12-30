@@ -106,6 +106,51 @@ export default function NFLPlayerProfile({
     0
   );
 
+  // ----------------------------------
+  // CAREER PERFORMANCE BY CFFL OWNER
+  // ----------------------------------
+
+  const ownerBreakdown = owners
+    .map((owner) => {
+      const ownerRecords = records.filter(
+        (record) => record.owner === owner
+      );
+
+      const seasons = Array.from(
+        new Set(
+          ownerRecords.flatMap(
+            (record) => record.seasons
+          )
+        )
+      );
+
+      const starts = ownerRecords.reduce(
+        (sum, record) =>
+          sum + record.startedWeeks,
+        0
+      );
+
+      const points = ownerRecords.reduce(
+        (sum, record) =>
+          sum + record.adjustedStarterPoints,
+        0
+      );
+
+      return {
+        owner,
+        seasons: seasons.length,
+        starts,
+        points,
+        average:
+          starts > 0 ? points / starts : 0,
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        a.owner.localeCompare(b.owner)
+    );
+
   const allSeasons = records.flatMap((record) =>
     record.seasonDetails.map((season) => ({
       ...season,
@@ -437,6 +482,130 @@ export default function NFLPlayerProfile({
           </div>
         </div>
       ))}
+
+      {/* CAREER PERFORMANCE BY OWNER */}
+
+      <h2
+        style={{
+          color: "#facc15",
+          marginTop: "32px",
+        }}
+      >
+        📊 Career Performance by CFFL Owner
+      </h2>
+
+      <p
+        style={{
+          color: "#94a3b8",
+          marginBottom: "16px",
+        }}
+      >
+        Compare this player's historical production
+        across CFFL owners, ranked by adjusted
+        starter points.
+      </p>
+
+      <div style={{ overflowX: "auto" }}>
+        <table
+          style={{
+            width: "100%",
+            minWidth: "650px",
+            borderCollapse: "collapse",
+            color: "white",
+          }}
+        >
+          <thead>
+            <tr
+              style={{
+                color: "#22c55e",
+                borderBottom: "2px solid #22c55e",
+              }}
+            >
+              {[
+                "CFFL Owner",
+                "Seasons",
+                "Starts",
+                "Adjusted Points",
+                "Avg/Start",
+              ].map((heading) => (
+                <th
+                  key={heading}
+                  style={{
+                    padding: "12px",
+                    textAlign:
+                      heading === "CFFL Owner"
+                        ? "left"
+                        : "center",
+                  }}
+                >
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {ownerBreakdown.map((entry) => (
+              <tr
+                key={entry.owner}
+                style={{
+                  borderBottom: "1px solid #334155",
+                }}
+              >
+                <td
+                  style={{
+                    padding: "12px",
+                    color: "#22c55e",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {entry.owner}
+                </td>
+
+                <td
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                  }}
+                >
+                  {entry.seasons}
+                </td>
+
+                <td
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                  }}
+                >
+                  {entry.starts}
+                </td>
+
+                <td
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                    color: "#facc15",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {entry.points.toFixed(2)}
+                </td>
+
+                <td
+                  style={{
+                    padding: "12px",
+                    textAlign: "center",
+                  }}
+                >
+                  {entry.starts > 0
+                    ? entry.average.toFixed(2)
+                    : "N/A"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2 style={{ color: "#facc15", marginTop: "32px" }}>
         📅 Season-by-Season History
