@@ -635,103 +635,104 @@ export default function NFLPlayerProfile({
 {/* CFFL PLAYER CAREER TIMELINE */}
 
       <h2
-  style={{
-    color: "#facc15",
-    marginTop: "32px",
-  }}
->
-  🕰️ CFFL Career Timeline
-</h2>
+        style={{
+          color: "#facc15",
+          marginTop: "32px",
+        }}
+      >
+        🕰️ CFFL Career Timeline
+      </h2>
 
       <p
-        styl*={{
+        style={{
           color: "#94a3b8",
-         marginBottom: "20px",
-       }}
+          marginBottom: "20px",
+        }}
       >
-        Follow this p*ayer's journey through CFFL
-       history, including ownership chan*es and
-        season-by-season pe*formances.
+        Follow this player's journey through CFFL
+        history, including ownership changes and
+        season-by-season performances.
       </p>
 
       <div
-      style={{
-          borderLe*t: "3px solid #22c55e",
-          addingLeft: "20px",
-          marg*nLeft: "8px",
+        style={{
+          borderLeft: "3px solid #22c55e",
+          paddingLeft: "20px",
+          marginLeft: "8px",
         }}
       >
-       {timelineWithChanges.map((en*ry) => (
+        {timelineWithChanges.map((entry) => (
           <div
-           key={`${entry.owner}-${entry.seas*n}`}
+            key={`${entry.owner}-${entry.season}`}
             style={{
-             position: "relative",
-             background: "#1b2a40",
-            padding: "16px",
-             borderRadius: "10px",
-             marginBottom: "16px",
-           }}
+              position: "relative",
+              background: "#1b2a40",
+              padding: "16px",
+              borderRadius: "10px",
+              marginBottom: "16px",
+            }}
           >
-            <di*
+            <div
               style={{
-               position: "absolute",
-               left: "-29px",
-               top: "20px",
-                w*dth: "14px",
-                heigh*: "14px",
-                borderRa*ius: "50%",
-                backgr*und: entry.ownerChanged
-                 ? "#facc15"
-                 : "#22c55e",
-                bor*er: "3px solid #111c2d",
-             }}
+                position: "absolute",
+                left: "-29px",
+                top: "20px",
+                width: "14px",
+                height: "14px",
+                borderRadius: "50%",
+                background: entry.ownerChanged
+                  ? "#facc15"
+                  : "#22c55e",
+                border: "3px solid #111c2d",
+              }}
             />
 
-          <div
+            <div
               style={{
-               color: "#facc15",
-               fontSize: "20px",
-               fontWeight: "bold",
-               marginBottom: "6px",
-             }}
-            >
-             {entry.season}
-            </d*v>
-
-            <div
-             style={{
-                color: "#*2c55e",
-                fontWeight* "bold",
-                fontSize:*"16px",
-              }}
-          >
-              {entry.owner}
-           </div>
-
-            {entr*.ownerChanged && (
-              <*iv
-                style={{
                 color: "#facc15",
-                 fontSize: "12px",
-                 marginTop: "6px",
-                 fontWeight: "bold",
-               }}
-              >
-               🔄 Ownership Change*              </div>
-            )*
+                fontSize: "20px",
+                fontWeight: "bold",
+                marginBottom: "6px",
+              }}
+            >
+              {entry.season}
+            </div>
 
             <div
-              s*yle={{
-                color: "#cb*5e1",
-                marginTop: "*0px",
+              style={{
+                color: "#22c55e",
+                fontWeight: "bold",
+                fontSize: "16px",
               }}
-           >
-              {entry.startedWeek*} starts ·{" "}
-              {ent*y.adjustedStarterPoints.toFixed(2)* adjusted points
-            </div*
+            >
+              {entry.owner}
+            </div>
+
+            {entry.ownerChanged && (
+              <div
+                style={{
+                  color: "#facc15",
+                  fontSize: "12px",
+                  marginTop: "6px",
+                  fontWeight: "bold",
+                }}
+              >
+                🔄 Ownership Change
+              </div>
+            )}
+
+            <div
+              style={{
+                color: "#cbd5e1",
+                marginTop: "10px",
+              }}
+            >
+              {entry.startedWeeks} starts ·{" "}
+              {entry.adjustedStarterPoints.toFixed(2)} adjusted points
+            </div>
           </div>
         ))}
-     </div>
+      </div>
       
       <h2 style={{ color: "#facc15", marginTop: "32px" }}>
         📅 Season-by-Season History
