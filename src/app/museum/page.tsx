@@ -165,6 +165,45 @@ export default function MuseumPage() {
 >
   <h2
     style={{
+      color: "#22c55e",
+      marginTop: 0,
+    }}
+  >
+    🏈 NFL Player Directory
+  </h2>
+
+  <p
+    style={{
+      color: "#94a3b8",
+      marginBottom: "16px",
+    }}
+  >
+    Explore every verified NFL player's CFFL history.
+    Search by name, filter by position, and discover
+    their greatest performances across the league.
+  </p>
+
+  <a
+    href="/players"
+    style={{
+      color: "#22c55e",
+      fontWeight: "bold",
+      textDecoration: "none",
+    }}
+  >
+    Browse NFL Players →
+  </a>
+</div>  
+
+<div
+  style={{
+    background: "#111c2d",
+    padding: "20px",
+    borderRadius: "12px",
+  }}
+>
+  <h2
+    style={{
       color: "#facc15",
       marginTop: 0,
     }}
