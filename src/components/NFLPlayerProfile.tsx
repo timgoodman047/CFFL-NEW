@@ -635,12 +635,13 @@ export default function NFLPlayerProfile({
 {/* CFFL PLAYER CAREER TIMELINE */}
 
       <h2
-        style={{
-   *      color: "#facc15",
-          *arginTop: "32px",
-        }}
-     *>
-        🕰️ CFFL Career Timeline*      </h2>
+  style={{
+    color: "#facc15",
+    marginTop: "32px",
+  }}
+>
+  🕰️ CFFL Career Timeline
+</h2>
 
       <p
         styl*={{
