@@ -1,7 +1,9 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import Link from "next/link";
 import rosterData from "../data/CFFL All-Time Roster Database V4.json";
+import identityData from "../data/CFFL Canonical Player Identity Mapping.json";
 
 type SeasonDetail = {
   season: number;
@@ -64,6 +66,43 @@ export default function AllTimeRoster({
     "K",
     "DEF",
   ];
+
+  // ----------------------------------
+  // CANONICAL PLAYER PROFILE LINKS
+  // ----------------------------------
+
+  type PlayerIdentity = {
+    canonicalId: string;
+    name: string;
+    identityStatus: string;
+  };
+
+  const identities =
+    identityData.entities as PlayerIdentity[];
+
+  function makeSlug(name: string) {
+    return name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function getPlayerLink(name: string) {
+    const matches = identities.filter(
+      (identity) =>
+        identity.name.toLowerCase() ===
+        name.toLowerCase()
+    );
+
+    if (
+      matches.length !== 1 ||
+      matches[0].identityStatus !== "verified_key"
+    ) {
+      return null;
+    }
+
+    return `/players/${makeSlug(matches[0].name)}`;
+  }
 
   // ----------------------------------
   // FIND AND SORT PLAYERS
@@ -358,27 +397,57 @@ export default function AllTimeRoster({
                       }}
                     >
                       <td style={{ padding: "12px" }}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedPlayer(
-                              isExpanded ? null : playerId
-                            )
-                          }
-                          aria-expanded={isExpanded}
+                        <div
                           style={{
-                            background: "transparent",
-                            border: "none",
-                            color: "#22c55e",
-                            cursor: "pointer",
-                            textAlign: "left",
-                            padding: 0,
-                            fontWeight: "bold",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
                           }}
                         >
-                          {isExpanded ? "▼" : "▶"}{" "}
-                          {player.player}
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedPlayer(
+                                isExpanded ? null : playerId
+                              )
+                            }
+                            aria-expanded={isExpanded}
+                            aria-label={`Toggle ${player.player} season history`}
+                            style={{
+                              background: "transparent",
+                              border: "none",
+                              color: "#22c55e",
+                              cursor: "pointer",
+                              padding: "4px",
+                              fontWeight: "bold",
+                            }}
+                          >
+                            {isExpanded ? "▼" : "▶"}
+                          </button>
+
+                          {getPlayerLink(player.player) ? (
+                            <Link
+                              href={getPlayerLink(player.player)!}
+                              style={{
+                                color: "#22c55e",
+                                fontWeight: "bold",
+                                textDecoration: "underline",
+                                textUnderlineOffset: "3px",
+                              }}
+                            >
+                              {player.player}
+                            </Link>
+                          ) : (
+                            <span
+                              style={{
+                                color: "#22c55e",
+                                fontWeight: "bold",
+                              }}
+                            >
+                              {player.player}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       <td
