@@ -646,78 +646,78 @@ export default function NFLPlayerProfile({
       <p
         styl*={{
           color: "#94a3b8",
-  *       marginBottom: "20px",
-     *  }}
+         marginBottom: "20px",
+       }}
       >
         Follow this p*ayer's journey through CFFL
-      * history, including ownership chan*es and
+       history, including ownership chan*es and
         season-by-season pe*formances.
       </p>
 
       <div
-*       style={{
+      style={{
           borderLe*t: "3px solid #22c55e",
-          *addingLeft: "20px",
+          addingLeft: "20px",
           marg*nLeft: "8px",
         }}
       >
- *      {timelineWithChanges.map((en*ry) => (
+       {timelineWithChanges.map((en*ry) => (
           <div
-          * key={`${entry.owner}-${entry.seas*n}`}
+           key={`${entry.owner}-${entry.seas*n}`}
             style={{
-        *     position: "relative",
-       *      background: "#1b2a40",
-     *        padding: "16px",
-         *    borderRadius: "10px",
-        *     marginBottom: "16px",
-       *    }}
+             position: "relative",
+             background: "#1b2a40",
+            padding: "16px",
+             borderRadius: "10px",
+             marginBottom: "16px",
+           }}
           >
             <di*
               style={{
-          *     position: "absolute",
-       *        left: "-29px",
-           *    top: "20px",
+               position: "absolute",
+               left: "-29px",
+               top: "20px",
                 w*dth: "14px",
                 heigh*: "14px",
                 borderRa*ius: "50%",
                 backgr*und: entry.ownerChanged
-          *       ? "#facc15"
-               *  : "#22c55e",
+                 ? "#facc15"
+                 : "#22c55e",
                 bor*er: "3px solid #111c2d",
-         *    }}
+             }}
             />
 
-           *<div
+          <div
               style={{
-      *         color: "#facc15",
-       *        fontSize: "20px",
-        *       fontWeight: "bold",
-       *        marginBottom: "6px",
-     *        }}
+               color: "#facc15",
+               fontSize: "20px",
+               fontWeight: "bold",
+               marginBottom: "6px",
+             }}
             >
-         *    {entry.season}
+             {entry.season}
             </d*v>
 
             <div
-             *style={{
+             style={{
                 color: "#*2c55e",
                 fontWeight* "bold",
                 fontSize:*"16px",
               }}
-         *  >
+          >
               {entry.owner}
-  *         </div>
+           </div>
 
             {entr*.ownerChanged && (
               <*iv
                 style={{
-      *           color: "#facc15",
-     *            fontSize: "12px",
-    *             marginTop: "6px",
-   *              fontWeight: "bold",
-*               }}
+                color: "#facc15",
+                 fontSize: "12px",
+                 marginTop: "6px",
+                 fontWeight: "bold",
+               }}
               >
-*               🔄 Ownership Change*              </div>
+               🔄 Ownership Change*              </div>
             )*
 
             <div
@@ -725,13 +725,13 @@ export default function NFLPlayerProfile({
                 color: "#cb*5e1",
                 marginTop: "*0px",
               }}
-           *>
+           >
               {entry.startedWeek*} starts ·{" "}
               {ent*y.adjustedStarterPoints.toFixed(2)* adjusted points
             </div*
           </div>
         ))}
-    * </div>
+     </div>
       
       <h2 style={{ color: "#facc15", marginTop: "32px" }}>
         📅 Season-by-Season History
