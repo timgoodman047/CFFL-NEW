@@ -118,6 +118,106 @@ export default function NFLPlayerProfile({
       b.adjustedStarterPoints - a.adjustedStarterPoints
   )[0];
 
+  // ----------------------------------
+  // ALL-TIME CFFL CAREER RANKINGS
+  // ----------------------------------
+
+  // Only rank verified players with unique names,
+  // matching the NFL Player Directory.
+
+  const nameCounts = new Map<string, number>();
+
+  identities.forEach((entry) => {
+    const name = entry.name.toLowerCase();
+
+    nameCounts.set(
+      name,
+      (nameCounts.get(name) ?? 0) + 1
+    );
+  });
+
+  const rankedPlayers = identities
+    .filter(
+      (entry) =>
+        entry.identityStatus === "verified_key" &&
+        nameCounts.get(entry.name.toLowerCase()) === 1
+    )
+    .map((entry) => {
+      const playerRecords = entry.recordIndexes
+        .map((index) => rosterRecords[index])
+        .filter(
+          (record): record is RosterPlayer =>
+            record !== undefined
+        );
+
+      const careerPoints = playerRecords.reduce(
+        (sum, record) =>
+          sum + record.adjustedStarterPoints,
+        0
+      );
+
+      const careerStarts = playerRecords.reduce(
+        (sum, record) =>
+          sum + record.startedWeeks,
+        0
+      );
+
+      const highestSeason = playerRecords
+        .flatMap((record) => record.seasonDetails)
+        .reduce(
+          (best, season) =>
+            Math.max(
+              best,
+              season.adjustedStarterPoints
+            ),
+          0
+        );
+
+      return {
+        canonicalId: entry.canonicalId,
+        careerPoints,
+        careerStarts,
+        highestSeason,
+      };
+    });
+
+  // Competition ranking: tied values share a rank.
+
+  function getRank(
+    value: number,
+    category:
+      | "careerPoints"
+      | "careerStarts"
+      | "highestSeason"
+  ) {
+    return (
+      rankedPlayers.filter(
+        (entry) => entry[category] > value
+      ).length + 1
+    );
+  }
+
+  const isRanked = rankedPlayers.some(
+    (entry) =>
+      entry.canonicalId === identity?.canonicalId
+  );
+
+  const pointsRank = isRanked
+    ? getRank(totalPoints, "careerPoints")
+    : null;
+
+  const startsRank = isRanked
+    ? getRank(totalStarts, "careerStarts")
+    : null;
+
+  const seasonRank =
+    isRanked && bestSeason
+      ? getRank(
+          bestSeason.adjustedStarterPoints,
+          "highestSeason"
+        )
+      : null;
+
   const nameIsAmbiguous = (
     identityData.conflicts as {
       name: string;
@@ -218,6 +318,92 @@ export default function NFLPlayerProfile({
               }}
             >
               {stat.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ALL-TIME CAREER RANKINGS */}
+
+      <h2
+        style={{
+          color: "#facc15",
+          marginTop: "12px",
+        }}
+      >
+        🏆 All-Time CFFL Rankings
+      </h2>
+
+      <p
+        style={{
+          color: "#94a3b8",
+          marginBottom: "20px",
+        }}
+      >
+        Historical rankings among verified NFL
+        players in the CFFL database.
+      </p>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: "12px",
+          marginBottom: "32px",
+        }}
+      >
+        {[
+          {
+            label: "All-Time Points Rank",
+            value:
+              pointsRank !== null
+                ? `#${pointsRank}`
+                : "Unranked",
+          },
+          {
+            label: "All-Time Starts Rank",
+            value:
+              startsRank !== null
+                ? `#${startsRank}`
+                : "Unranked",
+          },
+          {
+            label: "Best Single-Season Rank",
+            value:
+              seasonRank !== null
+                ? `#${seasonRank}`
+                : "Unranked",
+          },
+        ].map((ranking) => (
+          <div
+            key={ranking.label}
+            style={{
+              background: "#1b2a40",
+              padding: "20px",
+              borderRadius: "10px",
+              textAlign: "center",
+              border: "1px solid #334155",
+            }}
+          >
+            <div
+              style={{
+                color: "#94a3b8",
+                fontSize: "13px",
+                marginBottom: "10px",
+              }}
+            >
+              {ranking.label}
+            </div>
+
+            <div
+              style={{
+                color: "#facc15",
+                fontSize: "30px",
+                fontWeight: "bold",
+              }}
+            >
+              {ranking.value}
             </div>
           </div>
         ))}
