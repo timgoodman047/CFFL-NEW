@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import rosterData from "../data/CFFL All-Time Roster Database V4.json";
+import identityData from "../data/CFFL Canonical Player Identity Mapping.json";
 
 type RosterPlayer = {
   owner: string;
@@ -15,6 +17,39 @@ type RosterPlayer = {
 type FranchiseLegendsProps = {
   owner: string;
 };
+
+type PlayerIdentity = {
+  canonicalId: string;
+  name: string;
+  identityStatus: string;
+};
+
+const identities =
+  identityData.entities as PlayerIdentity[];
+
+function makeSlug(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function getPlayerLink(name: string) {
+  const matches = identities.filter(
+    (identity) =>
+      identity.name.toLowerCase() ===
+      name.toLowerCase()
+  );
+
+  if (
+    matches.length !== 1 ||
+    matches[0].identityStatus !== "verified_key"
+  ) {
+    return null;
+  }
+
+  return `/players/${makeSlug(matches[0].name)}`;
+}
 
 export default function FranchiseLegends({
   owner,
@@ -126,14 +161,27 @@ export default function FranchiseLegends({
                   {index + 1}
                 </td>
 
-                <td
+                 <td
                   style={{
                     padding: "12px",
                     color: "#22c55e",
                     fontWeight: "bold",
                   }}
                 >
-                  {player.player}
+                  {getPlayerLink(player.player) ? (
+                    <Link
+                      href={getPlayerLink(player.player)!}
+                      style={{
+                        color: "#22c55e",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                      }}
+                    >
+                      {player.player}
+                    </Link>
+                  ) : (
+                    player.player
+                  )}
                 </td>
 
                 <td style={{ padding: "12px", textAlign: "center" }}>
